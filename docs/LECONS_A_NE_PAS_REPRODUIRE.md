@@ -2636,3 +2636,13 @@ Règle : pour une date ou un droit « selon votre situation », lire chaque cas 
 - **Symptôme** : après la relecture de 127 niveaux d’accès, 47 métiers « sans diplôme » restaient annoncés au CAP ou plus, et le reste avait été dit cohérent.
 - **Cause** : la liste à relire venait d’une comparaison avec une lecture automatique qui ignorait « sans qualification » dès qu’un diplôme était cité.
 - **Règle** : après une correction, chercher le défaut par un second chemin (ici les mots « sans diplôme ») avant de dire que le reste va bien.
+
+### 9.357 Chercher une seule tournure et annoncer « tout est corrigé »
+
+Symptôme : après la consigne 1160, « Cascadeur » restait affiché « Bac + 3 » alors que le texte officiel dit que l’accès « n’est pas conditionné par la détention d’un diplôme ». Cause : la recherche ne portait que sur « sans diplôme » et « sans qualification ». Règle : avant d’annoncer qu’un défaut de texte est corrigé partout, chercher aussi les autres façons de dire la même chose, puis recouper avec une seconde source (ici les textes « Au quotidien »).
+
+### 9.358 Une phrase répétée sur des dizaines de cartes, vérifiée sur les textes avant la maquette (27/12/2026)
+
+- **Symptôme** : « Aucun diplôme cité » montré dans la maquette, alors que le texte officiel du cariste conseille un CAP ou un Bac pro. Plus tôt, « une cinquantaine à permis ou agrément » annoncés pour 20 réels.
+- **Cause** : un nombre et une formule tirés d’un tri automatique, sans avoir lu les textes un par un.
+- **Règle** : avant de proposer, lire tous les textes concernés ; la phrase commune doit être vraie pour chacun.

@@ -8,7 +8,7 @@ module.exports = {
   cleApp: 'pistes',
   essentiel: 'Deux ou trois pistes mises côte à côte, avec la même structure, sans note ni gagnant : vous décidez vous-même.',
   blocs: [
-    { id: 'p1', cle: 'Le module', voix: 'Comparer mes pistes vous aide quand vous hésitez entre deux ou trois pistes : des métiers, des formations, des projets.', sous_titre: 'Comparer mes pistes : vous hésitez entre deux ou trois pistes.' },
+    { id: 'p1', cle: 'La partie', voix: 'Comparer mes pistes vous aide quand vous hésitez entre deux ou trois pistes : des métiers, des formations, des projets.', sous_titre: 'Comparer mes pistes : vous hésitez entre deux ou trois pistes.' },
     { id: 'p1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, un peu plus long, et l’autonomie demandée, des choix à faire.', sous_titre: 'Deux repères : un peu plus long, des choix à faire.' },
     { id: 'p2', cle: 'Ni note ni gagnant', voix: 'Cette comparaison ne désigne pas une meilleure option. Il n’y a ni note, ni gagnant : chaque piste est présentée de la même façon, et vous décidez vous-même.', sous_titre: 'Ni note, ni gagnant : chaque piste est présentée de la même façon.' },
     { id: 'p3', cle: 'Ajouter vos pistes', voix: 'Vous ajoutez vos pistes comme vous voulez : en racontant ce qui vous fait hésiter, en les nommant, ou en collant un texte utile. Puis vous dites où vous en êtes.', sous_titre: 'Vous racontez, vous nommez vos pistes, ou vous collez un texte. Où vous en êtes.' },

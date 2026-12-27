@@ -12,13 +12,13 @@ module.exports = {
   cleApp: 'regard',
   essentiel: 'Une simulation du regard qu’un recruteur porterait sur votre CV : ce qui ressort, ce qui peut faire hésiter, les questions probables. Jamais un verdict.',
   blocs: [
-    { id: 'g1', cle: 'Le module', voix: 'Un regard sur mon CV vous prépare au regard qu’un recruteur porte sur votre dossier : ce qui ressort, ce qui peut faire hésiter, les questions probables.', sous_titre: 'Un regard sur mon CV : ce qui ressort, ce qui peut faire hésiter, les questions probables.' },
+    { id: 'g1', cle: 'La partie', voix: 'Un regard sur mon CV vous prépare au regard qu’un recruteur porte sur votre dossier : ce qui ressort, ce qui peut faire hésiter, les questions probables.', sous_titre: 'Un regard sur mon CV : ce qui ressort, ce qui peut faire hésiter, les questions probables.' },
     { id: 'g1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, un peu plus long, et l’autonomie demandée, pas à pas.', sous_titre: 'Deux repères : un peu plus long, pas à pas.' },
     { id: 'g2', cle: 'Une simulation', voix: 'C’est une simulation, pas le verdict d’un vrai recruteur. Chaque doute est une question à vérifier, jamais une vérité sur vous.', sous_titre: 'Une simulation, pas un verdict. Chaque doute est une question à vérifier.' },
     { id: 'g3', cle: 'Les étapes', voix: 'Vous préparez votre CV, en image ou en texte. Vous masquez votre nom et vos coordonnées, vous indiquez le poste visé. Un assistant en ligne le lit comme le ferait un recruteur.', sous_titre: 'Votre CV, vos informations masquées, le poste visé : un assistant le lit comme un recruteur.' },
     { id: 'g4', cle: 'Ce qui se voit d’abord', voix: 'Le résultat commence par une phrase générale : ce qu’un recruteur voit d’abord.', sous_titre: 'Le résultat : d’abord ce qu’un recruteur voit en premier.' },
     { id: 'g5', cle: 'Points forts et doutes', voix: 'Puis viennent les points forts et les doutes possibles. Chacun dit ce qui se voit, ce que cela peut dire, et une piste. Ce qui vous parle, vous le gardez comme Repère.', sous_titre: 'Chaque point : ce qui se voit, ce que cela peut dire, une piste. À garder comme Repère.' },
-    { id: 'g6', cle: 'Questions probables', voix: 'Plus bas, les questions qu’un recruteur pourrait poser, avec de l’aide pour y répondre. Ce module complète Analyser ma candidature, qui regarde l’état du CV, et Les mots de votre CV, qui compare le vocabulaire.', sous_titre: 'Plus bas : les questions probables. Un complément d’« Analyser ma candidature » et des mots du CV.' }
+    { id: 'g6', cle: 'Questions probables', voix: 'Plus bas, les questions qu’un recruteur pourrait poser, avec de l’aide pour y répondre. Cette partie complète Analyser ma candidature, qui regarde l’état du CV, et Les mots de votre CV, qui compare le vocabulaire.', sous_titre: 'Plus bas : les questions probables. Un complément d’« Analyser ma candidature » et des mots du CV.' }
   ],
   async jouer(o) {
     const p = o.p;

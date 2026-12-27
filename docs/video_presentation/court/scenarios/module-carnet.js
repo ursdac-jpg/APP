@@ -6,7 +6,7 @@ module.exports = {
   cleApp: 'carnet',
   essentiel: 'Un espace à vous pour poser ce qui vous vient : une idée, un souvenir de travail, un numéro, une offre repérée. Sans forme imposée.',
   blocs: [
-    { id: 'c1', cle: 'Le module', voix: 'Mon Carnet est un espace à vous, pour poser ce qui vous vient : une idée, un souvenir de travail, un numéro, une offre repérée. Pas de forme imposée, pas de catégorie à choisir.', sous_titre: 'Mon Carnet : un espace à vous pour poser ce qui vous vient. Ni forme imposée, ni catégorie à choisir.' },
+    { id: 'c1', cle: 'La partie', voix: 'Mon Carnet est un espace à vous, pour poser ce qui vous vient : une idée, un souvenir de travail, un numéro, une offre repérée. Pas de forme imposée, pas de catégorie à choisir.', sous_titre: 'Mon Carnet : un espace à vous pour poser ce qui vous vient. Ni forme imposée, ni catégorie à choisir.' },
     { id: 'c1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, rapide, et l’autonomie demandée, des choix à faire.', sous_titre: 'Deux repères : rapide, des choix à faire.' },
     { id: 'c2', cle: 'Une note', voix: 'Écrivez votre note, puis cliquez sur Noter. Elle s’ajoute en haut de la liste, avec un titre court proposé à partir de vos premiers mots.', sous_titre: 'Écrivez votre note, puis « Noter ». Elle s’ajoute en haut de la liste, avec un titre court proposé.' },
     { id: 'c3', cle: 'La dictée', voix: 'Astuce : la dictée vocale de votre appareil permet de parler au lieu d’écrire.', sous_titre: 'Astuce : la dictée vocale de votre appareil permet de parler au lieu d’écrire.' },

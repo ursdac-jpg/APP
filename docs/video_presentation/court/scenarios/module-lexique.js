@@ -7,7 +7,7 @@ module.exports = {
   cleApp: 'lexique',
   essentiel: 'Un Lexique pour comprendre les mots du monde du travail : contrats, sigles, dispositifs, questions d’entretien. On cherche un mot, ou on parcourt par thème.',
   blocs: [
-    { id: 'x1', cle: 'Le module', voix: 'Le Lexique explique les mots du monde du travail : contrats, sigles, dispositifs, questions d’entretien. Des mots qu’on est censé connaître, sans qu’on nous les ait jamais expliqués.', sous_titre: 'Le Lexique explique les mots du monde du travail : contrats, sigles, dispositifs.' },
+    { id: 'x1', cle: 'La partie', voix: 'Le Lexique explique les mots du monde du travail : contrats, sigles, dispositifs, questions d’entretien. Des mots qu’on est censé connaître, sans qu’on nous les ait jamais expliqués.', sous_titre: 'Le Lexique explique les mots du monde du travail : contrats, sigles, dispositifs.' },
     { id: 'x1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, rapide, et l’autonomie demandée, pas à pas.', sous_titre: 'Deux repères : rapide, pas à pas.' },
     { id: 'x2', cle: 'Chercher un mot', voix: 'Tapez un mot, un sigle ou une question. Les fiches qui correspondent s’affichent tout de suite.', sous_titre: 'Tapez un mot, un sigle ou une question : les fiches s’affichent.' },
     { id: 'x3', cle: 'Une fiche', voix: 'Chaque fiche donne une définition courte et claire, et les chiffres à jour quand il y en a.', sous_titre: 'Une fiche : une définition claire, et les chiffres à jour.' },

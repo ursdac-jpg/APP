@@ -8,7 +8,7 @@ module.exports = {
     { id: 'd2', voix: 'Cliquez sur Exporter ma session : un fichier est enregistré sur votre appareil.', sous_titre: 'Exporter ma session : un fichier est enregistré sur votre appareil.' },
     { id: 'd3', voix: 'Plus tard, rouvrez la disquette et choisissez Importer une session.', sous_titre: 'Plus tard, rouvrez la disquette : Importer une session.' },
     { id: 'd4', voix: 'Choisissez votre fichier et confirmez : votre travail est de retour.', sous_titre: 'Choisissez votre fichier et confirmez : votre travail est de retour.' },
-    { id: 'd5', voix: 'L’ampoule d’aide peut alors vous montrer les modules déjà faits, avec leurs dates : c’est « Où j’en suis ».', sous_titre: 'L’aide peut alors montrer les modules déjà faits, avec leurs dates : « Où j’en suis ».' }
+    { id: 'd5', voix: 'L’ampoule d’aide peut alors vous montrer les parties déjà faites, avec leurs dates : c’est « Où j’en suis ».', sous_titre: 'L’aide peut alors montrer les parties déjà faites, avec leurs dates : « Où j’en suis ».' }
   ],
   async jouer(o) {
     const p = o.p;

@@ -21,9 +21,9 @@ const ETAT = {
 };
 module.exports = {
   cleApp: 'competences',
-  essentiel: 'Un module qui repère ce que vous savez déjà faire dans vos documents, une compétence après l’autre, avec la phrase qui le prouve, et en tire un document « Mes compétences ».',
+  essentiel: 'Une partie qui repère ce que vous savez déjà faire dans vos documents, une compétence après l’autre, avec la phrase qui le prouve, et en tire un document « Mes compétences ».',
   blocs: [
-    { id: 'm1', cle: 'Le module', voix: 'Découvrir mes compétences part de vos documents : un CV, une lettre, une recommandation. Il y repère ce que vous savez déjà faire, une compétence après l’autre, avec la phrase qui le prouve.', sous_titre: 'Découvrir mes compétences : repérées dans vos documents, avec la phrase qui le prouve.' },
+    { id: 'm1', cle: 'La partie', voix: 'Découvrir mes compétences part de vos documents : un CV, une lettre, une recommandation. Il y repère ce que vous savez déjà faire, une compétence après l’autre, avec la phrase qui le prouve.', sous_titre: 'Découvrir mes compétences : repérées dans vos documents, avec la phrase qui le prouve.' },
     { id: 'm1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, un peu plus long, et l’autonomie demandée, des choix à faire.', sous_titre: 'Deux repères : un peu plus long, des choix à faire.' },
     { id: 'm2', cle: 'Déposer vos documents', voix: 'Vous déposez un ou plusieurs documents. Vous masquez ce qui est personnel. Puis un assistant en ligne les lit : vous copiez un message, et vous collez sa réponse dans la page.', sous_titre: 'Vous déposez vos documents, vous masquez le personnel, l’assistant les lit.' },
     { id: 'm3', cle: 'Rien n’est inventé', voix: 'Vous relisez ensuite chaque ligne. Rien n’est inventé : sans phrase de vos documents, pas de ligne. C’est exact, en partie exact, ou je retire : c’est vous qui décidez.', sous_titre: 'Rien n’est inventé. « C’est exact », « En partie exact » ou « Je retire » : vous décidez.' },

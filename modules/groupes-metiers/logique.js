@@ -9,7 +9,7 @@
 var GM_CHOIX_NIVEAU = [[2, 'Sans diplôme'], [3, 'CAP ou BEP'], [4, 'Bac'], [5, 'Bac + 2'], [6, 'Bac + 3'], [7, 'Bac + 5 ou plus'], [0, 'Ne pas répondre']];
 
 var GM_GROUPES = [
-  { cle: 'maintenant', titre: 'Accessibles avec votre niveau', aide: 'Le diplôme obligatoire est celui que vous avez, ou en dessous. Une formation peut tout de même être conseillée : touchez « Comment y accéder ».' },
+  { cle: 'maintenant', titre: 'Accessibles avec votre niveau', aide: 'Le diplôme obligatoire est celui que vous avez, ou en dessous. Une formation peut tout de même être conseillée : touchez « Comment y accéder ». Certains métiers demandent aussi un permis, un agrément ou une carte : c’est écrit sur la carte.' },
   { cle: 'formation', titre: 'Avec une formation', aide: 'Une formation vous en sépare. Beaucoup de formations professionnelles, comme les titres professionnels, s’apprennent surtout par la pratique et les stages, pas comme à l’université.' },
   { cle: 'chef', titre: 'Postes de chef, de responsable ou de directeur', aide: 'Une expérience du métier est souvent demandée avant ces postes. Ils sont toujours là, si vous voulez les regarder.' },
   { cle: 'loin', titre: 'Avec des études plus longues', aide: 'Plusieurs années d’études sont demandées.' },
@@ -56,6 +56,12 @@ function gmPratiqueDemandee(nom, code, experiences) {
   return demande && !gmDejaExerce(nom, experiences) ? demande : null;
 }
 
+// Consigne 1162 : sans niveau, mais avec un permis, un agrément ou une formation écrits (data/accesSansDiplome.js).
+function _gmAccesSansDiplome(code) {
+  var lire = typeof accesSansDiplome === 'function' ? accesSansDiplome : (typeof require === 'function' ? require('../../data/accesSansDiplome.js').accesSansDiplome : null);
+  return lire ? lire(code) : null;
+}
+
 // Le groupe d'un métier pour une personne de niveau connu.
 // metier : { nom, code, niveau (null ou 0 = non précisé) } ; parcours : { experiences: dossier.experiences, domaines: ['G16', ...] }.
 // Une expérience rapproche : un métier déjà exercé est accessible ; le même domaine sort un métier des « études plus longues », sans jamais le dire accessible.
@@ -67,7 +73,10 @@ function gmGroupe(metier, niveau, parcours) {
 function _gmGroupeNiveau(metier, niveau, parcours) {
   var p = parcours || {}, v = metier.niveau;
   if (gmDejaExerce(metier.nom, p.experiences)) { return { cle: 'maintenant', note: 'Vous avez déjà exercé ce métier.' }; }
-  if (!v) { return { cle: 'verifier', note: '' }; }
+  if (!v) {
+    var a = _gmAccesSansDiplome(metier.code);
+    return { cle: !a ? 'verifier' : (a[0] === 'a' ? 'maintenant' : 'formation'), note: '' };
+  }
   if (v <= niveau) { return { cle: 'maintenant', note: '' }; }
   var proche = v - niveau === 1 || (niveau === 2 && v <= 4);
   var domaine = !!(metier.code && p.domaines && p.domaines.indexOf(metier.code.slice(0, 3)) !== -1);

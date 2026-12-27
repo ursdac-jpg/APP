@@ -8,14 +8,14 @@ const { preparer } = require('./mesdocuments-commun');
 const haut = (p, titre) => p.evaluate(t => { const h = [...document.querySelectorAll('.buia-panneau h2')].find(x => x.textContent.indexOf(t) >= 0); return h ? Math.max(0, h.getBoundingClientRect().top + window.scrollY - 90) : 0; }, titre);
 module.exports = {
   cleApp: 'bien-utiliser-ia',
-  essentiel: 'Un module pour apprendre à écrire une demande claire à un assistant en ligne, et à vérifier sa réponse : quatre chemins au choix, ni test, ni note.',
+  essentiel: 'Une partie pour apprendre à écrire une demande claire à un assistant en ligne, et à vérifier sa réponse : quatre chemins au choix, ni test, ni note.',
   blocs: [
-    { id: 'c1', cle: 'Le module', voix: 'Bien utiliser l’IA vous apprend à écrire une demande claire à un assistant en ligne, et à vérifier sa réponse. Ni test, ni note : vous avancez à votre rythme.', sous_titre: 'Bien utiliser l’IA : écrire une demande claire, vérifier la réponse. Ni test, ni note.' },
-    { id: 'c1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, à votre rythme, et l’autonomie demandée, des choix à faire. Chaque chemin a ensuite ses propres repères.', sous_titre: 'Module : à votre rythme, des choix à faire. Chaque chemin a ses repères.' },
+    { id: 'c1', cle: 'La partie', voix: 'Bien utiliser l’IA vous apprend à écrire une demande claire à un assistant en ligne, et à vérifier sa réponse. Ni test, ni note : vous avancez à votre rythme.', sous_titre: 'Bien utiliser l’IA : écrire une demande claire, vérifier la réponse. Ni test, ni note.' },
+    { id: 'c1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, à votre rythme, et l’autonomie demandée, des choix à faire. Chaque chemin a ensuite ses propres repères.', sous_titre: 'La partie : à votre rythme, des choix à faire. Chaque chemin a ses repères.' },
     { id: 'c2', cle: 'Quatre chemins', voix: 'Il y a quatre chemins : comprendre, savoir comment l’assistant fonctionne, partir d’un papier ou d’une situation, ou écrire votre propre demande.', sous_titre: 'Quatre chemins, selon ce que vous voulez faire.' },
     { id: 'c3', cle: 'Ce que vous y trouvez', voix: 'Vous y trouvez des exercices courts avec des cas inventés, des modèles déjà écrits, et un coup de pouce pour protéger votre papier avant de le copier.', sous_titre: 'Des exercices, des modèles écrits, un coup de pouce pour protéger votre papier.' },
     { id: 'c4', cle: 'Ce que vous gardez', voix: 'Quand une demande marche bien, vous pouvez la garder sur votre disquette. Rien d’autre n’est enregistré, et rien ne quitte votre appareil, sauf ce que vous copiez vous-même.', sous_titre: 'Vous gardez ce qui marche sur votre disquette. Rien ne quitte votre appareil.' },
-    { id: 'c5', cle: 'Pour les professionnels', voix: 'Une partie est écrite pour les professionnels qui accompagnent des personnes. Et ce que le module dit des assistants est relu régulièrement.', sous_titre: 'Une partie pour les professionnels. Les informations sont relues régulièrement.' },
+    { id: 'c5', cle: 'Pour les professionnels', voix: 'Un passage est écrit pour les professionnels qui accompagnent des personnes. Et ce qui est dit des assistants est relu régulièrement.', sous_titre: 'Une partie pour les professionnels. Les informations sont relues régulièrement.' },
     { id: 'c6', cle: 'L’écran de départ', voix: 'Sur l’écran de départ, chaque chemin affiche ses deux repères, puis une phrase : choisissez ce chemin si, et la situation. Vous vous reconnaissez, et vous choisissez le vôtre. Aucun chemin n’est imposé.', sous_titre: 'Chaque chemin dit son temps, son autonomie, et dans quel cas le choisir. Aucun n’est imposé.' }
   ],
   async jouer(o) {

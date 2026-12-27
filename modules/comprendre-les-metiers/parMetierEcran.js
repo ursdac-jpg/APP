@@ -57,7 +57,10 @@ function pmCharger(rappel) {
 function _pmLib(D, t, i) { return D[t][i].lib; }
 function _pmLibC(D, c) { return _pmLib(D, c.t, c.i); }
 function _pmSecteurPill(D, r) { return '<button type="button" class="pill-btn" data-pmf="sectres" data-v="' + r[1] + '" title="Voir tous les métiers de ce secteur"><i class="bi bi-grid" aria-hidden="true"></i> ' + cmvE(D.secteurs[r[1]]) + '</button>'; }
-function _pmLigneAcces(r) { return '<div class="acces"><i class="bi bi-mortarboard" aria-hidden="true"></i> ' + (r[2] ? 'Accès : ' + PMC_LIB_NIVEAU[r[2]] : PMC_LIB_NIVEAU[0]) + '</div>'; }
+function _pmLigneAcces(r) {
+  var phrase = !r[2] && typeof accesSansDiplomePhrase === 'function' ? accesSansDiplomePhrase(r.code) : '';
+  return '<div class="acces"><i class="bi ' + (phrase ? 'bi-card-checklist' : 'bi-mortarboard') + '" aria-hidden="true"></i> ' + (phrase || (r[2] ? 'Accès : ' + PMC_LIB_NIVEAU[r[2]] : PMC_LIB_NIVEAU[0])) + '</div>';
+}
 
 /* ---------------- Cartes de métiers ---------------- */
 // Titre de la barre de pourcentage (décision Denis 18/11/2026) : il COMPLÈTE la carte au lieu de la répéter. La carte dit lesquelles de vos compétences le métier retrouve ;
@@ -191,7 +194,7 @@ function _pmBlocNiveau(D, S, nbSansNiveau) {
   return '<div class="bloc"><h3><i class="bi bi-mortarboard"></i> Niveau d’études' + _pmFermer('niv') + '</h3><p class="legende">Quel est votre niveau ? Les métiers qui demandent plus de diplôme descendent dans la liste, ils ne disparaissent pas.</p>' +
     '<div class="niveaux" role="group" aria-label="Niveau d’études">' + PMC_NIVEAUX.map(function (n) { return '<button type="button" data-pm="niv" data-v="' + n[0] + '" aria-pressed="' + (S.niveau === n[0]) + '">' + n[1] + '</button>'; }).join('') + '</div>' +
     '<p class="note mt-2 mb-1">' + PM_NOTE_NIVEAU + '</p>' +
-    '<p class="note mb-0">Pour ' + nbSansNiveau + ' métiers sur ' + D.m.length + ', la fiche officielle ne donne pas de diplôme (elle cite par exemple un permis, un certificat ou de l’expérience) : leur niveau est dit « non précisé ».</p></div>';
+    '<p class="note mb-0">Pour ' + nbSansNiveau + ' métiers sur ' + D.m.length + ', la fiche officielle ne donne pas de diplôme (elle cite par exemple un permis, un certificat ou de l’expérience) : leur niveau est dit « non précisé ». Quand un permis, un agrément ou une formation suffit, la carte du métier le dit.</p></div>';
 }
 function _pmBlocSecteur(D, S) {
   return '<div class="bloc"><h3><i class="bi bi-diagram-3"></i> Secteur' + _pmFermer('sec') + '</h3><p class="legende">Choisissez un ou plusieurs secteurs. Le secteur choisi passe en priorité : les métiers des autres secteurs descendent nettement dans la liste et n’apparaissent que s’ils retrouvent presque tout le reste de vos choix.</p><div class="secteurs" role="group" aria-label="Secteurs">' +

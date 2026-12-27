@@ -36,7 +36,7 @@ module.exports = {
     await C.versTexte(o, 'Ce qui va se passer', 110);
     await o.finDeVoix(0.3);
     await o.bloc('r4');
-    await C.versTexte(o, 'Ce que ce module ne fait pas', 110);
+    await C.versTexte(o, 'Ce que cette partie ne fait pas', 110);
     await o.finDeVoix(0.3);
     await o.cliquer(p.locator('#btnDecouverteCommencer'), 700); await dormir(1.5);
     await o.bloc('rq');

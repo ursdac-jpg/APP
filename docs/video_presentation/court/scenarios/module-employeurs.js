@@ -8,10 +8,10 @@ module.exports = {
   cleApp: 'employeurs',
   essentiel: 'Des adresses d’employeurs de votre département, rangées par secteur, pour candidater même quand il n’y a pas d’annonce.',
   blocs: [
-    { id: 'm1', cle: 'Le module', voix: 'Employeurs près de chez moi vous donne des adresses d’employeurs de votre département, pour candidater même quand il n’y a pas d’annonce.', sous_titre: 'Employeurs près de chez moi : des adresses, même sans annonce.' },
+    { id: 'm1', cle: 'La partie', voix: 'Employeurs près de chez moi vous donne des adresses d’employeurs de votre département, pour candidater même quand il n’y a pas d’annonce.', sous_titre: 'Employeurs près de chez moi : des adresses, même sans annonce.' },
     { id: 'm1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, rapide, et l’autonomie demandée, pas à pas.', sous_titre: 'Deux repères : rapide, pas à pas.' },
-    { id: 'm2', cle: 'Département et secteur', voix: 'Beaucoup d’emplois ne sont jamais annoncés. Vous choisissez votre département, puis un secteur, ou vous tapez un métier.', sous_titre: 'Beaucoup d’emplois ne sont pas annoncés. Votre département, puis un secteur ou un métier.' },
-    { id: 'm3', cle: 'La liste et une fiche', voix: 'Vous voyez la liste des employeurs, par commune. Chaque fiche donne des conseils pour candidater, et mène au site de l’employeur et à la page où il publie ses offres.', sous_titre: 'La liste par commune. Chaque fiche : des conseils, le site, les offres publiées.' },
+    { id: 'm2', cle: 'Département et secteur', voix: 'Beaucoup d’emplois ne sont jamais annoncés. Vous choisissez votre département, puis un des vingt et un secteurs, ou vous tapez un métier. Trois entrées sont aussi proposées : les employeurs qui publient leurs offres, les agences d’intérim, et l’insertion par l’activité économique.', sous_titre: 'Votre département, puis un secteur ou un métier. Trois autres entrées : offres publiées, intérim, insertion.' },
+    { id: 'm3', cle: 'La liste et une fiche', voix: 'Vous choisissez une ou plusieurs communes, ou toute la liste. Chaque fiche donne les coordonnées, et, quand l’employeur en a, son site et la page de ses offres.', sous_titre: 'Des communes, ou toute la liste. Chaque fiche : les coordonnées, le site et les offres s’il y en a.' },
     { id: 'm4', cle: 'Ce que ce n’est pas', voix: 'Ce n’est pas une liste d’offres, ni une recommandation : les listes ne sont pas complètes, et une erreur peut être signalée. Les offres publiées se trouvent sur les pages des employeurs eux-mêmes.', sous_titre: 'Pas une liste d’offres, ni une recommandation. Une erreur peut se signaler.' },
     { id: 'm5', cle: 'Pour la suite', voix: 'Votre CV et votre lettre se préparent dans Me préparer à candidater. Pour le logement ou les déplacements, c’est Qui fait quoi.', sous_titre: 'CV et lettre : « Me préparer à candidater ». Autres besoins : « Qui fait quoi ».' }
   ],
@@ -36,6 +36,7 @@ module.exports = {
     await o.bloc('m3');
     await o.cliquer(p.locator('[data-mt-secteur="proprete"]'), 700); await dormir(1.5);
     await o.cliquer(p.locator('[data-mt-commune="secteur"][data-mt-commune-v="Limoges"]'), 700); await dormir(1.5);
+    await o.cliquer(p.locator('[data-mt-nature]', { hasText: 'Enseignes' }), 700); await dormir(1.2);
     await o.cliquer(p.locator('[data-mt-fiche="onet-proprete"]'), 700); await dormir(1.5);
     await p.evaluate(() => window.scrollTo(0, 0)); await dormir(0.8);
     await o.defiler(350, 1300); await dormir(0.6);

@@ -256,7 +256,7 @@ function _cmaCarte(m, etat, N, premier, note) {
   var extra = '<div class="cml-let">' + cmvLettres((typeof LETTRES_RIASEC_ROME !== 'undefined' && LETTRES_RIASEC_ROME[m.rome]) || '') + '</div>' +
     '<div class="cml-pct" role="img" aria-label="Ressemblance avec vos choix : ' + pct + ' pour cent' + (avant !== null ? ' (avant ce que vous voulez éviter : ' + avant + ' pour cent)' : '') + '"><span class="cml-note">Ressemblance avec vos choix</span><div class="piste"><span style="width:' + pct + '%"></span></div><b>' + (avant !== null ? '<span class="cml-avant">' + avant + ' %</span>' : '') + pct + ' %</b></div>' +
     '<p class="cml-note mb-0">' + nbTrouves + ' de vos ' + N + ' choix retrouvés dans ce métier.</p>' + _cmaLignePriorites(m, etat) +
-    '<p class="cml-note mb-0"><i class="bi bi-mortarboard" aria-hidden="true"></i> Accès : ' + cmlLibelleNiveauAcces(niveau) + '.</p>' + cond;
+    gmLigneAccesHTML(m.rome, niveau) + cond;
   extra += _cmaPourquoi(m, N, nbTrouves, premier);
   if (premier) { extra += _cmaProchesDeLaPremiere(m, etat); }
   return cmvCarteMetier(m, extra, { premier: premier, etiquette: premier ? 'Première proposition' : '', retenir: 2, aEviter: avant !== null, proposition: true, note: note });

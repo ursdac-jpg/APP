@@ -60,8 +60,13 @@ function gmGroupesHTML(cle, elements, lire, niveau, carte, grille) {
 
 // ---------------- Ce que chaque carte ajoute ----------------
 // Lignes : niveau d'accès (sauf si la carte le dit déjà), métier réglementé, ce que l'expérience apporte.
+// La ligne « Accès » : le niveau, ou ce qu’il faut obtenir quand aucun diplôme n’est cité (consigne 1162).
+function gmLigneAccesHTML(code, niveau) {
+  var phrase = !niveau && typeof accesSansDiplomePhrase === 'function' ? accesSansDiplomePhrase(code) : '';
+  return '<p class="cml-note mb-0"><i class="bi ' + (phrase ? 'bi-card-checklist' : 'bi-mortarboard') + '" aria-hidden="true"></i> ' + (phrase || 'Accès : ' + cmlLibelleNiveauAcces(niveau) + '.') + '</p>';
+}
 function gmLignesCarte(code, niveau, note, sansAcces) {
-  return (sansAcces ? '' : '<p class="cml-note mb-0"><i class="bi bi-mortarboard" aria-hidden="true"></i> Accès : ' + cmlLibelleNiveauAcces(niveau) + '.</p>') +
+  return (sansAcces ? '' : gmLigneAccesHTML(code, niveau)) +
     (typeof METIERS_REGLEMENTES !== 'undefined' && METIERS_REGLEMENTES[code] ? '<p class="cml-note mb-0"><i class="bi bi-shield-check" aria-hidden="true"></i> Métier réglementé : des conditions précises sont obligatoires pour l’exercer.</p>' : '') +
     (note ? '<p class="gm-exp mb-0"><i class="bi bi-briefcase" aria-hidden="true"></i> ' + note + '</p>' : '') +
     (note === 'Vous avez déjà exercé ce métier.' ? '' : gmLignePratiqueHTML(code));
@@ -116,7 +121,7 @@ function gmBoutonEcarterHTML(nom) {
 // Un loisir ne compte que si la personne dit le pratiquer régulièrement depuis plusieurs années (dossier.loisirsLongs) ; ses métiers sont montrés à part (data/loisirsMetiers.js).
 function _gmLigneIdee(nom) {
   var f = metierParNom(nom);
-  return '<div class="gm-ligne"><span><b>' + _gmE(nom) + '</b> <span class="cml-pill">Accès : ' + cmlLibelleNiveauAcces(f ? niveauAccesMetier(f) : null) + '</span></span>' + gmLignePratiqueHTML(f && f.rome) + '<span class="gm-boutons">' +
+  return '<div class="gm-ligne"><span><b>' + _gmE(nom) + '</b> <span class="cml-pill">Accès : ' + cmlLibelleNiveauAcces(f ? niveauAccesMetier(f) : null, f && f.rome) + '</span></span>' + gmLignePratiqueHTML(f && f.rome) + '<span class="gm-boutons">' +
     (f && f.rome ? '<button type="button" class="btn btn-outline-secondary" data-ouvrir-fiche-metier="' + _gmE(nom) + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Fiche du métier</button>' : '') +
     gmBoutonEcarterHTML(nom) + '</span></div>';
 }

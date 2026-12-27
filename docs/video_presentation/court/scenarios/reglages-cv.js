@@ -22,7 +22,7 @@ module.exports = {
     { id: 'g10', cle: 'Formations', voix: 'Les formations : toutes, ou seulement les plus utiles ; en version complète, ou optimisée pour tenir sur la page. Là aussi, vous pouvez changer le nom de la rubrique.', sous_titre: 'Formations : lesquelles, version complète ou optimisée.' },
     { id: 'g11', cle: 'Autres rubriques', voix: 'Les autres rubriques : logiciels et outils, centres d’intérêt, langues, certifications, informations complémentaires. Vous affichez ce qui vous sert, et vous pouvez ranger les listes courtes sur deux colonnes.', sous_titre: 'Autres rubriques : vous affichez ce qui vous sert.' },
     { id: 'g12', cle: 'Mise en page et texte', voix: 'Mise en page et texte : la police et sa taille, pour le texte ou pour les titres, l’espace entre les lignes, les marges de la page, la forme des compétences et des puces, la casse des titres, le trait entre les expériences.', sous_titre: 'Police, taille, interligne, marges, forme des puces, casse des titres.' },
-    { id: 'g13', cle: 'Format', voix: 'Le format : l’A4 sur une page, l’A4 complet, l’A4 essentiel, ou un mini CV en A5, à la verticale ou à l’horizontale.', sous_titre: 'Format : A4 sur une page, complet, essentiel, ou mini CV A5.' },
+    { id: 'g13', cle: 'Format', voix: 'Le format : l’A4 sur une page, l’A4 complet, ou un mini CV en A5, à la verticale ou à l’horizontale.', sous_titre: 'Format : A4 sur une page, complet, ou mini CV A5.' },
     { id: 'g14', cle: 'Réglages avancés', voix: 'Et les réglages avancés, pour aller plus loin : texte justifié, trait entre les deux colonnes, coin coloré en haut à gauche, petits carrés devant les coordonnées. Le bouton « Revenir au modèle de départ » annule vos réglages, et « Revenir au choix simple » ramène aux réglages simples. Et pour retoucher directement sur le CV en grand, le grand aperçu a son propre film.', sous_titre: 'Réglages avancés. « Revenir au modèle de départ » annule vos réglages.' }
   ],
   async jouer(o) {
@@ -131,8 +131,8 @@ module.exports = {
     await o.finDeVoix(0.3);
     await o.bloc('g13');
     await carte('cFormat');
-    await o.survol(p.locator('[data-mep-format-simple="a4-essentiel"]'), 700); await dormir(0.4);
-    await o.survol(p.locator('[data-mep-format-simple="a5-portrait"]'), 700); await dormir(0.4);
+    await o.survol(p.locator('.fmt-tuile[data-mep-format-simple="a4-integral"]'), 700); await dormir(0.4);
+    await o.survol(p.locator('.fmt-tuile[data-mep-format-simple="a5-portrait"]'), 700); await dormir(0.4);
     await o.finDeVoix(0.3);
     await o.bloc('g14');
     await carte('cAvance');

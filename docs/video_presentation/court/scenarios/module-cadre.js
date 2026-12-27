@@ -8,7 +8,7 @@ module.exports = {
   cleApp: 'cadre',
   essentiel: 'Des fiches courtes sur les règles et les droits liés à l’emploi, à la formation et aux aides, en langage simple, avec la source officielle et la date.',
   blocs: [
-    { id: 'c1', cle: 'Le module', voix: 'Comprendre le cadre vous explique les règles et les droits qui touchent à l’emploi, à la formation et aux aides, en langage simple.', sous_titre: 'Comprendre le cadre : les règles et les droits, en langage simple.' },
+    { id: 'c1', cle: 'La partie', voix: 'Comprendre le cadre vous explique les règles et les droits qui touchent à l’emploi, à la formation et aux aides, en langage simple.', sous_titre: 'Comprendre le cadre : les règles et les droits, en langage simple.' },
     { id: 'c1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, rapide, et l’autonomie demandée, pas à pas.', sous_titre: 'Deux repères : rapide, pas à pas.' },
     { id: 'c2', cle: 'Département et rubriques', voix: 'Vous choisissez votre département, parce que certaines aides changent d’un territoire à l’autre. Puis vous voyez des rubriques : emploi et contrats, se former, handicap, logement, mobilité.', sous_titre: 'Votre département, puis des rubriques : emploi, formation, logement, mobilité…' },
     { id: 'c3', cle: 'Sources et dates', voix: 'Chaque fiche renvoie vers la source officielle et indique sa date. Vous pouvez aussi voir ce qui a changé récemment, les délais à ne pas rater, et les alertes contre les arnaques.', sous_titre: 'Sources officielles et dates. Ce qui a changé, les délais, les alertes arnaques.' },

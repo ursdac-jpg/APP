@@ -12,13 +12,13 @@ module.exports = {
   cleApp: 'bilan',
   essentiel: 'L’état des lieux de votre CV : ce qui est solide, ce qui peut faire hésiter un recruteur, ce qui peut s’améliorer. Ni une note, ni un jugement.',
   blocs: [
-    { id: 'b1', cle: 'Le module', voix: 'Analyser ma candidature fait l’état des lieux de votre CV : ce qui est solide, ce qui peut faire hésiter un recruteur, ce qui peut s’améliorer.', sous_titre: 'Analyser ma candidature : ce qui est solide, ce qui peut faire hésiter, ce qui peut s’améliorer.' },
+    { id: 'b1', cle: 'La partie', voix: 'Analyser ma candidature fait l’état des lieux de votre CV : ce qui est solide, ce qui peut faire hésiter un recruteur, ce qui peut s’améliorer.', sous_titre: 'Analyser ma candidature : ce qui est solide, ce qui peut faire hésiter, ce qui peut s’améliorer.' },
     { id: 'b1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, un peu plus long, et l’autonomie demandée, pas à pas.', sous_titre: 'Deux repères : un peu plus long, pas à pas.' },
     { id: 'b2', cle: 'Les étapes', voix: 'Votre CV n’est pas vous : ce n’est ni une note, ni un jugement. Vous déposez votre CV, vous masquez vos coordonnées, vous indiquez l’offre visée si vous en avez une. Un assistant en ligne le lit, et vous collez sa réponse.', sous_titre: 'Ni une note, ni un jugement. Votre CV masqué, l’offre visée, la réponse de l’assistant.' },
     { id: 'b3', cle: 'Le rapport', voix: 'Le rapport commence par une synthèse, puis la première lecture du recruteur : ce qu’il perçoit en quelques secondes.', sous_titre: 'Le rapport : une synthèse, puis la première lecture du recruteur.' },
     { id: 'b4', cle: 'Point par point', voix: 'Chaque dimension est classée : convaincante, ou à ajuster. Pour chaque point, vous pouvez le garder comme Repère, dire que vous en avez pris connaissance, ou que vous n’êtes pas d’accord. Rien n’est effacé.', sous_titre: 'Chaque point : à garder comme Repère, « pris connaissance » ou « pas d’accord ». Rien n’est effacé.' },
     { id: 'b5', cle: 'Les recommandations', voix: 'Les recommandations sont concrètes, de la plus importante à la moindre. Vous corrigez dans l’application, ou vous imprimez une fiche de synthèse.', sous_titre: 'Des recommandations concrètes. Corriger dans l’application, ou imprimer une fiche de synthèse.' },
-    { id: 'b6', cle: 'Les autres modules', voix: 'Ce module regarde l’état du CV. Un regard sur mon CV imagine la lecture d’un recruteur, et Les mots de votre CV compare le vocabulaire.', sous_titre: 'Ici, l’état du CV. Le regard d’un recruteur et les mots du CV sont d’autres modules.' }
+    { id: 'b6', cle: 'Les autres parties', voix: 'Cette partie regarde l’état du CV. Un regard sur mon CV imagine la lecture d’un recruteur, et Les mots de votre CV compare le vocabulaire.', sous_titre: 'Ici, l’état du CV. Le regard d’un recruteur et les mots du CV sont d’autres parties.' }
   ],
   async jouer(o) {
     const p = o.p;
@@ -68,7 +68,9 @@ module.exports = {
     await o.bloc('b5');
     await o.cliquer(p.locator('summary', { hasText: 'Recommandations' }).first(), 900); await dormir(0.8);
     await o.defiler(500, 1500); await dormir(0.6);
-    await o.survol(p.locator('button', { hasText: 'Imprimer une fiche de synthèse' }), 900); await dormir(0.6);
+    const yPage = await p.evaluate(() => { const b = [...document.querySelectorAll('button')].find(e => e.textContent.trim() === 'Imprimer ou enregistrer en PDF'); return b.getBoundingClientRect().top + window.scrollY - 560; });
+    await o.defiler(yPage, 1300); await dormir(0.3);
+    await o.survol(p.locator('button', { hasText: 'Imprimer ou enregistrer en PDF' }), 800); await dormir(0.6);
     await o.survol(p.locator('#btnAgirOrganiserCV'), 800); await dormir(0.6);
     await o.finDeVoix(0.3);
     await o.bloc('b6');

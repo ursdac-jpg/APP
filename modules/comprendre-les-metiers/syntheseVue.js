@@ -17,7 +17,7 @@ function _synCeuxQuiParlent(etat) {
   var oui = typeof cmrMesAvis === 'function' && etat.reactions ? cmrMesAvis(etat, 'oui') : [];
   if (!oui.length) { return ''; }
   return '<p class="cml-note mb-1 mt-2">Ceux qui vous parlent :</p>' + oui.slice(0, SYN_NB_METIERS_AFFICHES[2]).map(function (m) {
-    return _synLigneMetier(2, m.nom, m.rome, '', '<span class="cml-pill">Niveau d’accès : ' + cmlLibelleNiveauAcces(cmlNiveauDeMetier(m)) + '</span>');
+    return _synLigneMetier(2, m.nom, m.rome, '', '<span class="cml-pill">Niveau d’accès : ' + cmlLibelleNiveauAcces(cmlNiveauDeMetier(m), m.rome) + '</span>');
   }).join('');
 }
 // Un passage non fait : une invitation, jamais une obligation. Le bouton mène au chemin correspondant.
@@ -56,7 +56,7 @@ function _synBlocPassage1(etat) {
   var niveau = fiche ? cmlNiveauDeMetier(fiche) : null;
   h += '<div class="cml-fiche-retenue"><div class="nom">' + cmvE(r.nom) + '</div><ul>' +
     (fiche && fiche.secteur ? '<li><i class="bi bi-diagram-3" aria-hidden="true"></i> Secteur : ' + cmvE(fiche.secteur) + '</li>' : '') +
-    (fiche ? '<li><i class="bi bi-mortarboard" aria-hidden="true"></i> Niveau d’accès : ' + cmlLibelleNiveauAcces(niveau) + '</li>' : '') + '</ul></div>' +
+    (fiche ? '<li><i class="bi bi-mortarboard" aria-hidden="true"></i> Niveau d’accès : ' + cmlLibelleNiveauAcces(niveau, fiche.rome) + '</li>' : '') + '</ul></div>' +
     _synLigneRetenu(1) +
     '<p class="cml-note mb-0">Pour en retenir un autre, retournez dans « Chercher un métier » : vos choix y sont gardés.</p>';
   return h + '</div>';
@@ -72,7 +72,7 @@ function _synBlocFiltreFormation(passage, caches) {
     h += '<p class="cml-note mb-1 mt-2"><b>' + caches.length + ' métier' + (caches.length > 1 ? 's sont cachés' : ' est caché') + '</b> : ' + (caches.length > 1 ? 'ils demandent' : 'il demande') + ' plus de formation que vous ne l’avez choisi. ' +
       '<button type="button" class="btn btn-outline-primary btn-sm" data-cml="synVoirMasques" data-passage="' + passage + '" aria-expanded="' + ouvert + '">' + (ouvert ? 'Cacher ces métiers' : 'Voir ces métiers') + '</button></p>';
     if (ouvert) {
-      h += '<ul class="mb-1">' + caches.map(function (x) { return '<li>' + cmvE(x.nom) + ' <span class="cml-note">(' + cmlLibelleNiveauAcces(x.niveau) + ')</span></li>'; }).join('') + '</ul>' +
+      h += '<ul class="mb-1">' + caches.map(function (x) { return '<li>' + cmvE(x.nom) + ' <span class="cml-note">(' + cmlLibelleNiveauAcces(x.niveau, x.m ? x.m.rome : x.rome) + ')</span></li>'; }).join('') + '</ul>' +
         '<p class="cml-note mb-0">Ces métiers restent possibles : le chemin passe par une formation, et la lecture en parle. Aucun n’est écarté définitivement.</p>';
     }
   }
@@ -93,7 +93,7 @@ function _synBlocPassage2(etat) {
     '<p class="cml-note mb-1 mt-2">Les métiers qui retrouvent le plus de vos choix. Retenez celui qui vous attire le plus (un seul) :</p>' +
     liste.map(function (m) {
       var pct = Math.max(0, Math.min(100, Math.round(m.score || 0)));
-      return _synLigneMetier(2, m.nom, m.rome, '<span class="cml-pill">Retrouve ' + pct + ' % de mes choix</span> ', '<span class="cml-pill">Niveau d’accès : ' + cmlLibelleNiveauAcces(cmlNiveauDeMetier(m)) + '</span>');
+      return _synLigneMetier(2, m.nom, m.rome, '<span class="cml-pill">Retrouve ' + pct + ' % de mes choix</span> ', '<span class="cml-pill">Niveau d’accès : ' + cmlLibelleNiveauAcces(cmlNiveauDeMetier(m), m.rome) + '</span>');
     }).join('') +
     '<div style="margin-top:.6rem"><button type="button" class="btn btn-outline-primary" data-cml="synChemin" data-chemin="actions"><i class="bi bi-list-ul" aria-hidden="true"></i> Voir tous les métiers proposés</button></div>';
   return h + '</div>';
@@ -161,7 +161,7 @@ function _synBlocPassage3(etat) {
       (g.tous.length > g.items.length ? ' Les autres sont dans la liste complète plus bas.' : '') + '</p>' + lignes + '</div>';
   }).join('');
   h += _synBlocAffiner(entrees, aff);
-  h += cmvBlocPeuOffres(P3.aPart, etat, 'syn', function (x) { return _synLigneMetier(3, x.metier.nom, x.metier.rome, '<span class="cml-let">' + cmvLettres(x.lettres) + '</span>', '<span class="cml-pill">Niveau d’accès : ' + cmlLibelleNiveauAcces(x.niveau) + '</span>' + cmvInfosPeuOffres(x.metier)); });
+  h += cmvBlocPeuOffres(P3.aPart, etat, 'syn', function (x) { return _synLigneMetier(3, x.metier.nom, x.metier.rome, '<span class="cml-let">' + cmvLettres(x.lettres) + '</span>', '<span class="cml-pill">Niveau d’accès : ' + cmlLibelleNiveauAcces(x.niveau, x.metier.rome) + '</span>' + cmvInfosPeuOffres(x.metier)); });
   h += '<details class="cml-depli"><summary>Pourquoi ces métiers, et dans cet ordre ?</summary><div class="corps">' +
     '<p>France Travail donne à chaque métier une ou deux lettres. Un métier est retenu quand <b>ses lettres retombent sur les vôtres, dans le même ordre</b> : sa première lettre compte plus que la seconde, et vos premières lettres comptent plus que les suivantes.</p>' +
     '<p>Pour départager les métiers qui ont les mêmes lettres, l’application regarde, dans cet ordre :</p><ol><li>les lettres exactes ;</li><li>vos réponses aux questions « Affiner mes métiers » : chaque réponse que le métier retrouve compte pour un ;</li><li>si tout est égal, les métiers sont montrés ensemble, « à égalité », sans qu’aucun soit placé avant l’autre.</li></ol>' +
@@ -176,7 +176,7 @@ function _synBlocPassage3(etat) {
 // Une ligne de métier du passage 3 : ses lettres, le niveau d'accès, et pour chaque réponse retrouvée une raison écrite au ton prudent.
 function _synLigneMetierDepartage(x) {
   var raisons = x.raisons.length ? '<ul class="cml-raisons">' + x.raisons.map(function (r) { return '<li><i class="bi bi-check2" aria-hidden="true"></i>' + cmvE(r) + '</li>'; }).join('') + '</ul>' : '';
-  return _synLigneMetier(3, x.nom, x.rome, '<span class="cml-let">' + cmvLettres(x.lettres) + '</span>', '<span class="cml-pill">Niveau d’accès : ' + cmlLibelleNiveauAcces(x.niveau) + '</span>' + raisons);
+  return _synLigneMetier(3, x.nom, x.rome, '<span class="cml-let">' + cmvLettres(x.lettres) + '</span>', '<span class="cml-pill">Niveau d’accès : ' + cmlLibelleNiveauAcces(x.niveau, x.rome) + '</span>' + raisons);
 }
 
 // « Affiner mes métiers » : seulement les questions qui séparent réellement les métiers en lice ; aucun nombre de métiers ; « Peu importe » laisse la question de côté.

@@ -1,6 +1,8 @@
 {
- "_lisezMoi": "Textes officiels « accès au métier » relus en entier le 27/12/2026 (consigne 1159), à la demande de Denis. Niveau retenu : le plus bas diplôme qui permet d’entrer sans avoir déjà exercé le métier (la voie « avec une expérience, sans diplôme » ne l’abaisse pas : un métier déjà exercé est rangé accessible par ailleurs). Toutes les fiches relues sont listées, corrigées ou non : ce niveau passe avant les autres. Complété le même jour (consigne 1160) par les métiers dont le texte dit « sans diplôme » ou « sans qualification » sans exiger d’expérience.",
+ "_lisezMoi": "Textes officiels « accès au métier » relus en entier le 27/12/2026 (consigne 1159), à la demande de Denis. Niveau retenu : le plus bas diplôme qui permet d’entrer sans avoir déjà exercé le métier (la voie « avec une expérience, sans diplôme » ne l’abaisse pas : un métier déjà exercé est rangé accessible par ailleurs). Toutes les fiches relues sont listées, corrigées ou non : ce niveau passe avant les autres. Complété le même jour (consigne 1160) par les métiers dont le texte dit « sans diplôme » ou « sans qualification » sans exiger d’expérience, puis (consigne 1161) par ceux dont le texte le dit avec d’autres mots (« pas conditionné par un diplôme », « aucune de ces formations n’est obligatoire »).",
  "niveaux": {
+  "G1702": 2,
+  "L1207": 2,
   "A1101": 2,
   "A1203": 2,
   "A1210": 2,

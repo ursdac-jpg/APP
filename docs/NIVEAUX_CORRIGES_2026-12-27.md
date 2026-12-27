@@ -138,3 +138,14 @@ Gardés tels quels, à confirmer par vous : « Chef des ventes » (sans diplôme
 | Étancheur | CAP ou BEP |
 
 Gardés plus haut, à confirmer par vous : « Préparateur mental du sport », « Conseiller en développement personnel » et « Logisticien » (le texte dit qu’aucun diplôme n’est obligatoire, mais qu’un Bac+2 est recommandé ou demandé), « Animateur 2D 3D » (sans diplôme seulement avec des qualités artistiques), « Surveillant en milieu scolaire » et « Agent d’administration des douanes » (texte officiel contradictoire), « Croupier » (formation de niveau Bac).
+
+## Complément du 27/12/2026 (consigne 1161) : la même chose dite avec d’autres mots
+
+La recherche précédente ne cherchait que « sans diplôme » et « sans qualification ». Tous les textes officiels ont été repassés avec les autres tournures ; 57 métiers relus.
+
+| Métier | Avant | Maintenant |
+|---|---|---|
+| Cascadeur | Bac + 3 | Sans diplôme (longue pratique : ligne sur la carte, jamais proposé en premier) |
+| Bagagiste en établissement hôtelier | CAP ou BEP | Sans diplôme |
+
+Gardés, à confirmer par vous : « Barista » (« accessible avec un CAP [...] aucune certification n’est légalement obligatoire ») et « Brasseur de bière » (aucune certification obligatoire, mais un CQP ou un brevet professionnel permet d’accéder au métier) : leur texte « Au quotidien » dit « aucun diplôme obligatoire » alors que la carte dit « CAP ou BEP » ou « Bac ». « Responsable de secteur d’aide à domicile » (« sans conditions réglementaires », Bac + 2 « voie d’accès possible »).

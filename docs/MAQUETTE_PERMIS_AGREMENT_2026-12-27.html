@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : métiers à permis, agrément ou formation courte</title>
+<!-- Maquette (consigne 1162). L'application est ouverte telle quelle en dessous ; seuls le rangement et une ligne sur les cartes changent.
+     Les conditions écrites viennent du texte officiel « accès au métier » de chaque fiche.
+     Rien n'est enregistré, rien n'est modifié dans l'application. À ouvrir depuis le serveur local, pas depuis le fichier. -->
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; font-family: system-ui, sans-serif; }
+  .mq-barre { border-bottom: 2px solid #1452d6; padding: .5rem .8rem; background: #fff; max-height: 45vh; overflow-y: auto; }
+  .mq-barre .btn { min-height: 38px; }
+  .mq-ligne { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .35rem; }
+  .mq-etat { margin: 0; font-size: .9rem; }
+  .mq-barre summary { cursor: pointer; font-weight: 600; margin-top: .35rem; }
+  .mq-barre table { font-size: .85rem; }
+  iframe { flex: 1; border: 0; width: 100%; min-height: 300px; }
+  .mq-attente { padding: 1rem; }
+</style>
+</head>
+<body>
+<div class="mq-barre" id="barre">
+  <div class="mq-ligne">
+    <strong>Essayez avec :</strong>
+    <span id="personnes" class="d-contents"></span>
+    <button type="button" class="btn btn-sm btn-outline-secondary" id="theme">Mode sombre ou clair</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" id="fermer" aria-label="Fermer la barre de la maquette"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+  </div>
+  <div id="reglages"></div>
+  <div class="mq-ligne">
+    <button type="button" class="btn btn-sm btn-outline-primary" id="voir">Aller à la carte concernée suivante</button>
+    <span class="mq-etat" id="etat" role="status"></span>
+  </div>
+  <details id="relire"><summary>Relire toutes les phrases ajoutées aux cartes</summary><div id="table"></div></details>
+</div>
+<p class="mq-attente" id="attente" role="status">Ouverture de l’application…</p>
+<iframe id="app" title="L’application" src="../index.html?maquette=permis"></iframe>
+
+<!-- Ce texte est exécuté dans l'application : c'est ce qui serait codé si la maquette est retenue. -->
+<script type="text/plain" id="ajout">
+var MQ_BASE = JSON.stringify(dossier);
+var MQ_R = { courte: 'formation', ordre: 'reponses' };
+// 'a' : un permis, un agrément, une carte ou un certificat de conduite. 'f' : un certificat ou un titre obtenu après une formation.
+var MQ_COND = {
+  K1310: ['a', 'un agrément du Département, avec une formation de 120 heures (sauf exceptions)'],
+  K1309: ['a', 'un agrément, délivré après 60 heures de formation'],
+  K1312: ['a', 'un agrément du Département'],
+  N4102: ['a', 'le permis B'],
+  N4131: ['a', 'le permis B depuis 3 ans, une attestation de la préfecture et la carte professionnelle de taxi'],
+  N4112: ['a', 'le permis B depuis 3 ans, un casier judiciaire vierge et l’avis favorable d’un médecin'],
+  N4124: ['a', 'le permis A (moto) depuis 3 ans, une attestation de la préfecture et une carte professionnelle'],
+  N4128: ['a', 'le permis B et une attestation de la préfecture après une visite médicale'],
+  N4108: ['a', 'le permis B, une attestation de la préfecture et une formation dans les deux mois après l’embauche'],
+  N4130: ['a', 'le permis B avec au moins 10 points et un casier judiciaire vierge'],
+  N4134: ['a', 'le permis B (hors période probatoire) et une formation obligatoire, à renouveler tous les 5 ans'],
+  N4109: ['a', 'le permis D (autocar) et la carte de qualification de conducteur'],
+  N4127: ['a', 'la carte de qualification de conducteur de car, à renouveler tous les 5 ans'],
+  N4114: ['a', 'le permis C ou CE (poids lourd), la formation obligatoire des conducteurs et des certificats pour les matières dangereuses'],
+  N1101: ['a', 'un certificat de conduite en sécurité (CACES), ou une autorisation donnée par l’employeur après une formation'],
+  N1111: ['a', 'un certificat de conduite en sécurité (CACES) pour pont roulant'],
+  N1114: ['a', 'un certificat de conduite en sécurité (CACES) pour engins de chantier'],
+  N2203: ['a', 'un certificat de conduite en sécurité (CACES) pour les engins de piste'],
+  N3204: ['a', 'un certificat de conduite en sécurité (CACES)'],
+  N4403: ['a', 'une formation à la sécurité ferroviaire, une visite médicale et des tests'],
+  K2504: ['f', 'une qualification, la carte professionnelle de sécurité et un casier judiciaire vierge'],
+  K2506: ['f', 'une formation certifiante, la carte professionnelle de sécurité, un casier judiciaire vierge et l’aptitude au port d’arme'],
+  N1208: ['f', 'une formation certifiante, la carte professionnelle de sécurité et un casier judiciaire vierge'],
+  I1322: ['f', 'une formation certifiante, la carte professionnelle de sécurité et un casier judiciaire vierge'],
+  K2507: ['f', 'le titre d’agent de sûreté aéroportuaire, la carte professionnelle, et être européen avec un casier judiciaire vierge'],
+  K2510: ['f', 'un titre d’agent de sécurité, un titre d’agent cynophile et la carte professionnelle'],
+  K2512: ['f', 'le certificat de qualification d’agent de sûreté portuaire'],
+  H2703: ['f', 'un certificat de qualification (CQP) et une habilitation électrique'],
+  H2704: ['f', 'un certificat de qualification (CQP) et une habilitation électrique'],
+  G1232: ['f', 'le certificat de qualification (CQP) de parcours en hauteur et une formation aux premiers secours'],
+  G1230: ['f', 'un certificat ou un brevet de tourisme équestre'],
+  G1234: ['f', 'un certificat d’attelage de chiens, une formation aux soins des chiens et aux premiers secours'],
+  I1211: ['f', 'un certificat de qualification (CQP) d’agent de stationnement'],
+  I1408: ['f', 'un certificat de qualification (CQP) de réparation'],
+  I1506: ['f', 'une formation de travaux sur cordes, niveau superviseur'],
+  I1511: ['f', 'une formation de travaux sur cordes, niveau technicien'],
+  I1512: ['f', 'une formation de travaux sur cordes, niveau programmateur'],
+  I1502: ['f', 'un certificat de travail sous pression et un titre professionnel de scaphandrier'],
+  I1508: ['f', 'une formation sur l’amiante et un certificat de désamiantage, parfois proposés par l’entreprise'],
+  I1619: ['f', 'un titre à finalité professionnelle de mécanicien cycles'],
+  I1625: ['f', 'un titre professionnel de carrossier réparateur'],
+  I1628: ['f', 'un titre à finalité professionnelle'],
+  I1629: ['f', 'un certificat de qualification professionnelle (CQP)'],
+  I1632: ['f', 'un certificat de qualification professionnelle (CQP)'],
+  I1617: ['f', 'un titre ou certificat de contrôleur technique et un agrément de la préfecture'],
+  J1312: ['f', 'le titre d’assistant dentaire, préparé en alternance'],
+  K2110: ['f', 'le titre professionnel d’enseignant de la conduite et une autorisation de la préfecture'],
+  K2602: ['f', 'la formation de conseiller funéraire'],
+  K2605: ['f', 'une formation aux cérémonies funéraires'],
+  K1726: ['f', 'le brevet de pisteur secouriste, après une épreuve de ski et un certificat de secourisme'],
+  L1523: ['f', 'une certification d’artificier et une autorisation de la préfecture'],
+  N3208: ['f', 'des certificats de manutention ou un certificat de qualification (CQP)'],
+  N3102: ['f', 'des brevets maritimes obligatoires'],
+  N3117: ['f', 'des certificats maritimes obligatoires et des visites médicales'],
+  N4301: ['f', 'la formation obligatoire de conducteur de train (niveau collège ou lycée), une visite médicale et des tests'],
+  I1111: ['f', 'un certificat de qualification (CQP) de responsable d’atelier'],
+  I1115: ['f', 'un certificat de qualification professionnelle (CQP)'],
+  I1116: ['f', 'un certificat de qualification (CQP) de responsable de stationnement'],
+  I1117: ['f', 'un certificat de qualification (CQP) de chef d’atelier cycles'],
+  I1118: ['f', 'un certificat de qualification (CQP) de responsable de site'],
+  I1119: ['f', 'un certificat de qualification (CQP) de responsable de centre de recyclage']
+};
+function mqCond(code) {
+  var c = MQ_COND[code];
+  return c && (c[0] === 'a' || MQ_R.courte === 'formation') ? c : null;
+}
+var mqGroupeAvant = gmGroupe;
+gmGroupe = function (metier, niveau, parcours) {
+  var g = mqGroupeAvant(metier, niveau, parcours), c = mqCond(metier.code);
+  if (!c || g.cle !== 'verifier') { return g; }
+  if (gmChefNonExerce(metier.nom, metier.code, parcours)) { return { cle: 'chef', note: '' }; }
+  return { cle: c[0] === 'a' ? 'maintenant' : 'formation', note: '' };
+};
+var mqLignesAvant = gmLignesCarte;
+gmLignesCarte = function (code, niveau, note, sansAcces) {
+  var h = mqLignesAvant(code, niveau, note, sansAcces), c = mqCond(code);
+  if (!c || niveau) { return h; }
+  var ligne = '<p class="cml-note mb-0" data-mq-cond="' + c[0] + '"><i class="bi bi-card-checklist" aria-hidden="true"></i> Aucun diplôme cité. ' + (c[0] === 'a' ? 'Il faut aussi : ' : 'Il faut : ') + c[1] + '.</p>';
+  return sansAcces ? ligne + h : h.replace(/<p class="cml-note mb-0"><i class="bi bi-mortarboard"[\s\S]*?<\/p>/, ligne);
+};
+var mqAideAvant = GM_GROUPES[0].aide;
+GM_GROUPES[0].aide = mqAideAvant + ' Certains métiers demandent aussi un permis, un agrément ou une carte : c’est écrit sur la carte.';
+var mqRangerAvant = gmRanger;
+gmRanger = function (liste, lire, niveau, parcours) {
+  var groupes = mqRangerAvant(liste, lire, niveau, parcours);
+  if (MQ_R.ordre !== 'apres') { return groupes; }
+  return groupes.map(function (g) {
+    var avec = function (r) { return !!mqCond(lire(r.element).code); };
+    g.elements = g.elements.filter(function (r) { return !avec(r); }).concat(g.elements.filter(avec));
+    return g;
+  });
+};
+function mqExplorer(p, suite) {
+  dossier = JSON.parse(MQ_BASE);
+  dossier.niveauDeclare = p.n;
+  naviguerVers('comprendre-les-metiers');
+  setTimeout(function () {
+    var etat = cmvEtat();
+    etat.choix = { activites: p.o.slice(), actions: p.a.slice(), environnement: p.l.slice(), conditions: [], faciles: [], eviter: [], priorites: [] };
+    etat.reactions = null;
+    var r = _cmrEtat(etat);
+    p.oui.forEach(function (n) { r.avis[n] = 'oui'; });
+    cmvAller('resultats2');
+    window.scrollTo(0, 0);
+    setTimeout(suite, 900);
+  }, 700);
+}
+function mqProfil(p, suite) {
+  dossier = JSON.parse(MQ_BASE);
+  dossier.experiences = [{ poste: p.po }];
+  dossier.competences = { savoirFaire: [], savoirEtre: ['Travail en équipe', 'Rigueur'] };
+  dossier.niveauDeclare = p.n;
+  invaliderCacheMetiersRecommandes();
+  invaliderCachePistes();
+  naviguerVers('revelation');
+  setTimeout(function () {
+    if (!document.getElementById('chmBloc') || !document.getElementById('chmBloc').offsetParent) {
+      var titre = [].slice.call(document.querySelectorAll('*')).filter(function (x) { return !x.childElementCount && /pour ouvrir/.test(x.textContent); })[0];
+      if (titre) { titre.click(); }
+    }
+    setTimeout(function () { var y = window.scrollY; pageRevelation(true); window.scrollTo(0, y); setTimeout(suite, 900); }, 1500);
+  }, 700);
+}
+var MQ_RANG = -1;
+function mqCartes() { return [].slice.call(document.querySelectorAll('[data-mq-cond]')).filter(function (x) { return x.offsetParent; }); }
+function mqSuivante() {
+  var l = mqCartes();
+  if (!l.length) { return; }
+  MQ_RANG = (MQ_RANG + 1) % l.length;
+  l[MQ_RANG].scrollIntoView({ block: 'center' });
+  l[MQ_RANG].parentNode.style.outline = '3px solid #d97706';
+}
+function mqDecompte() {
+  var l = mqCartes();
+  return [l.filter(function (x) { return x.getAttribute('data-mq-cond') === 'a'; }).length, l.filter(function (x) { return x.getAttribute('data-mq-cond') === 'f'; }).length];
+}
+function mqTable() {
+  return Object.keys(MQ_COND).map(function (c) {
+    var m = baseMetiers.filter(function (x) { return x.rome === c; })[0];
+    return [c, m ? m.nom : c, MQ_COND[c][0], MQ_COND[c][1]];
+  });
+}
+</script>
+
+<script>
+'use strict';
+var PERSONNES = [
+  { nom: 'Aider à domicile', type: 'explorer', a: ['accompagner', 'soigner', 'cuisiner'], o: ['enfants', 'personnes_agees', 'familles'], l: ['domicile'], n: 2, oui: ['Assistant de vie aux familles (ADVF)'] },
+  { nom: 'Conduire', type: 'explorer', a: ['conduire', 'accueillir'], o: ['vehicules', 'clients'], l: ['route'], n: 2, oui: ['Conducteur de taxi'] },
+  { nom: 'Entrepôt et engins', type: 'explorer', a: ['transporter', 'manutentionner_emballer', 'organiser'], o: ['machines', 'marchandises'], l: ['usine', 'entrepot_logistique'], n: 2, oui: ['Préparateur de commandes'] },
+  { nom: 'Surveiller, accueillir', type: 'explorer', a: ['surveiller_securiser', 'accueillir', 'controler'], o: ['usagers_public', 'clients'], l: ['evenementiel', 'magasin'], n: 2, oui: ['Agent de sécurité événementielle'] },
+  { nom: '« Votre profil » : garde d’enfants', type: 'profil', po: 'Garde d’enfants à domicile', n: 2 }
+];
+var REGLAGES = [
+  { cle: 'courte', nom: 'Métiers à formation courte (certificat, titre)', choix: [['formation', 'Les ranger dans « Avec une formation » (conseillé)'], ['verifier', 'Les laisser dans « Niveau à vérifier »']] },
+  { cle: 'ordre', nom: 'Place dans le groupe', choix: [['reponses', 'Selon vos réponses (conseillé)'], ['apres', 'Après les autres métiers']] }
+];
+var cadre = document.getElementById('app'), choisi = 0, pret = false, reglages = { courte: 'formation', ordre: 'reponses' };
+function dansApp(code) { return cadre.contentWindow.eval(code); }
+function boutons() {
+  document.getElementById('personnes').innerHTML = PERSONNES.map(function (p, i) { return '<button type="button" class="btn btn-sm ' + (i === choisi ? 'btn-primary' : 'btn-outline-primary') + '" aria-pressed="' + (i === choisi) + '" data-personne="' + i + '">' + p.nom + '</button>'; }).join('');
+  document.getElementById('reglages').innerHTML = REGLAGES.map(function (r) {
+    return '<div class="mq-ligne"><span>' + r.nom + ' :</span>' + r.choix.map(function (c) {
+      var on = reglages[r.cle] === c[0];
+      return '<button type="button" class="btn btn-sm ' + (on ? 'btn-secondary' : 'btn-outline-secondary') + '" aria-pressed="' + on + '" data-reglage="' + r.cle + ':' + c[0] + '">' + c[1] + '</button>';
+    }).join('') + '</div>';
+  }).join('');
+}
+function dire() {
+  var n = dansApp('mqDecompte()');
+  document.getElementById('etat').textContent = 'Cartes affichées avec la nouvelle ligne : ' + n[0] + ' à permis ou agrément, ' + n[1] + ' à formation courte.';
+}
+function montrer() {
+  boutons();
+  if (!pret) { return; }
+  document.getElementById('etat').textContent = 'Calcul en cours…';
+  var p = PERSONNES[choisi];
+  dansApp('MQ_R = ' + JSON.stringify(reglages) + '; MQ_RANG = -1');
+  cadre.contentWindow[p.type === 'profil' ? 'mqProfil' : 'mqExplorer'](p, dire);
+}
+function table() {
+  var l = dansApp('mqTable()');
+  function bloc(k, titre) {
+    var x = l.filter(function (r) { return r[2] === k; });
+    return '<h2 class="h6 mt-2">' + titre + ' (' + x.length + ')</h2><table class="table table-sm mb-1"><tbody>' + x.map(function (r) { return '<tr><th scope="row">' + r[1] + '</th><td>' + r[3] + '</td></tr>'; }).join('') + '</tbody></table>';
+  }
+  document.getElementById('table').innerHTML = bloc('a', 'Accessibles, avec un permis, un agrément ou une carte') + bloc('f', 'Avec une formation courte');
+}
+function attendre(condition, suite, essais) {
+  var ok = false;
+  try { ok = dansApp(condition); } catch (e) { ok = false; }
+  if (ok) { suite(); return; }
+  if ((essais || 0) > 150) { document.getElementById('attente').textContent = 'L’application ne s’ouvre pas : rechargez la page, depuis le serveur local.'; return; }
+  setTimeout(function () { attendre(condition, suite, (essais || 0) + 1); }, 200);
+}
+cadre.addEventListener('load', function () {
+  pret = false;
+  attendre('typeof naviguerVers === "function" && typeof baseMetiers !== "undefined" && typeof dossier !== "undefined"', function () {
+    // L'application finit son démarrage avant d'être conduite.
+    setTimeout(function () {
+      dansApp('naviguerVers("comprendre-les-metiers")');
+      attendre('typeof cmvEtat === "function" && typeof cmrBlocResultats === "function" && typeof gmGroupe === "function"', function () {
+        dansApp(document.getElementById('ajout').textContent);
+        dansApp('_cmrChargerMobilites()');
+        attendre('typeof MOBILITES_ROME !== "undefined"', function () { pret = true; document.getElementById('attente').hidden = true; table(); montrer(); });
+      });
+    }, 1500);
+  });
+});
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('button');
+  if (!b) { return; }
+  if (b.id === 'fermer') { document.getElementById('barre').style.display = 'none'; return; }
+  if (b.id === 'theme') { var r = cadre.contentDocument.documentElement; if (r.getAttribute('data-theme') === 'sombre') { r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme', 'sombre'); } return; }
+  if (b.id === 'voir') { if (pret) { dansApp('mqSuivante()'); } return; }
+  if (b.hasAttribute('data-personne')) { choisi = +b.getAttribute('data-personne'); montrer(); return; }
+  if (b.hasAttribute('data-reglage')) { var x = b.getAttribute('data-reglage').split(':'); reglages[x[0]] = x[1]; montrer(); }
+});
+boutons();
+</script>
+</body>
+</html>

@@ -11,12 +11,12 @@ module.exports = {
   cleApp: 'entretien',
   essentiel: 'Un entraînement à l’entretien avec un assistant en ligne, à partir de votre CV et du poste visé : sans note, sans texte à réciter, et une préparation qui revient dans la page.',
   blocs: [
-    { id: 'e1', cle: 'Le module', voix: 'M’entraîner à un entretien vous prépare au dialogue. Un assistant en ligne vous pose des questions à partir de votre CV et du poste visé, puis il s’ajuste à vos réponses.', sous_titre: 'M’entraîner à un entretien : des questions à partir de votre CV et du poste visé.' },
+    { id: 'e1', cle: 'La partie', voix: 'M’entraîner à l’entretien vous prépare au dialogue. Un assistant en ligne vous pose des questions à partir de votre CV et du poste visé, puis il s’ajuste à vos réponses.', sous_titre: 'M’entraîner à l’entretien : des questions à partir de votre CV et du poste visé.' },
     { id: 'e1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, un peu plus long, et l’autonomie demandée, des choix à faire.', sous_titre: 'Deux repères : un peu plus long, des choix à faire.' },
     { id: 'e2', cle: 'Votre CV et le poste', voix: 'Ce n’est pas un texte à réciter, ni une simulation notée : personne ne vous juge. Vous déposez votre CV, vous masquez vos coordonnées, vous indiquez le poste visé.', sous_titre: 'Pas de texte à réciter, pas de note. Votre CV masqué, le poste visé.' },
     { id: 'e3', cle: 'Répondre à l’assistant', voix: 'Vous répondez aux questions, au clavier ou à voix haute avec un assistant qui le permet. Puis vous collez ici la préparation.', sous_titre: 'Vous répondez, au clavier ou à voix haute, puis vous collez ici la préparation.' },
-    { id: 'e4', cle: 'Votre préparation', voix: 'Vous obtenez votre présentation, les points à préparer, les questions probables, et celles à poser au recruteur. Vous pouvez la modifier et choisir sa couleur.', sous_titre: 'Votre présentation, les points à préparer, les questions probables, celles à poser.' },
-    { id: 'e5', cle: 'Ensuite', voix: 'Vous pouvez aussi écrire votre lettre avec l’assistant. Et pour vérifier que ce que vous direz va avec vos documents, il y a Cohérence de mon dossier.', sous_titre: 'Votre lettre avec l’assistant. Et « Cohérence de mon dossier » pour vérifier vos documents.' }
+    { id: 'e4', cle: 'Votre préparation', voix: 'Vous obtenez votre présentation, les points à préparer, les questions probables, et celles à poser au recruteur. Vous pouvez la modifier, puis choisir la présentation, le papier et la couleur de votre fiche.', sous_titre: 'Votre présentation, les points à préparer, les questions probables, celles à poser.' },
+    { id: 'e5', cle: 'Ensuite', voix: 'La partie Ma lettre de motivation vous aide pour la lettre. Et pour vérifier que ce que vous direz va avec vos documents, il y a Cohérence de mon dossier.', sous_titre: 'La lettre : « Ma lettre de motivation ». Et « Cohérence de mon dossier » pour vérifier vos documents.' }
   ],
   async jouer(o) {
     const p = o.p;
@@ -49,13 +49,21 @@ module.exports = {
     await o.cliquer(p.locator('[data-fc="coller"]'), 600); await dormir(2.0);
     await o.finDeVoix(0.3);
     await o.bloc('e4');
-    await o.cliquer(p.locator('#btnContinuerCollage'), 700); await dormir(2.5);
-    await o.survol(p.locator('[data-couleur-base="vert"]'), 800); await dormir(0.5);
-    await o.defiler(450, 1500); await dormir(0.8);
-    await o.survol(p.locator('#btnSuggererLettreModule'), 800); await dormir(0.6);
+    await o.cliquer(p.locator('#btnContinuerCollage'), 700); await dormir(2.0);
+    const vers = async (selecteur, haut) => {
+      const y = await p.evaluate(([s, h]) => { const e = document.querySelector(s); return e.getBoundingClientRect().top + window.scrollY - h; }, [selecteur, haut]);
+      await o.defiler(y, 1200);
+    };
+    await o.cliquer(p.locator('[data-se-action="suivante"]').first(), 700); await dormir(0.8);
+    await vers('[data-pe-presentation="chemin"]', 250); await dormir(0.3);
+    await o.cliquer(p.locator('[data-pe-presentation="chemin"]'), 700); await dormir(0.6);
+    await o.cliquer(p.locator('[data-pe-format="A4"]'), 700); await dormir(0.6);
+    await o.cliquer(p.locator('[data-pe-couleur]').nth(2), 700); await dormir(0.8);
+    await o.defiler(await p.evaluate(() => window.scrollY) + 420, 1400); await dormir(0.6);
     await o.finDeVoix(0.3);
     await o.bloc('e5');
-    await dormir(2.0);
+    await vers('#btnSuggererLettreModule', 450); await dormir(0.3);
+    await o.survol(p.locator('#btnSuggererLettreModule'), 800); await dormir(0.6);
     await o.finDeVoix(1.0);
   }
 };

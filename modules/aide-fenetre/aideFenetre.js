@@ -345,7 +345,7 @@ function afVueModule() {
   if (!it) { return afVueCarte(); }
   var route = Object.prototype.hasOwnProperty.call(AF_ROUTE_PAR_OUTIL, it[0]) ? AF_ROUTE_PAR_OUTIL[it[0]] : '';
   var h = '<button type="button" class="afw-retour" data-af-vue="carte"><i class="bi bi-arrow-left" aria-hidden="true"></i> Revenir aux parties de la carte</button>';
-  h += '<p class="afw-ou">Module : <strong>' + afEchapper(it[0]) + '</strong></p>';
+  h += '<p class="afw-ou">Partie : <strong>' + afEchapper(it[0]) + '</strong></p>';
   if (route && typeof htmlFilmDeLaPage === 'function') { h += htmlFilmDeLaPage(route, 'Voir la vidéo de cette partie'); }
   h += '<div class="afw-resume"><h3>À quoi sert cette partie</h3><p>' + ((route && afResumeDePage(route)) || it[2]) + '</p></div>';
   if (route) { h += afPassages(route); }

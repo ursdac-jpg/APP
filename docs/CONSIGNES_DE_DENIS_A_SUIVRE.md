@@ -2767,3 +2767,15 @@ STATUT (27/12/2026) : FAIT. 127 textes relus, 76 niveaux changés, dont 11 de la
 Réponse de Denis : « Oui, classer ». Les métiers tirés au sort pour une personne sans expérience sont rangés d’après ses réponses ; le tirage ne reste que lorsqu’elle n’a rien répondu.
 
 STATUT (27/12/2026) : FAIT, testé à l’écran. Trouvé au passage et corrigé : 47 métiers ouverts sans diplôme étaient annoncés au CAP ou plus (reste du défaut de la consigne 1159). Non publié.
+
+## Consigne 1161 (27/12/2026) : publier, puis tout revérifier et chercher à monter les notes
+
+« Oui, publier. » Puis : « Faudra refaire les vérifications et regarder s’il y a des choses oubliées, des erreurs, des confusions, si tout a été fait selon les dernières modifications, et s’il y a la possibilité d’améliorer encore ces notes. On publie tout ça [...] mais on n’est pas encore arrivé au bout de ce qu’on voulait faire. » Précisé ensuite : « Au quotidien » doit être ouverte en ligne.
+
+STATUT (27/12/2026) : publié (envoi b569d37b, version 3cce5e10, « Au quotidien » ouverte, 83 fichiers identiques sur le site). Les mentions « pas en ligne » des consignes précédentes sur les métiers sont donc closes. Vérification faite : deux niveaux corrigés et postes de chef retirés des premières cartes (pas encore en ligne) ; notes inchangées (16,6 / 16,1 et 16,8 / 15,8), 19 non atteint. Reste ouvert : les métiers à permis, certificat ou agrément sans diplôme (consigne 1104).
+
+## Consigne 1162 (27/12/2026) : maquette, métiers à permis ou agrément montrés comme accessibles
+
+« Oui, la maquette », en réponse à : « Je montre comme accessibles les métiers à permis ou agrément, sans diplôme ? » (reste ouvert de la consigne 1104).
+
+STATUT (27/12/2026) : CODÉ après « Oui, coder » (liste unique data/accesSansDiplome.js, réglages conseillés de la maquette). Un écart avec la maquette : « Aucun diplôme cité » est devenu « Pas de diplôme scolaire obligatoire », car plusieurs textes conseillent un diplôme (cariste). Tests verts et écrans essayés ; NON publié.

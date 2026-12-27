@@ -301,7 +301,7 @@ function cmvCartesMetiersLettres(lettres, etat) {
   sitPreparer(etat, 'q', 'q:' + String(lettres), sep.courants.slice(0, 200).map(codeDe));
   var liste = sitListe(etat, 'q', sep.courants, codeDe), rares = sitListe(etat, 'q', sep.rares, codeDe);
   var carte = function (x, note, infos) {
-    var niv = '<p class="cml-note mb-0"><i class="bi bi-mortarboard" aria-hidden="true"></i> Accès : ' + cmlLibelleNiveauAcces(x.niveau) + '</p>';
+    var niv = gmLigneAccesHTML(x.metier.rome, x.niveau);
     return cmvCarteMetier(x.metier, '<div class="cml-let">' + cmvLettres(x.lettres || '') + '</div>' + niv + (infos || '') + sitCarteHTML(etat, 'q', x.metier.rome), { retenir: 3, proposition: true, note: note });
   };
   var aPart = cmvBlocPeuOffres(rares, etat, 'q', function (x) { return carte(x, null, cmvInfosPeuOffres(x.metier)); }, 'metier-cartes-grille');

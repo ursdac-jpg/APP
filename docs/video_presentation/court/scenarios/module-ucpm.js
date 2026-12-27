@@ -8,12 +8,12 @@ module.exports = {
   cleApp: 'ucpm',
   essentiel: 'Un seul CV de départ, jusqu’à dix métiers visés : un CV, une phrase d’accroche et une lettre pour chacun, sans rien inventer.',
   blocs: [
-    { id: 'u1', cle: 'Le module', voix: 'Un CV, plusieurs métiers : vous pouvez viser plusieurs métiers, et vous partez d’un seul CV.', sous_titre: 'Un CV, plusieurs métiers : un seul CV de départ.' },
+    { id: 'u1', cle: 'La partie', voix: 'Un CV, plusieurs métiers : vous pouvez viser plusieurs métiers, et vous partez d’un seul CV.', sous_titre: 'Un CV, plusieurs métiers : un seul CV de départ.' },
     { id: 'u1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, un peu plus long, et l’autonomie demandée, des choix à faire.', sous_titre: 'Deux repères : un peu plus long, des choix à faire.' },
     { id: 'u2', cle: 'Rien n’est inventé', voix: 'Ces propositions n’ajoutent aucune expérience à votre CV. Vos expériences, vos formations et vos compétences restent les mêmes : seuls le titre, l’accroche et la lettre changent d’un métier à l’autre.', sous_titre: 'Rien n’est inventé : seuls le titre, l’accroche et la lettre changent.' },
     { id: 'u3', cle: 'Déposer votre CV', voix: 'Vous déposez votre CV et vous masquez ce qui est personnel. Un assistant en ligne vous propose d’autres intitulés pour votre métier, et d’autres métiers qui utilisent les mêmes compétences.', sous_titre: 'Vous déposez votre CV, le personnel masqué. D’autres intitulés, d’autres métiers.' },
     { id: 'u4', cle: 'Dix métiers au plus', voix: 'Vous cochez les métiers qui vous intéressent, dix au plus. Puis vous obtenez un CV, une phrase d’accroche et une lettre de motivation pour chacun, côte à côte.', sous_titre: 'Dix métiers au plus. Un CV, une accroche et une lettre par métier.' },
-    { id: 'u5', cle: 'Avant ou à côté', voix: 'Ce module ne choisit pas un métier à votre place : vous décidez. Si vous hésitez encore entre vos métiers, commencez par Comparer mes pistes. Sans CV, voyez Créer un nouveau CV.', sous_titre: 'Vous décidez. Pour hésiter d’abord : « Comparer mes pistes ». Sans CV : « Créer un nouveau CV ».' }
+    { id: 'u5', cle: 'Avant ou à côté', voix: 'Cette partie ne choisit pas un métier à votre place : vous décidez. Si vous hésitez encore entre vos métiers, commencez par Comparer mes pistes. Sans CV, voyez Créer un nouveau CV.', sous_titre: 'Vous décidez. Pour hésiter d’abord : « Comparer mes pistes ». Sans CV : « Créer un nouveau CV ».' }
   ],
   async jouer(o) {
     const p = o.p;
@@ -40,7 +40,7 @@ module.exports = {
     await o.defiler(await p.evaluate(() => window.scrollY + 260), 1400); await dormir(1.2);
     await o.finDeVoix(0.3);
     await o.bloc('u5');
-    await versTexte(o, 'Ce que ce module ne fait pas', 110); await dormir(1.5);
+    await versTexte(o, 'Ce que cette partie ne fait pas', 110); await dormir(1.5);
     await versTexte(o, 'Ce que vous pourrez faire ensuite', 110); await dormir(1.5);
     await o.finDeVoix(1.0);
   }

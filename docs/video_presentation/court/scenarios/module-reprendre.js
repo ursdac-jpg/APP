@@ -20,7 +20,7 @@ module.exports = {
     { id: 'r5', cle: 'Chemin 2 : le reformuler', voix: 'Deuxième chemin : le reformuler et le présenter. Vous indiquez le poste visé, l’assistant reformule votre CV et vous renvoie deux versions entre lesquelles vous choisissez. Il n’ajoute rien : ni expérience, ni diplôme, ni compétence. Temps : rapide. Autonomie : pas à pas.', sous_titre: 'Chemin 2 : le reformuler, sans rien ajouter. Rapide, pas à pas.' },
     { id: 'r6', cle: 'Chemin 3 : le refaire', voix: 'Troisième chemin : le refaire vous-même dans un modèle, sans assistant. Vous classez et vous vérifiez vos informations, puis vous choisissez un modèle et vous exportez. Vos mots restent les vôtres. Temps : à votre rythme. Autonomie : des choix à faire.', sous_titre: 'Chemin 3 : le refaire vous-même, sans assistant. À votre rythme, des choix à faire.' },
     { id: 'r7', cle: 'Ce qui va se passer', voix: 'Vous déposez votre CV : un fichier, un texte collé, une photo ou un scan. Vous le relisez et vous masquez ce que vous ne voulez pas transmettre. Vous pouvez changer de chemin sans jamais redéposer votre CV. Rien n’est envoyé sans votre accord.', sous_titre: 'Dépôt, relecture, masquage. Changer de chemin sans redéposer.' },
-    { id: 'r8', cle: 'Ce que ça ne fait pas', voix: 'Ce module ne crée pas de CV à partir de rien : pour cela, il y a Créer un nouveau CV. Il ne garde pas non plus la mise en page de votre CV d’origine. Chaque chemin a sa propre vidéo, sur sa page.', sous_titre: 'Pas de CV à partir de rien : voir « Créer un nouveau CV ». Une vidéo par chemin.' }
+    { id: 'r8', cle: 'Ce que ça ne fait pas', voix: 'Cette partie ne crée pas de CV à partir de rien : pour cela, il y a Créer un nouveau CV. Elle ne garde pas non plus la mise en page de votre CV d’origine. Chaque chemin a sa propre vidéo, sur sa page.', sous_titre: 'Pas de CV à partir de rien : voir « Créer un nouveau CV ». Une vidéo par chemin.' }
   ],
   async jouer(o) {
     await C.preparer(o);
@@ -48,7 +48,7 @@ module.exports = {
     await C.versTexte(o, 'Ce qui va se passer', 110);
     await o.finDeVoix(0.3);
     await o.bloc('r8');
-    await C.versTexte(o, 'Ce que ce module ne fait pas', 110);
+    await C.versTexte(o, 'Ce que cette partie ne fait pas', 110);
     await o.finDeVoix(1.0);
   }
 };

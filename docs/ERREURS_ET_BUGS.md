@@ -1159,3 +1159,7 @@ La seconde liste était simplement la suite du classement, sans filtre de domain
 - **Symptôme** : avec les mêmes réponses, « Votre profil » montrait des métiers différents d’une visite à l’autre.
 - **Cause** : la liste « ouverts aux débutants » était mélangée au hasard, même quand la personne avait répondu.
 - **Correction (consigne 1160)** : `rechercherMetiersDebutants` les range d’après les réponses (dont les trois questions), puis les offres ; le hasard ne reste que lorsqu’il n’y a rien à comparer.
+
+## 27/12/2026 : Cascadeur et Bagagiste affichés avec un diplôme non demandé (consigne 1161)
+
+Constat : « Bac + 3 » et « CAP ou BEP » sur la carte, alors que le texte officiel et la fiche « Au quotidien » disent qu’aucun diplôme n’est obligatoire. Corrigé : niveau « Sans diplôme » ; le cascadeur passe dans la liste « longue pratique ». Restent à confirmer : Barista, Brasseur de bière, Responsable de secteur d’aide à domicile.

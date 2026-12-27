@@ -8,7 +8,7 @@ module.exports = {
   essentiel: 'Sans assistant, vous classez et vous vérifiez vous-même les informations de votre CV, puis vous choisissez un modèle ; rien n’est reformulé.',
   etapes: true,
   blocs: [
-    { id: 's1', cle: 'Le chemin', voix: 'Le refaire moi-même dans un modèle. Votre CV est déjà complet : vous en refaites seulement la mise en page, sans assistant en ligne.', sous_titre: 'Le refaire moi-même : la mise en page seule, sans assistant.' },
+    { id: 's1', cle: 'Le chemin', voix: 'Le refaire moi-même. Votre CV est déjà complet : vous en refaites seulement la mise en page, sans assistant en ligne.', sous_titre: 'Le refaire moi-même : la mise en page seule, sans assistant.' },
     { id: 's2', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, à votre rythme, et l’autonomie demandée, des choix à faire. Vous classez et vous vérifiez tout vous-même.', sous_titre: 'Temps : à votre rythme. Autonomie : des choix à faire.' },
     { id: 's3', cle: 'Ce qui va se passer', voix: 'Ce qui va se passer : votre CV est déposé une seule fois. Vous le classez : il est découpé en blocs, ce qui est sûr est déjà classé, et pour le reste, vous choisissez la rubrique. Vous le vérifiez : une fiche par rubrique, déjà remplie. Puis vous choisissez l’un de nos modèles et vous exportez, en PDF ou en Word.', sous_titre: 'Classer, vérifier, choisir un modèle, exporter en PDF ou en Word.' },
     { id: 's4', cle: 'Ce que ça ne fait pas', voix: 'Ce chemin ne reformule rien et ne corrige rien à votre place : vos mots restent les vôtres. Il n’ajoute rien à votre CV. Tout se passe ici, sans copier-coller chez un assistant. Voyons maintenant le chemin lui-même.', sous_titre: 'Rien n’est reformulé ni ajouté. Aucun assistant : tout se passe ici.' },
@@ -31,7 +31,7 @@ module.exports = {
     await o.bloc('s4');
     await C.versTexte(o, 'Ce que ce parcours ne fait pas', 110);
     await o.finDeVoix(0.3);
-    await o.cliquer(p.getByRole('button', { name: /Revenir au module/ }).last(), 700); await dormir(1.5);
+    await o.cliquer(p.getByRole('button', { name: /Revenir (au module|à cette partie)/ }).last(), 700); await dormir(1.5);
     await o.bloc('s5');
     await o.survol(p.locator('[data-ouvrir="0"]'), 900); await dormir(0.6);
     await o.defiler(300, 1500); await dormir(0.6);

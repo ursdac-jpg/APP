@@ -484,3 +484,21 @@ Neuf personnages rejoués à l’écran pour « Votre profil » et dans le moteu
 - Les huit autres : un ou deux métiers changent de groupe ou de place, notes inchangées.
 - « Votre profil », moyenne : **16,8 / 15,8** (au lieu de 16,7 / 15,7). « Explorer les métiers » : **16,6 / 16,1**, inchangé.
 - But de 19 non atteint.
+
+## Vérification après publication (27/12/2026, consigne 1161)
+
+- Neuf personnages d’« Explorer » rejoués dans le moteur sur la version publiée, avec les listes entières rangées par niveau. « Votre profil » : pas rejoué depuis le matin (même version).
+- Corrigé : « Cascadeur » (Bac + 3) et « Bagagiste » (CAP) passent « Sans diplôme » ; plus de poste de chef parmi les premières cartes à aimer (un cas : « Directeur artistique spectacle » chez « Concepteur »).
+- Le motif noté pour « Découvre » (un seul métier accessible sans formation) est périmé : cinq aujourd’hui ; note gardée à 16, car deux d’entre eux (sophrologue, médiateur en santé) restent peu à portée d’un débutant.
+- Notes inchangées : « Explorer » **16,6 / 16,1** ; « Votre profil » **16,8 / 15,8**. But de 19 non atteint.
+- Levier suivant, à décider : 112 métiers n’ont pas de niveau, dont une cinquantaine demandent un permis, un agrément ou un certificat sans diplôme cité (assistant maternel, assistant familial, conducteur de taxi). Les montrer comme accessibles, avec la condition écrite sur la carte.
+
+## Métiers à permis, agrément ou formation courte (27/12/2026, consigne 1162)
+
+61 métiers sans niveau sortent de « Niveau à vérifier » : 20 en « Accessibles », 41 en « Avec une formation ». Neuf personnages d’« Explorer » rejoués dans le moteur, avant et après.
+
+- « Découvre » : 8 métiers accessibles au lieu de 5 (assistant maternel et assistant familial en tête de groupe). Résultat **17** (au lieu de 16), expérience 16.
+- Les huit autres : des métiers changent de groupe, les neuf premiers de chaque groupe restent presque les mêmes ; notes inchangées.
+- « Explorer les métiers », moyenne : **16,7 / 16,1** (au lieu de 16,6 / 16,1).
+- « Votre profil » : un personnage essayé à l’écran (garde d’enfants : « Assistant maternel » passe en accessible), les autres non rejoués ; **16,8 / 15,8** inchangé.
+- But de 19 non atteint.

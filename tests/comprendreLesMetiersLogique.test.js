@@ -271,7 +271,8 @@ test('niveau d\'accès : libellé, trois groupes et un quatrième pour le niveau
   const liste = L.cmlMetiersPourLettres(['S', 'A', 'I']).slice(0, 300).map((e) => e.metier);
   const groupes = L.cmlGrouperParNiveau(liste);
   assert.equal(groupes.reduce((t, g) => t + g.metiers.length, 0), liste.length, 'aucun métier perdu');
-  groupes.forEach((g) => g.metiers.forEach((m) => assert.equal(L.cmlGroupeNiveau(L.cmlNiveauDeMetier(m)), g.cle)));
+  // Consigne 1162 : sans niveau, un métier à permis, agrément ou formation courte est rangé avec les formations courtes.
+  groupes.forEach((g) => g.metiers.forEach((m) => assert.equal(L.cmlGroupeDeMetier(m, L.cmlNiveauDeMetier(m)), g.cle)));
   assert.deepEqual(groupes.map((g) => g.cle), L.CML_GROUPES_NIVEAU.map((g) => g.cle).filter((c) => groupes.some((g) => g.cle === c)), 'ordre des groupes constant');
   // L'ordre d'arrivée est gardé dans chaque groupe.
   groupes.forEach((g) => { const positions = g.metiers.map((m) => liste.indexOf(m)); assert.deepEqual(positions, positions.slice().sort((a, b) => a - b)); });

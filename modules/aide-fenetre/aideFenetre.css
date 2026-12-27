@@ -72,6 +72,8 @@
 
 /* Pied : toujours le même */
 .afw .afw-pied { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: .7rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+/* La flèche « Remonter » se pose en bas à droite de la boîte : le pied lui laisse la place, sinon elle recouvrait « Fermer » (le clic remontait au lieu de fermer). */
+.afw .afw-pied { padding-right: 3.6rem; }
 .afw .afw-pied button { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: .6rem; padding: .35rem .8rem; font-size: .9rem; }
 .afw .afw-pied button i { color: var(--accent); margin-right: .3rem; }
 .afw .afw-pied .afw-fermer { margin-left: auto; }

@@ -349,7 +349,7 @@ function synInfosPiste(p, D, S, nomsTests, voisins) {
   var idx = _synIdxMetier(D, p.metier), info = { origine: synOrigineDePiste(p.metier, nomsTests, voisins), idx: idx, nom: p.metier, niveau: '', comparaison: null, fiche: null, source: 'aucune' };
   if (idx >= 0) {
     var r = D.m[idx], src = synSourceComparaison(D, S);
-    info.fiche = r[0]; info.niveau = cmlLibelleNiveauAcces(r[2] || null); info.source = src.source;
+    info.fiche = r[0]; info.niveau = cmlLibelleNiveauAcces(r[2] || null, r.code); info.source = src.source;
     // les diplômes de la fiche ne sont jamais comptés comme des compétences à acquérir (synpFichePourComparaison)
     info.comparaison = synComparerPiste(src.choisies, synpFichePourComparaison(D, idx));
   }

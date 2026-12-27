@@ -85,8 +85,9 @@ module.exports = {
     await o.finDeVoix(0.3);
     await o.cliquer(legende.locator('summary'), 700); await dormir(0.5);
     await o.bloc('b2d');
-    // une carte de changement qui a les deux dates : en vigueur et sortie du texte
-    const changement = p.locator('#nvReglesCorps details.nv-carte:has(> summary .comprendre-le-cadre-pastille--vig):has(> summary .comprendre-le-cadre-pastille--pub):visible').first();
+    // une carte de changement qui a les deux dates (en vigueur et sortie du texte), sinon une carte avec sa date d'application
+    const deuxDates = p.locator('#nvReglesCorps details.nv-carte:has(> summary .comprendre-le-cadre-pastille--vig):has(> summary .comprendre-le-cadre-pastille--pub):visible');
+    const changement = (await deuxDates.count()) ? deuxDates.first() : p.locator('#nvReglesCorps details.nv-carte:has(> summary .comprendre-le-cadre-pastille--vig):visible').first();
     await changement.evaluate(e => { e.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, -130); }); await dormir(0.5);
     await o.cliquer(changement.locator('> summary'), 700); await dormir(1.2);
     await o.survol(changement.locator('.cc-dates').first(), 800); await dormir(1.0);

@@ -7,12 +7,12 @@ const { dormir } = require('../lib');
 const URL = 'http://localhost:8123/index.html';
 module.exports = {
   cleApp: 'reglages-lettre',
-  essentiel: 'Les réglages de la lettre : le format, la mise en page, le gabarit, la couleur, la police, vos coordonnées et le destinataire.',
+  essentiel: 'Les réglages de la lettre : le format, la mise en page, la présentation, la couleur, la police, vos coordonnées et le destinataire.',
   blocs: [
     { id: 'l1', cle: 'Le format', voix: 'Voici les réglages de la lettre. En haut, vous choisissez le format : la feuille A4, ou le message par mail, un texte plus court à copier dans un courriel. Le bouton « Modifier le texte » vous laisse retoucher les phrases.', sous_titre: 'Le format : feuille A4, ou message par mail.' },
-    { id: 'l2', cle: 'Mise en page', voix: 'Le bouton « Mise en page » fait tenir la lettre sur une page, ni trop petite, ni trop serrée. Vous pouvez le relancer chaque fois que vous changez de gabarit.', sous_titre: '« Mise en page » : la lettre tient sur une page.' },
-    { id: 'l3', cle: 'Les gabarits', voix: 'Il y a cinq gabarits : sobre, en-tête et filet, colonne colorée, bandeau coloré, et titre et informations. Cliquez sur un gabarit : la lettre change tout de suite.', sous_titre: 'Cinq gabarits : cliquez, la lettre change tout de suite.' },
-    { id: 'l4', cle: 'Les options du gabarit', voix: 'Avec « En-tête et filet », vous choisissez des icônes devant vos coordonnées, ou pas, et vos coordonnées en colonne, ou en ligne sous le filet.', sous_titre: '« En-tête et filet » : avec ou sans icônes, coordonnées en colonne ou en ligne.' },
+    { id: 'l2', cle: 'Mise en page', voix: 'Le bouton « Mise en page » fait tenir la lettre sur une page, ni trop petite, ni trop serrée. Vous pouvez le relancer chaque fois que vous changez de présentation.', sous_titre: '« Mise en page » : la lettre tient sur une page.' },
+    { id: 'l3', cle: 'Les présentations', voix: 'Plusieurs présentations vous sont proposées. Cliquez sur l’une d’elles : la lettre change tout de suite.', sous_titre: 'Plusieurs présentations : cliquez, la lettre change tout de suite.' },
+    { id: 'l4', cle: 'Les options proposées', voix: 'Avec « En-tête et filet », vous choisissez des icônes devant vos coordonnées, ou pas, et vos coordonnées en colonne, ou en ligne sous le filet.', sous_titre: '« En-tête et filet » : avec ou sans icônes, coordonnées en colonne ou en ligne.' },
     { id: 'l5', cle: 'La couleur', voix: 'Pour la couleur, vous prenez une pastille parmi douze, ou « Par défaut ». Le bouton « Reprendre la couleur de mon CV » donne à vos deux documents la même allure.', sous_titre: 'La couleur : douze pastilles, « Par défaut », ou celle de votre CV.' },
     { id: 'l6', cle: 'La police', voix: 'La police d’écriture se choisit parmi trois : Georgia, Arial ou Times New Roman.', sous_titre: 'La police : Georgia, Arial ou Times New Roman.' },
     { id: 'l7', cle: 'Vos coordonnées et le destinataire', voix: 'Plus bas, vous voyez les coordonnées imprimées en haut à gauche, et vous pouvez ajouter votre rue. Puis vous dites à qui s’adresse la lettre : le service recrutement, les ressources humaines, la direction, ou quelqu’un d’autre. La ligne imprimée se met à jour.', sous_titre: 'Vos coordonnées, puis à qui s’adresse la lettre.' },

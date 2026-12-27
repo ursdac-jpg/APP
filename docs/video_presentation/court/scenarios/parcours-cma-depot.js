@@ -16,7 +16,7 @@ module.exports = {
     { id: 'd4', cle: 'La lettre', voix: 'Vous dites si vous voulez aussi une lettre de motivation. Ici, la réponse est non.', sous_titre: 'Voulez-vous aussi une lettre de motivation ? Ici : non.' },
     { id: 'd5', cle: 'Votre assistant', voix: 'Puis vous choisissez votre assistant. L’application copie la consigne, et vous explique ce qui va se passer : coller avec contrôle et V, envoyer, copier la réponse entière avec l’icône de copie, puis revenir ici.', sous_titre: 'Votre assistant : l’application copie la consigne et explique la suite.' },
     { id: 'd6', cle: 'La réponse', voix: 'À votre retour, vous cliquez sur « Je suis de retour », puis sur « Coller la réponse ». L’application lit la réponse et vérifie qu’elle est complète.', sous_titre: '« Je suis de retour », puis « Coller la réponse ».' },
-    { id: 'd7', cle: 'Votre CV mis en page', voix: 'Il ne reste qu’à continuer : vous arrivez directement sur la mise en page de votre CV, avec vos coordonnées. Vous choisissez votre modèle, puis vous cliquez sur « Valider le CV ».', sous_titre: 'Vous arrivez sur la mise en page : choisissez votre modèle.' }
+    { id: 'd7', cle: 'Votre CV mis en page', voix: 'Il ne reste qu’à continuer : vous arrivez sur « Vos documents » : votre CV et, si vous l’avez demandée, votre lettre, chacun dans son onglet. Vous choisissez votre modèle, puis vous cliquez sur « Valider le CV ».', sous_titre: '« Vos documents » : votre CV, et votre lettre. Choisissez votre modèle.' }
   ],
   async jouer(o) {
     const p = o.p;

@@ -8,7 +8,7 @@ module.exports = {
   cleApp: 'quifaitquoi',
   essentiel: 'À qui s’adresser dans votre département pour l’emploi, la formation, le logement ou les déplacements : des adresses rassemblées par territoire et par domaine.',
   blocs: [
-    { id: 'q1', cle: 'Le module', voix: 'Qui fait quoi vous montre à qui vous adresser dans votre département, pour l’emploi, la formation, le logement ou les déplacements.', sous_titre: 'Qui fait quoi : à qui s’adresser dans votre département.' },
+    { id: 'q1', cle: 'La partie', voix: 'Qui fait quoi vous montre à qui vous adresser dans votre département, pour l’emploi, la formation, le logement ou les déplacements.', sous_titre: 'Qui fait quoi : à qui s’adresser dans votre département.' },
     { id: 'q1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, rapide, et l’autonomie demandée, pas à pas.', sous_titre: 'Deux repères : rapide, pas à pas.' },
     { id: 'q2', cle: 'Département et commune', voix: 'Les adresses utiles existent, mais elles sont dispersées. Ici, elles sont rassemblées par territoire. Vous choisissez votre département, et si vous le souhaitez, votre commune.', sous_titre: 'Des adresses rassemblées par territoire. Votre département, et votre commune.' },
     { id: 'q3', cle: 'Un domaine, une fiche', voix: 'Puis vous choisissez un domaine, ou vous tapez ce que vous cherchez. Vous voyez une liste, et chaque fiche dit où c’est et comment joindre la structure.', sous_titre: 'Un domaine, ou un mot. Chaque fiche : où c’est, comment joindre.' },
@@ -35,7 +35,10 @@ module.exports = {
     await o.bloc('q3');
     await o.survol(p.locator('#mtSaisieRecherche'), 800); await dormir(0.4);
     await o.cliquer(p.locator('[data-mt-domaine="social"]'), 700); await dormir(1.8);
-    await p.evaluate(() => window.scrollBy(0, 200)); await dormir(1.2);
+    await o.cliquer(p.locator('[data-mt-sousbranche]').first(), 700); await dormir(1.4);
+    await o.cliquer(p.locator('[data-mt-commune-v="Limoges"]').first(), 700); await dormir(1.4);
+    const yFiche = await p.evaluate(() => { const h = [...document.querySelectorAll('h2.h5')].filter(x => x.offsetParent); return h[h.length - 1].getBoundingClientRect().top + window.scrollY - 100; });
+    await o.defiler(yFiche, 1300); await dormir(1.2);
     await o.finDeVoix(0.3);
     await o.bloc('q4');
     await dormir(2.0);

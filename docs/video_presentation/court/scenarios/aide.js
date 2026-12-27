@@ -11,7 +11,7 @@ module.exports = {
     { id: 'b1', cle: 'L’ampoule', voix: 'L’ampoule, en haut à gauche, ouvre l’aide de la page où vous êtes. Une fenêtre s’ouvre : elle rappelle où vous êtes, propose le film de la page, et explique à quoi sert cette page.', sous_titre: 'L’ampoule ouvre l’aide de la page où vous êtes.' },
     { id: 'b2', cle: 'Me guider', voix: 'Le bloc « Me guider » vous propose deux façons. « Lancer la visite dans l’ordre » vous guide du début à la fin, et vous arrêtez quand vous voulez. Ou vous ouvrez la liste des points : chaque point s’ouvre avec son texte complet, et « Me le montrer » le met en lumière sur la page. « Revenir à l’aide » vous ramène ici.', sous_titre: '« Me guider » : la visite dans l’ordre, ou un point au choix.' },
     { id: 'b3', cle: 'Un mot que je ne comprends pas', voix: '« Un mot que je ne comprends pas » ouvre le Lexique, pour chercher le sens d’un mot. Le bouton Retour vous ramène sur la page où vous étiez.', sous_titre: '« Un mot que je ne comprends pas » ouvre le Lexique.' },
-    { id: 'b4', cle: 'Selon l’endroit', voix: 'L’aide s’adapte à l’endroit où vous êtes. Quand une carte de l’accueil est ouverte, elle ne présente que les modules de cette carte : vous choisissez celui qui vous intéresse, avec sa vidéo et ses passages. Dans un module, elle propose le guide de ce module.', sous_titre: 'L’aide s’adapte à l’endroit : une carte, un module.' },
+    { id: 'b4', cle: 'Selon l’endroit', voix: 'L’aide s’adapte à l’endroit où vous êtes. Quand une carte de l’accueil est ouverte, elle ne présente que les parties de cette carte : vous choisissez celle qui vous intéresse, avec sa vidéo et ses passages. Dans une partie, elle propose le guide de cette partie.', sous_titre: 'L’aide s’adapte à l’endroit : une carte, une partie.' },
     { id: 'b5', cle: 'En bas de la fenêtre', voix: 'En bas de la fenêtre, « Signaler un problème » vous permet de dire ce qui ne va pas. « Revoir l’introduction » rouvre la présentation de l’application. Et « Fermer » ferme l’aide.', sous_titre: 'En bas : signaler un problème, revoir l’introduction, fermer.' },
     { id: 'b6', cle: 'Une autre façon', voix: 'Il existe une autre façon d’ouvrir l’aide. Sur l’accueil, écrivez « ampoule » ou « besoin d’aide » dans la recherche : la même aide vous est proposée.', sous_titre: 'Sur l’accueil, écrivez « ampoule » dans la recherche.' }
   ],
@@ -41,6 +41,8 @@ module.exports = {
     await o.cliquer(p.locator('button', { hasText: 'Retour' }).last(), 800); await dormir(1.6);
     await o.finDeVoix(0.3);
     await o.bloc('b4');
+    // « Me le montrer » range les boutons du haut à son retour : on les ressort avant de rouvrir l'aide.
+    await p.evaluate(() => { if (typeof boutonsRepliablesPreparerVisite === 'function') { boutonsRepliablesPreparerVisite(); } }); await dormir(0.6);
     await o.cliquer(p.locator('[data-carte-accueil="informe"]'), 900); await dormir(1.2);
     await o.cliquer(ampoule, 800); await dormir(1.4);
     await o.survol(p.locator('[data-af-module="0"]'), 800); await dormir(0.5);
@@ -48,6 +50,8 @@ module.exports = {
     await o.survol(p.locator('.afw-passages'), 800); await dormir(0.8);
     await o.finDeVoix(0.3);
     await o.bloc('b5');
+    // Les trois boutons sont tout en bas de la fenêtre : on la fait glisser jusqu'à eux avant de les montrer.
+    await p.evaluate(() => { const e = document.querySelector('[data-af-act="fermer"]'); if (e) e.scrollIntoView({ block: 'end', behavior: 'smooth' }); }); await dormir(1.0);
     await o.survol(p.locator('[data-af-act="signaler"]'), 800); await dormir(0.5);
     await o.survol(p.locator('[data-af-act="introduction"]'), 800); await dormir(0.5);
     await o.cliquer(p.locator('[data-af-act="fermer"]'), 800); await dormir(1.0);

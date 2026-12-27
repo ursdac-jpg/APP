@@ -323,8 +323,14 @@ function cmqNormaliserResultatGarde(obj) {
 
 // Niveau d'accès du ROME : 2 sans diplôme, 3 CAP ou BEP, 4 bac, 5 bac + 2, 6 bac + 3, 7 bac + 5, 8 études longues ; null = le ROME ne le dit pas.
 var CML_LIBELLES_NIVEAU = { 2: 'Sans diplôme', 3: 'CAP ou BEP', 4: 'Bac', 5: 'Bac + 2', 6: 'Bac + 3', 7: 'Bac + 5', 8: 'Études longues' };
-function cmlLibelleNiveauAcces(niveau) {
-  return CML_LIBELLES_NIVEAU[niveau] || 'Niveau d’accès non précisé';
+// code : quand le ROME ne dit aucun niveau, ce qu’il demande à la place s’il est connu (consigne 1162).
+function cmlLibelleNiveauAcces(niveau, code) {
+  return CML_LIBELLES_NIVEAU[niveau] || _cmlAccesSansDiplome(code, 'accesSansDiplomeLibelle') || 'Niveau d’accès non précisé';
+}
+function _cmlAccesSansDiplome(code, nom) {
+  var f = typeof accesSansDiplome === 'function' ? { accesSansDiplome: accesSansDiplome, accesSansDiplomeLibelle: accesSansDiplomeLibelle }[nom]
+    : (typeof require === 'function' ? require('../../data/accesSansDiplome.js')[nom] : null);
+  return f && code ? f(code) : null;
 }
 // Les trois groupes validés le 16/11/2026, plus un quatrième pour les 670 fiches dont le ROME ne donne aucun niveau (17/11/2026) : jamais les ranger d'office dans « court ».
 var CML_GROUPES_NIVEAU = [
@@ -339,10 +345,14 @@ function cmlGroupeNiveau(niveau) {
   if (niveau <= 5) { return 'moyen'; }
   return 'long';
 }
+// Le groupe de niveau d’un métier : sans niveau, un métier à permis, agrément ou formation courte va avec les formations courtes (consigne 1162).
+function cmlGroupeDeMetier(metier, niveau) {
+  return typeof niveau !== 'number' && _cmlAccesSansDiplome(metier && metier.rome, 'accesSansDiplome') ? 'court' : cmlGroupeNiveau(niveau);
+}
 // Range une liste de métiers (déjà ordonnée) en groupes de niveau d'accès : jamais un filtre, tout reste visible, l'ordre est gardé dans chaque groupe.
 function cmlGrouperParNiveau(metiers) {
   return CML_GROUPES_NIVEAU.map(function (g) {
-    return { cle: g.cle, titre: g.titre, metiers: metiers.filter(function (m) { return cmlGroupeNiveau(cmlNiveauDeMetier(m)) === g.cle; }) };
+    return { cle: g.cle, titre: g.titre, metiers: metiers.filter(function (m) { return cmlGroupeDeMetier(m, cmlNiveauDeMetier(m)) === g.cle; }) };
   }).filter(function (g) { return g.metiers.length > 0; });
 }
 function cmlNiveauDeMetier(metier) {
@@ -381,7 +391,7 @@ function cmlMetiersPourLettres(lettres) {
     var memes = ri.split('').every(function (L) { return lettres.indexOf(L) !== -1; });
     var niveau = src.niveauAcces(m);
     var retrouvees = ri.split('').filter(function (L) { return lettres.indexOf(L) !== -1; }).length;
-    liste.push({ metier: m, lettres: ri, indice: indice, memesLettres: memes, niveau: niveau, groupe: cmlGroupeNiveau(niveau), retrouvees: retrouvees, ecart: ri.length - retrouvees });
+    liste.push({ metier: m, lettres: ri, indice: indice, memesLettres: memes, niveau: niveau, groupe: cmlGroupeDeMetier(m, niveau), retrouvees: retrouvees, ecart: ri.length - retrouvees });
   });
   // Consigne 488 : à indice égal, le contenu départage (et non plus l'ordre alphabétique) : plus de lettres du métier retrouvées chez la personne (troisième lettre comprise),
   // puis moins de lettres du métier qui ne figurent pas dans son code ; le nom ne vient qu'en dernier.
@@ -839,7 +849,7 @@ if (typeof module !== 'undefined' && module.exports) {
     cmqNombreReponses: cmqNombreReponses, cmqPartieComplete: cmqPartieComplete, cmqOrdreMelange: cmqOrdreMelange,
     cmqResultatAGarder: cmqResultatAGarder, cmqNormaliserResultatGarde: cmqNormaliserResultatGarde, cmqCalculDepuisGarde: cmqCalculDepuisGarde,
     CML_LIBELLES_NIVEAU: CML_LIBELLES_NIVEAU, CML_GROUPES_NIVEAU: CML_GROUPES_NIVEAU,
-    cmlLibelleNiveauAcces: cmlLibelleNiveauAcces, cmlGroupeNiveau: cmlGroupeNiveau, cmlGrouperParNiveau: cmlGrouperParNiveau, cmlNiveauDeMetier: cmlNiveauDeMetier,
+    cmlLibelleNiveauAcces: cmlLibelleNiveauAcces, cmlGroupeNiveau: cmlGroupeNiveau, cmlGrouperParNiveau: cmlGrouperParNiveau, cmlGroupeDeMetier: cmlGroupeDeMetier, cmlNiveauDeMetier: cmlNiveauDeMetier,
     cmlIndiceLettres: cmlIndiceLettres, cmlMetiersPourLettres: cmlMetiersPourLettres, cmlSeparerPeuOffres: cmlSeparerPeuOffres, cmlPeuOffres: cmlPeuOffres, cmlMettreAPart: cmlMettreAPart,
     CML_MAX_CHOIX: CML_MAX_CHOIX, CML_SEUIL_CHOIX_VARIES: CML_SEUIL_CHOIX_VARIES, CML_REGLAGES_ENTREE_2: CML_REGLAGES_ENTREE_2,
     cmlEntree2NombreChoix: cmlEntree2NombreChoix, cmlEntree2ChoixVaries: cmlEntree2ChoixVaries, CML_MAX_PRIORITES: CML_MAX_PRIORITES, cmlPriorites: cmlPriorites, cmlTrierParPriorites: cmlTrierParPriorites, cmlCoeur: cmlCoeur, cmlEntree2Profil: cmlEntree2Profil, cmlEntree2Metiers: cmlEntree2Metiers, cmlMatiereAbsente: cmlMatiereAbsente, cmlMatieresMontrees: cmlMatieresMontrees, cmlMatiereEtrangere: cmlMatiereEtrangere, cmlPlafondChoix: cmlPlafondChoix, cmlChoixMinimum: cmlChoixMinimum, CML_MINI_CHOIX_PLAFOND: CML_MINI_CHOIX_PLAFOND, CML_PLAFOND_PAR_NB_CHOIX: CML_PLAFOND_PAR_NB_CHOIX,

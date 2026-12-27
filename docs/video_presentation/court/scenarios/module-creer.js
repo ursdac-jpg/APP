@@ -19,7 +19,7 @@ module.exports = {
     { id: 'c6', cle: 'Chemin 3 : à la main', voix: 'Troisième chemin : à la main, sans assistant. Vous écrivez tout vous-même, étape par étape, et rien n’est envoyé nulle part. C’est le chemin le plus long. Temps : à votre rythme. Autonomie : vous menez.', sous_titre: 'Chemin 3 : à la main, sans assistant. À votre rythme, vous menez.' },
     { id: 'c7', cle: 'Les modèles de CV', voix: 'Plus bas, vous pouvez regarder les modèles de mise en page avant de remplir quoi que ce soit, et en garder jusqu’à cinq. Vous les retrouverez avec votre texte, au moment de choisir la mise en page.', sous_titre: 'Voir les modèles avant de commencer : jusqu’à cinq gardés.' },
     { id: 'c3', cle: 'À quoi ça sert', voix: 'Plus bas, des fiches se déplient quand vous cliquez sur « Lire ». La fiche « À quoi ça sert » dit : construire un CV complet à partir d’une page blanche, avec vos expériences, vos compétences et votre projet. À la fin, vous obtenez un CV prêt à enregistrer en PDF ou en Word.', sous_titre: 'La fiche « À quoi ça sert » : un CV complet, en PDF ou en Word.' },
-    { id: 'c8', cle: 'Ce que le module ne fait pas', voix: 'Ce module ne part pas d’un CV que vous avez déjà : pour cela, il y a Reprendre mon CV. Il ne rédige pas votre lettre à votre place. Rien n’est envoyé sans votre accord, et vous pouvez toujours recommencer autrement. Chaque chemin a sa propre vidéo, sur sa page.', sous_titre: 'Pas de CV existant ici : voir « Reprendre mon CV ». Une vidéo par chemin.' }
+    { id: 'c8', cle: 'Ce que la partie ne fait pas', voix: 'Cette partie ne part pas d’un CV que vous avez déjà : pour cela, il y a Reprendre mon CV. Elle ne rédige pas votre lettre à votre place. Rien n’est envoyé sans votre accord, et vous pouvez toujours recommencer autrement. Chaque chemin a sa propre vidéo, sur sa page.', sous_titre: 'Pas de CV existant ici : voir « Reprendre mon CV ». Une vidéo par chemin.' }
   ],
   async jouer(o) {
     await C.preparer(o);
@@ -47,7 +47,7 @@ module.exports = {
     await C.versTexte(o, 'À quoi ça sert', 160); await o.cliquer(o.p.locator('details.comprendre-le-cadre-chg--fiche', { hasText: 'À quoi ça sert' }).locator('summary').first(), 800); await dormir(1.6);
     await o.finDeVoix(0.3);
     await o.bloc('c8');
-    await C.versTexte(o, 'Ce que ce module ne fait pas', 160); await o.cliquer(o.p.locator('details.comprendre-le-cadre-chg--fiche', { hasText: 'Ce que ce module ne fait pas' }).locator('summary').first(), 800); await dormir(1.6);
+    await C.versTexte(o, 'Ce que cette partie ne fait pas', 160); await o.cliquer(o.p.locator('details.comprendre-le-cadre-chg--fiche', { hasText: 'Ce que cette partie ne fait pas' }).locator('summary').first(), 800); await dormir(1.6);
     await o.finDeVoix(1.0);
   }
 };

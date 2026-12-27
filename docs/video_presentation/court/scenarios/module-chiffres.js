@@ -8,7 +8,7 @@ module.exports = {
   cleApp: 'chiffres',
   essentiel: 'L’état de l’emploi près de chez vous en chiffres officiels, datés et expliqués en une phrase, du département à l’Union européenne, avec une fiche à garder.',
   blocs: [
-    { id: 'h1', cle: 'Le module', voix: 'Comprendre les chiffres vous montre l’état de l’emploi près de chez vous, avec des chiffres officiels, expliqués simplement.', sous_titre: 'Comprendre les chiffres : l’emploi près de chez vous, expliqué simplement.' },
+    { id: 'h1', cle: 'La partie', voix: 'Comprendre les chiffres vous montre l’état de l’emploi près de chez vous, avec des chiffres officiels, expliqués simplement.', sous_titre: 'Comprendre les chiffres : l’emploi près de chez vous, expliqué simplement.' },
     { id: 'h1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, rapide, et l’autonomie demandée, pas à pas.', sous_titre: 'Deux repères : rapide, pas à pas.' },
     { id: 'h2', cle: 'Un territoire', voix: 'Vous choisissez un territoire : votre département, votre région, la France entière, ou l’Union européenne.', sous_titre: 'Votre département, votre région, la France ou l’Union européenne.' },
     { id: 'h3', cle: 'Un chiffre expliqué', voix: 'Chaque chiffre est écrit en gros, expliqué en une phrase, daté, et comparé au trimestre précédent. Vous trouvez le chômage, le Smic, les prix.', sous_titre: 'Chaque chiffre : en gros, expliqué, daté et comparé.' },

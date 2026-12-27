@@ -11,13 +11,13 @@ module.exports = {
   cleApp: 'coherence',
   essentiel: 'Une vérification que votre CV, votre lettre et votre préparation d’entretien racontent la même histoire : on repère des écarts, jamais des fautes.',
   blocs: [
-    { id: 'c1', cle: 'Le module', voix: 'Cohérence de mon dossier vérifie que votre CV, votre lettre et votre préparation d’entretien racontent la même histoire.', sous_titre: 'Cohérence de mon dossier : le CV, la lettre et l’entretien racontent la même histoire.' },
+    { id: 'c1', cle: 'La partie', voix: 'Cohérence de mon dossier vérifie que votre CV, votre lettre et votre préparation d’entretien racontent la même histoire.', sous_titre: 'Cohérence de mon dossier : le CV, la lettre et l’entretien racontent la même histoire.' },
     { id: 'c1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, un peu plus long, et l’autonomie demandée, pas à pas.', sous_titre: 'Deux repères : un peu plus long, pas à pas.' },
     { id: 'c2', cle: 'Les étapes', voix: 'On ne cherche pas une faute : on repère des écarts, et vous gardez la main. Vous déposez votre CV et votre lettre, votre préparation d’entretien si vous en avez une. Un assistant en ligne les compare, et vous collez sa réponse.', sous_titre: 'On repère des écarts, pas des fautes. Vos documents, un assistant les compare.' },
     { id: 'c3', cle: 'Le rapport', voix: 'Le rapport s’ouvre sur une synthèse, puis sur ce qui concorde et ce qui peut s’enrichir, entre vos documents.', sous_titre: 'Le rapport : une synthèse, ce qui concorde, ce qui peut s’enrichir.' },
     { id: 'c4', cle: 'Les recommandations', voix: 'Les recommandations s’appliquent directement : à la lettre, ou au CV. Chaque point peut aussi se garder comme Repère.', sous_titre: 'Des recommandations à appliquer à la lettre ou au CV. À garder comme Repère.' },
     { id: 'c5', cle: 'Vos documents', voix: 'Chaque document se retrouve sur une page, modifiable. Vous pouvez relancer l’analyse, ou aller plus loin avec votre entretien.', sous_titre: 'Chaque document modifiable. Relancer l’analyse, ou aller plus loin avec l’entretien.' },
-    { id: 'c6', cle: 'Les autres modules', voix: 'Ce module compare les documents entre eux. Analyser ma candidature regarde le CV seul, et Un regard sur mon CV imagine la lecture d’un recruteur.', sous_titre: 'Ici, les documents entre eux. Le CV seul et le regard d’un recruteur sont d’autres modules.' }
+    { id: 'c6', cle: 'Les autres parties', voix: 'Cette partie compare les documents entre eux. Analyser ma candidature regarde le CV seul, et Un regard sur mon CV imagine la lecture d’un recruteur.', sous_titre: 'Ici, les documents entre eux. Le CV seul et le regard d’un recruteur sont d’autres parties.' }
   ],
   async jouer(o) {
     const p = o.p;

@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-27', origine: 'nous', titre: 'Aide : le bouton « Fermer » recouvert',
+    signale: 'En bas de la fenêtre d’aide, la flèche qui remonte pouvait se poser sur le bouton « Fermer » : en le touchant, la fenêtre remontait au lieu de se fermer.',
+    corrige: 'La flèche a sa place à côté du bouton : « Fermer » ferme bien la fenêtre.' },
   { date: '2026-12-27', origine: 'nous', titre: 'Métiers : une liste qui changeait toute seule',
     signale: 'Pour une personne sans expérience, une partie des métiers proposés changeait d’une visite à l’autre, avec les mêmes réponses.',
     corrige: 'Ces métiers sont maintenant rangés d’après vos réponses et gardent le même ordre.' },

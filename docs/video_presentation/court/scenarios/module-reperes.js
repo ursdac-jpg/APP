@@ -7,7 +7,7 @@ module.exports = {
   cleApp: 'reperes',
   essentiel: 'Un endroit pour poser une réflexion en quelques mots et la retrouver plus tard, avec, si vous le voulez, le regard d’un assistant sur ce que vous choisissez.',
   blocs: [
-    { id: 'r1', cle: 'Le module', voix: 'Mes Repères est l’endroit où poser une réflexion, en quelques mots, pour la retrouver quand vous en aurez besoin.', sous_titre: 'Mes Repères : poser une réflexion en quelques mots, pour la retrouver plus tard.' },
+    { id: 'r1', cle: 'La partie', voix: 'Mes Repères est l’endroit où poser une réflexion, en quelques mots, pour la retrouver quand vous en aurez besoin.', sous_titre: 'Mes Repères : poser une réflexion en quelques mots, pour la retrouver plus tard.' },
     { id: 'r1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, rapide, et l’autonomie demandée, des choix à faire.', sous_titre: 'Deux repères : rapide, des choix à faire.' },
     { id: 'r2', cle: 'Garder une réflexion', voix: 'Cliquez sur Garder une réflexion. Vous pouvez choisir un type : une question, une idée, un sujet à approfondir, un sujet à discuter.', sous_titre: '« Garder une réflexion » : question, idée, sujet à approfondir ou à discuter.' },
     { id: 'r3', cle: 'La liste', voix: 'Vos Repères restent rangés sur cette page, du plus récent au plus ancien. Vous les relisez, les modifiez ou les supprimez quand vous voulez.', sous_titre: 'Vos Repères restent rangés ici : relire, modifier, supprimer, quand vous voulez.' },

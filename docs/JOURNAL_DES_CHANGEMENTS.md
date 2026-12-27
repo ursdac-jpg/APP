@@ -14,6 +14,9 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-27 | Métiers | 61 métiers sans diplôme scolaire obligatoire (permis, agrément, certificat ou formation) : rangés comme tels, avec ce qu’il faut écrit sur la carte, au lieu de « niveau non précisé ». | à condenser
+2026-12-27 | Métiers | « Explorer les métiers » : les premières cartes à aimer ou écarter ne sont plus des postes de chef ou de directeur ; ils restent dans les listes. | à condenser
+2026-12-27 | Métiers | Cascadeur et bagagiste : affichés « Sans diplôme », comme le dit le texte officiel ; le cascadeur reste signalé « longue pratique ». | à condenser
 2026-12-27 | Métiers | Sans expérience, les métiers suivent vos réponses au lieu d’être tirés au sort. | à condenser
 2026-12-27 | Métiers | Des métiers ouverts sans diplôme ne sont plus annoncés au CAP ou plus. | à condenser
 2026-12-27 | Métiers | Niveaux de diplôme relus sur les textes officiels et corrigés pour 76 métiers. | à condenser
@@ -1169,3 +1172,4 @@
 2026-12-26 | Explorer les métiers | « Pour départager ces métiers » ne regarde plus que les deux gestes principaux de chaque métier : moins de métiers justes passent plus bas.
 2026-12-26 | Explorer les métiers | La question « ce qui compte le plus » apparaît dès 16 choix (21 avant), et aussi sur la liste faite d’après « Ça me parle ».
 2026-12-26 | Candidature express | Quand le CV déposé n’a pas de titre, le CV reprend le nom du poste écrit dans l’offre ; la personne est prévenue et peut le modifier. | à condenser
+2026-12-27 | Aide | En bas de la fenêtre d’aide, la flèche « Remonter » ne recouvre plus le bouton « Fermer », et la fenêtre dit « Partie » au lieu de « Module ». | à condenser

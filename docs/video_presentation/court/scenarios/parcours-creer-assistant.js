@@ -39,7 +39,7 @@ module.exports = {
     await o.bloc('a4');
     await C.versTexte(o, 'Ce que ce chemin ne fait pas', 110);
     await o.finDeVoix(0.3);
-    await o.cliquer(p.getByRole('button', { name: /Revenir au module/ }).last(), 700); await dormir(1.5);
+    await o.cliquer(p.getByRole('button', { name: /Revenir (au module|à cette partie)/ }).last(), 700); await dormir(1.5);
     await o.bloc('aq');
     await C.questionMissions(o, 'moi');
     await o.finDeVoix(0.3);

@@ -55,12 +55,12 @@ function _cmrChargerMobilites() {
     if (ok) { gmRedessiner(); } else { _cmrMobilitesDemandees = false; }
   });
 }
-// Le lot montré : refait quand les choix changent ; les réponses, elles, restent.
+// Le lot montré : refait quand les choix changent ; les réponses, elles, restent. Un poste de chef jamais exercé n’est pas montré pour réagir (consigne 1161) ; il reste dans les listes.
 function _cmrLotCourant(etat) {
   var r = _cmrEtat(etat), cle = JSON.stringify([_cmaChoixPourMoteur(etat), etat.choix.conditions, etat.choix.eviter || [], gmNiveauCourant()]);
   if (r.cle !== cle) { r.cle = cle; r.vus = []; r.lot = []; }
   if (!r.lot.length) {
-    var difficile = _cmrDifficile(etat), aPart = function (m) { return difficile(m) || _cmrTropLoin(m); };
+    var difficile = _cmrDifficile(etat), aPart = function (m) { return difficile(m) || _cmrTropLoin(m) || gmChefNonExerce(m.nom, m.rome, gmParcours()); };
     var lot = function () { return cmrLot(_cmrCandidatsDe(etat), r.vus, aPart, _cmrOptions(etat).offres).map(function (m) { return m.nom; }); };
     r.lot = lot();
     if (!r.lot.length && r.vus.length) { r.vus = []; r.lot = lot(); }

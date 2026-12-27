@@ -31,7 +31,7 @@ module.exports = {
     await o.bloc('f4');
     await C.versTexte(o, 'Ce que ce chemin ne fait pas', 110);
     await o.finDeVoix(0.3);
-    await o.cliquer(p.getByRole('button', { name: /Revenir au module/ }).last(), 700); await dormir(1.5);
+    await o.cliquer(p.getByRole('button', { name: /Revenir (au module|à cette partie)/ }).last(), 700); await dormir(1.5);
     await o.bloc('f5');
     await o.defiler(300, 1500); await dormir(0.6);
     await C.objectifOffre(o, '[data-prepel-situation="offre"]');

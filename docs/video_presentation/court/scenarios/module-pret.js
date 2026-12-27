@@ -18,7 +18,7 @@ module.exports = {
     { id: 'p3', cle: 'À quoi ça sert', voix: 'À partir de votre CV seul, l’application prépare deux lettres de motivation entre lesquelles vous choisissez, et une fiche de préparation à l’entretien. Votre CV n’est pas modifié : il sert de base. C’est le chemin rapide : une seule réponse de l’assistant, sans échange.', sous_titre: 'Deux lettres au choix, une fiche d’entretien. Une seule réponse.' },
     { id: 'p4', cle: 'Chemin 1 : la lettre', voix: 'Premier chemin : ma lettre de motivation rapide. L’assistant en ligne vous propose deux lettres, vous choisissez : le papier tout de suite. Elle ne s’appuie pas sur une lettre de recommandation. Temps : rapide. Autonomie : pas à pas.', sous_titre: 'Chemin 1 : deux lettres, vous choisissez. Rapide, pas à pas.' },
     { id: 'p5', cle: 'Chemin 2 : la fiche', voix: 'Deuxième chemin : ma fiche de préparation à l’entretien. Une fiche de synthèse : votre présentation, les questions probables, un cas pratique et les questions à poser. Temps : rapide. Autonomie : pas à pas.', sous_titre: 'Chemin 2 : présentation, questions probables, questions à poser. Rapide, pas à pas.' },
-    { id: 'p6', cle: 'Aller plus loin', voix: 'Ce module ne réécrit pas votre CV et ne change pas sa mise en page. Pour une lettre plus poussée, ou pour vous entraîner à l’entretien, la version approfondie se trouve dans Me préparer à candidater. Chaque chemin a sa propre vidéo, sur sa page.', sous_titre: 'Votre CV reste tel quel. Plus approfondi : « Me préparer à candidater ».' }
+    { id: 'p6', cle: 'Aller plus loin', voix: 'Cette partie ne réécrit pas votre CV et ne change pas sa mise en page. Pour une lettre plus poussée, ou pour vous entraîner à l’entretien, la version approfondie se trouve dans Me préparer à candidater. Chaque chemin a sa propre vidéo, sur sa page.', sous_titre: 'Votre CV reste tel quel. Plus approfondi : « Me préparer à candidater ».' }
   ],
   async jouer(o) {
     await C.preparer(o);
@@ -40,7 +40,7 @@ module.exports = {
     await versChemin(o, 1);
     await o.finDeVoix(0.3);
     await o.bloc('p6');
-    await C.versTexte(o, 'Ce que ce module ne fait pas', 110);
+    await C.versTexte(o, 'Ce que cette partie ne fait pas', 110);
     await o.finDeVoix(1.0);
   }
 };
