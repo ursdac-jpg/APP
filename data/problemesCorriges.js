@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-27', origine: 'nous', titre: 'Métiers : des vendeurs proposés à la place des métiers d’animaux',
+    signale: 'En choisissant les animaux, la liste proposait surtout des vendeurs de vêtements ou de meubles, et cachait les métiers d’animaux plus bas.',
+    corrige: 'Un groupe « Avec des animaux » s’affiche en tête ; la carte dit quand il y a peu d’offres d’emploi.' },
   { date: '2026-12-27', origine: 'nous', titre: 'Métiers : « Professeur à domicile » annoncé avec un niveau trop haut',
     signale: 'La carte annonçait « Bac + 5 », alors que la fiche officielle n’impose pas ce diplôme.',
     corrige: 'La carte indique « Niveau d’accès non précisé » : il faut surtout bien maîtriser la matière enseignée.' },

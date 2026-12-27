@@ -1183,3 +1183,4 @@
 2026-12-27 | Vidéos | Les vidéos sont refaites avec les écrans d’aujourd’hui ; elles disent « partie » au lieu de « module ». | à condenser
 2026-12-27 | Explorer les métiers | La liste ne coupe plus net : un groupe « D’autres pistes à regarder » la complète, le métier le plus proche n’est plus repoussé par le métier écarté, deux métiers d’hôtel sont rangés à l’hôtel | à condenser
 2026-12-27 | Lettre rapide | La lettre répond maintenant aux demandes de l’offre, une par une, avec ce que la personne a fait, sans envie ni qualité inventée. | à condenser
+2026-12-27 | Explorer les métiers | Qui choisit des animaux voit ces métiers en tête, même avec peu d’offres (c’est écrit sur la carte) | à condenser

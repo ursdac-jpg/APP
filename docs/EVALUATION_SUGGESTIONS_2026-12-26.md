@@ -654,3 +654,9 @@ Repères écrits pour tous les métiers (`outils/verification/reperes_essai.json
 **Aucun gain. Non branché.**
 
 **Le juge n’est pas stable.** La version actuelle avait obtenu 68 sur 87 (78,2 %, soit 15,6) sur ces mêmes profils. Sur 74 propositions identiques jugées les deux fois, 15 avis sont contraires (56 retenues la première fois, 47 la seconde). Une note sur 20 tirée d’un seul jugement vaut donc à 3 points près ; le gain d’un point vu sur la santé est dans cette marge et ne prouve rien. Les notes plus haut dans ce document sont à lire avec la même réserve.
+
+## Bilan après les « autres pistes » (27/12/2026)
+
+27 profils inventés sur l’application en ligne : aucune liste vide, de 4 à 13 métiers à portée. Métiers ajoutés et métiers de la liste, mêlés et jugés ensemble (ChatGPT sans compte, 9 profils) : **17 ajouts retenus sur 29 (59 %)**, contre **19 sur 29 (66 %)** pour la liste. Les ajouts apportent du choix, pas des points.
+
+Encore raté : avec « des animaux de compagnie » et « Vendeur en animalerie », la liste propose des vendeurs de vêtements, de sport et de meubles ; les métiers d’animaux à peu d’offres (toiletteur, éleveur) sont dans le bloc replié. Listes faibles : journalisme, événementiel, communication.

@@ -2899,3 +2899,15 @@ STATUT (27/12/2026) : fait et mis en ligne. Aucun métier retiré. Ajouts : grou
 Passer par ChatGPT sans compte, une fenêtre neuve à chaque demande (Chrome si la limite gratuite est atteinte). Reprendre tout ce qui a été essayé, chercher de très bonnes lettres sur Internet, comprendre leur mécanisme, relever la note. Coder dans les modules seulement si le résultat est bien meilleur que l’actuel.
 
 STATUT (27/12/2026) : lettre rapide refaite (16,1 → 17,1 en moyenne, 18 pas atteint). Essayée sur la lettre écrite avec le CV et sur « Un CV, plusieurs métiers » : pas de gain, demandes gardées. Détail : SUIVI_VERIFICATION_PROMPTS.md. Mise en ligne le 27/12/2026 (envoi 7c7d44b2).
+
+## Consigne 1183 (27/12/2026) : où en est-on sur « Explorer les métiers » ?
+
+Dire si le maximum est atteint, si les corrections valent pour tous les secteurs et font gagner des points, si le résultat est juste et robuste, ce qui est encore raté, et comment il se place face aux autres sites (résultats et expérience). Améliorer si quelque chose peut l’être, sinon envisager de clore.
+
+STATUT (27/12/2026) : mesuré et répondu (EVALUATION_SUGGESTIONS_2026-12-26.md). Attend la décision de Denis sur les métiers d’animaux.
+
+## Consigne 1184 (27/12/2026) : les métiers d’animaux en tête, puis clore
+
+« Oui, puis clore » : montrer en haut les métiers d’animaux, même avec peu d’offres, puis clore le chantier sur la pertinence des métiers proposés.
+
+STATUT (27/12/2026) : fait, essayé à l’écran, pas encore en ligne. Chantier clos.

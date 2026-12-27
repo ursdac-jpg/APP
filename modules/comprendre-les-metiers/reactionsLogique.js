@@ -35,6 +35,25 @@ function _cmrPlace(m, cat, id) {
   _cmrSignatures(m).forEach(function (s) { var i = (s[cat] || []).indexOf(id); if (i >= 0 && (best < 0 || i < best)) { best = i; } });
   return best;
 }
+// Consigne 1183 : qui a choisi des animaux voit ces métiers d’abord, même quand ils ont peu d’offres (ils partaient dans le bloc
+// replié et la liste se remplissait de vendeurs sans rapport). Rend [ { m, de } ], du plus juste au moins juste.
+var CMR_ANIMAUX = ['animaux_compagnie', 'chevaux', 'elevage_ferme', 'abeilles', 'soins_veterinaires'];
+var CMR_NOTE_ANIMAUX = 0.6;
+var CMR_MAX_ANIMAUX = 8;
+// opts : note(m), oui (métiers aimés), non, exclure(m), mobilites, competences.
+function cmrAnimaux(base, choix, opts) {
+  var o = opts || {}, voulus = ((choix && choix.activites) || []).filter(function (a) { return CMR_ANIMAUX.indexOf(a) !== -1; });
+  if (!voulus.length || !o.note || !(o.oui || []).length) { return []; }
+  var juges = {}; (o.oui || []).concat(o.non || []).forEach(function (m) { juges[m.nom] = true; });
+  return base.filter(function (m) {
+    return !juges[m.nom] && !(o.exclure && o.exclure(m)) && (m.activites || []).some(function (a) { return voulus.indexOf(a) !== -1; });
+  }).map(function (m) {
+    var de = null, proche = 0;
+    o.oui.forEach(function (a) { var r = cmrRessemble(m, a, o.mobilites, o.competences); if (r > proche) { proche = r; de = a; } });
+    return { m: m, de: de, proche: proche, n: o.note(m) };
+  }).filter(function (x) { return x.n >= CMR_NOTE_ANIMAUX && x.proche > CMR_LIEN_MINI; })
+    .sort(function (a, b) { return b.n - a.n || String(a.m.nom).localeCompare(String(b.m.nom), 'fr'); }).slice(0, CMR_MAX_ANIMAUX);
+}
 // Le métier ne reprend aucune des actions ni aucun des publics ou objets choisis (false quand rien n’a été choisi dans ces deux listes).
 function cmrSansAucunChoix(m, choix) {
   var voulus = ['actions', 'activites'].reduce(function (l, c) { return l.concat(((choix && choix[c]) || []).map(function (id) { return [c, id]; })); }, []);
@@ -286,5 +305,5 @@ function cmrClasserProfil(noms, note, epingles, seuil, mini) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { CMR_NOTE_MINI: CMR_NOTE_MINI, CMR_NOTE_LOT: CMR_NOTE_LOT, cmrClasserChoix: cmrClasserChoix, cmrClasserProfil: cmrClasserProfil, CMR_TAILLE_LOT: CMR_TAILLE_LOT, cmrSansAucunChoix: cmrSansAucunChoix, cmrPartCompetences: cmrPartCompetences, CMR_MAX_PROCHES: CMR_MAX_PROCHES, cmrDelicat: cmrDelicat, cmrTaches: cmrTaches, cmrDepartager: cmrDepartager, cmrGestes: cmrGestes, cmrRanger: cmrRanger, cmrAjouts: cmrAjouts, cmrRetrouves: cmrRetrouves, cmrCandidats: cmrCandidats, cmrLot: cmrLot, cmrOfficiel: cmrOfficiel, cmrRessemble: cmrRessemble, cmrRefaire: cmrRefaire };
+  module.exports = { CMR_NOTE_MINI: CMR_NOTE_MINI, cmrAnimaux: cmrAnimaux, CMR_NOTE_ANIMAUX: CMR_NOTE_ANIMAUX, CMR_NOTE_LOT: CMR_NOTE_LOT, cmrClasserChoix: cmrClasserChoix, cmrClasserProfil: cmrClasserProfil, CMR_TAILLE_LOT: CMR_TAILLE_LOT, cmrSansAucunChoix: cmrSansAucunChoix, cmrPartCompetences: cmrPartCompetences, CMR_MAX_PROCHES: CMR_MAX_PROCHES, cmrDelicat: cmrDelicat, cmrTaches: cmrTaches, cmrDepartager: cmrDepartager, cmrGestes: cmrGestes, cmrRanger: cmrRanger, cmrAjouts: cmrAjouts, cmrRetrouves: cmrRetrouves, cmrCandidats: cmrCandidats, cmrLot: cmrLot, cmrOfficiel: cmrOfficiel, cmrRessemble: cmrRessemble, cmrRefaire: cmrRefaire };
 }

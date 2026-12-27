@@ -195,3 +195,13 @@ test('consigne 1181 : le métier le plus proche ne recule pas parce qu’il ress
   const avec = R.cmrRefaire(M.baseMetiers, [], [aime], [ecarte], o).liste.map((x) => x.m.nom).filter((n) => sans.includes(n));
   assert.ok(avec.indexOf(proche.nom) <= sans.filter((n) => n !== ecarte.nom).indexOf(proche.nom));
 });
+
+test('consigne 1183 : qui a choisi des animaux les voit d’abord, même avec peu d’offres', () => {
+  const oui = [fiche('Vendeur en animalerie')], non = [fiche('Vétérinaire')];
+  const notes = { 'Toiletteur animalier': 0.84, "Éleveur d'animaux de compagnie": 0.82, "Gardien d'animaux": 0.61, 'Barista': 0.99, "Dresseur animalier": 0.3 };
+  const o = { note: (m) => notes[m.nom] || 0.1, oui, non, mobilites: MOBILITES_ROME };
+  const noms = R.cmrAnimaux(M.baseMetiers, { activites: ['animaux_compagnie', 'clients'] }, o).map((x) => x.m.nom);
+  assert.deepStrictEqual(noms, ['Toiletteur animalier', "Éleveur d'animaux de compagnie", "Gardien d'animaux"]);
+  // Sans animaux choisis, rien ne change pour personne.
+  assert.deepStrictEqual(R.cmrAnimaux(M.baseMetiers, { activites: ['clients'] }, o), []);
+});

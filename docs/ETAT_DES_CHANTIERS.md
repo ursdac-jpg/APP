@@ -12,6 +12,10 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 ## 0. Photo actuelle - mise à jour 2026-12-07 (chaque chantier porte sa propre date ; les blocs les plus récents sont en tête)
 
+### [CLOS le 27/12/2026, décision de Denis] Pertinence des métiers proposés dans « Explorer les métiers » (consignes 1086 à 1184)
+
+Fait : note de pertinence, raison sous chaque métier, « D’autres pistes à regarder », groupe « Avec des animaux ». L’objectif de 19 sur 20 n’est pas atteint, et la note d’un seul juge varie de 3 points : ne plus la donner comme une mesure. Restent faibles : journalisme, événementiel, communication. Mesures : `docs/EVALUATION_SUGGESTIONS_2026-12-26.md`. Suite d’un autre sujet : alléger les cartes métier (maquette, dans une autre séance).
+
 ### [EN COURS, 25/12/2026] Vérification totale de l'application, puis les vidéos (consigne 1088) `[effort : haut]`
 
 **Lire en premier : `docs/CHANTIER_VERIFICATION_TOTALE.md`** (liste à cocher, méthode, journal). Aucun film n'est tourné avant que tout le reste soit coché.

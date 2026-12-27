@@ -191,6 +191,13 @@ function cmrBlocResultats(etat) {
   options.aussi = function (x) {
     return !cmrSansAucunChoix(x.m, etat.choix) && (x.proche >= CMR_PROCHE_MINI || (x.m.environnement || []).some(function (l) { return lieux.indexOf(l) !== -1; }));
   };
+  // Consigne 1183 : les métiers avec des animaux ont leur groupe, en tête ; ils ne sont répétés nulle part ensuite.
+  var animaux = cmrAnimaux(baseMetiers, etat.choix, { note: options.note, oui: oui, non: cmrMesAvis(etat, 'non'), mobilites: options.mobilites, competences: options.competences,
+    exclure: function (m) { var n = gmNiveauCourant(), cle = n === null ? '' : gmGroupe({ nom: m.nom, code: m.rome, niveau: cmlNiveauDeMetier(m) }, n, gmParcours()).cle;
+      return _cmrEcarte(m) || options.difficile(m) || cle === 'loin' || cle === 'chef'; } });
+  var enTete = {}; animaux.forEach(function (x) { enTete[x.m.nom] = true; });
+  var exclureDeBase = options.exclure;
+  options.exclure = function (m) { return !!enTete[m.nom] || exclureDeBase(m); };
   var r = cmrRefaire(baseMetiers, _cmrCandidatsDe(etat), oui, cmrMesAvis(etat, 'non'), options);
   // Les priorités désignées par la personne rangent aussi cette liste (consigne 1116 : « partout où elle est lue »).
   var classes = cmlTrierParPriorites(r.liste, cmlPriorites(etat.choix), function (x) { return _cmrIdsRetrouves(x.m, etat); }, function (x) { return x.m; });
@@ -225,6 +232,9 @@ function cmrBlocResultats(etat) {
     // Beaucoup de choix : la personne dit ce qui compte le plus. Quand la liste complète est ouverte, elle porte déjà la question.
     (!_cmrEtat(etat).complete && cmlEntree2ChoixVaries(etat.choix)
       ? _cmaBlocPriorites(etat, d.devant.map(function (x) { return x.m; }), _cmaNombreChoix(etat), function (m) { return _cmrIdsRetrouves(m, etat); }) : '') +
+    (animaux.length ? '<div class="metier-groupe"><h3 class="metier-groupe-titre">Avec des animaux <span class="metier-groupe-nb">' + animaux.length + '</span></h3>' +
+      '<p class="metier-groupe-aide">Vous avez choisi les animaux : ces métiers sont montrés en premier. Certains ont peu d’offres d’emploi, c’est alors écrit sur la carte.</p>' +
+      _cmrGrille(animaux.map(function (x) { return _cmrCarte(x.m, etat, { mention: mention(x) + (cmlPeuOffres(x.m, cmvExerceDeja) ? ' Peu d’offres d’emploi.' : '') }); })) + '</div>' : '') +
     _cmrDepartHTML(d) +
     '<div class="metier-groupe"><h3 class="metier-groupe-titre">Métiers proches de ceux-là <span class="metier-groupe-nb">' + d.devant.length + '</span></h3>' +
     (d.devant.length ? proches : '<p class="text-muted small mb-0">Aucun autre métier proche pour le moment.</p>') + '</div>';
@@ -242,7 +252,7 @@ function cmrBlocResultats(etat) {
   if (options.note) {
     var montre = cmlMatieresMontrees(etat.choix, oui);
     var rares = cmrRefaire(baseMetiers, _cmrCandidatsDe(etat), oui, cmrMesAvis(etat, 'non'), Object.assign({}, options, {
-      exclure: function (m) { return !cmlPeuOffres(m, cmvExerceDeja) || _cmrEcarte(m) || cmlMatiereAbsente(m, montre) || options.difficile(m) || gmChefNonExerce(m.nom, m.rome, gmParcours()); },
+      exclure: function (m) { return !!enTete[m.nom] || !cmlPeuOffres(m, cmvExerceDeja) || _cmrEcarte(m) || cmlMatiereAbsente(m, montre) || options.difficile(m) || gmChefNonExerce(m.nom, m.rome, gmParcours()); },
       aussi: null, max: CMR_MAX_RARES })).liste.filter(function (x) { return options.note(x.m) >= CMR_NOTE_AUSSI; });
     h += cmvBlocPeuOffres(rares, etat, 'avis-rares', function (x) { return _cmrCarte(x.m, etat, { mention: mention(x) }); }, 'metier-cartes-grille');
   }
