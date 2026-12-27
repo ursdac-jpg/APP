@@ -2024,7 +2024,12 @@ var _niveauxAccesVerifies = (typeof METIERS_ROME_NIVEAUX_VERIFIES !== 'undefined
 var _niveauxAccesRelus = (typeof METIERS_ROME_NIVEAUX_RELUS !== 'undefined') ? METIERS_ROME_NIVEAUX_RELUS
   : (typeof require === 'function' ? (function () { try { return require('./niveauxAccesVerifies.js').METIERS_ROME_NIVEAUX_RELUS || {}; } catch (e) { return {}; } })() : {});
 
+// Consigne 1181 : le texte officiel n’impose aucun niveau et cite le Bac + 5 comme une voie parmi d’autres (Professeur à
+// domicile) : « Niveau d’accès non précisé » plutôt qu’un niveau plus exigeant que la fiche.
+var _niveauxAccesNonFixes = { K2122: true };
+
 function niveauAccesMetier(metier) {
+  if (metier && _niveauxAccesNonFixes[metier.rome]) { return null; }
   var n = metier && metier.rome ? _niveauxAccesRelus[metier.rome] : undefined;
   if (typeof n !== "number" && metier && metier.rome) { n = _niveauxAccesRome[metier.rome]; }
   if (typeof n !== "number" && metier && metier.rome) { n = _niveauxAccesVerifies[metier.rome]; }

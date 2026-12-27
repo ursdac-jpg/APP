@@ -206,3 +206,8 @@ test('consigne 1159 : les niveaux relus sur le texte entier passent avant les au
   assert.equal(M.niveauAccesMetier({ rome: 'K1301' }), 6, 'consigne 1167 : instructeur en locomotion, diplôme d’État puis certificat');
   Object.keys(METIERS_ROME_NIVEAUX_RELUS).forEach((c) => assert.equal(M.niveauAccesMetier({ rome: c }), METIERS_ROME_NIVEAUX_RELUS[c], c));
 });
+
+test('consigne 1181 : sans niveau imposé par la fiche officielle, aucun niveau n’est annoncé', () => {
+  assert.equal(M.niveauAccesMetier({ rome: 'K2122' }), null);
+  assert.equal(M.niveauAccesMetier({ rome: 'G1801' }), 4);
+});

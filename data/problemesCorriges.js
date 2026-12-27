@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-27', origine: 'nous', titre: 'Métiers : « Professeur à domicile » annoncé avec un niveau trop haut',
+    signale: 'La carte annonçait « Bac + 5 », alors que la fiche officielle n’impose pas ce diplôme.',
+    corrige: 'La carte indique « Niveau d’accès non précisé » : il faut surtout bien maîtriser la matière enseignée.' },
   { date: '2026-12-27', origine: 'nous', titre: 'Métiers : de bonnes pistes absentes de la liste',
     signale: 'La liste « d’après vos réponses » pouvait oublier des métiers proches, comme « Réceptionniste en hôtellerie », et placer loin le métier qui ressemblait le plus à votre choix.',
     corrige: 'Un groupe « D’autres pistes à regarder » complète la liste, le métier le plus proche remonte, et deux métiers d’hôtel sont maintenant rangés à l’hôtel.' },
