@@ -2646,3 +2646,15 @@ Symptôme : après la consigne 1160, « Cascadeur » restait affiché « Bac + 3
 - **Symptôme** : « Aucun diplôme cité » montré dans la maquette, alors que le texte officiel du cariste conseille un CAP ou un Bac pro. Plus tôt, « une cinquantaine à permis ou agrément » annoncés pour 20 réels.
 - **Cause** : un nombre et une formule tirés d’un tri automatique, sans avoir lu les textes un par un.
 - **Règle** : avant de proposer, lire tous les textes concernés ; la phrase commune doit être vraie pour chacun.
+
+### 9.359 Recommander un gros chantier avant de l’avoir essayé, et annoncer des gains au dixième de point (27/12/2026)
+
+- **Symptôme** : « écrire le cœur de chaque métier » recommandé comme le levier principal ; essayé, il ne change rien. Des progrès de 0,1 à 0,2 point annoncés.
+- **Cause** : une explication plausible prise pour un résultat ; des notes d’impression traitées comme une mesure.
+- **Règle** : essayer sur un lot, listes mélangées, avant de recommander ; ne pas annoncer un écart plus petit que le bruit de la note.
+
+### 9.360 Compléter une liste sans regarder ce qui est ajouté (27/12/2026)
+
+- **Symptôme** : la liste complétée jusqu’à dix métiers à portée allait chercher « Esthéticienne » pour une personne qui veut aider, nettoyer et cuisiner.
+- **Cause** : correction vérifiée sur le nombre de métiers, pas sur les métiers ajoutés.
+- **Règle** : après une correction qui ajoute des résultats, lire un par un les résultats ajoutés.

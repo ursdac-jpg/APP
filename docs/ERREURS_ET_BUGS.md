@@ -1163,3 +1163,16 @@ La seconde liste était simplement la suite du classement, sans filtre de domain
 ## 27/12/2026 : Cascadeur et Bagagiste affichés avec un diplôme non demandé (consigne 1161)
 
 Constat : « Bac + 3 » et « CAP ou BEP » sur la carte, alors que le texte officiel et la fiche « Au quotidien » disent qu’aucun diplôme n’est obligatoire. Corrigé : niveau « Sans diplôme » ; le cascadeur passe dans la liste « longue pratique ». Restent à confirmer : Barista, Brasseur de bière, Responsable de secteur d’aide à domicile.
+
+## Métiers proches : des métiers rangés à part prenaient les dix places (27/12/2026, consigne 1165)
+
+- **Symptôme** : après « Ça me parle », deux à six métiers à portée seulement, les autres sous « Avec des études plus longues » ou « Postes de chef ».
+- **Cause** : la liste était coupée à dix AVANT le rangement par niveau.
+- **Correction** : `cmrDepartager` complète la liste jusqu’à dix métiers à portée. **Règle** : couper une liste après l’avoir rangée, jamais avant.
+- **Complément (même jour)** : un métier ajouté doit reprendre au moins une action choisie, sinon la liste se remplissait de métiers sans rapport.
+
+## « Éducateur en locomotion » annoncé en CAP (27/12/2026, consigne 1167)
+
+- **Symptôme** : proposé à des personnes sans diplôme ou en CAP.
+- **Cause** : le texte d’accès du ROME dit « CAP/BEP jusqu’au bac » ; l’Onisep (instructeur en locomotion) exige un diplôme d’État puis un certificat.
+- **Correction** : niveau Bac + 3 dans les niveaux relus, texte simple de la fiche réécrit. **Règle** : un métier de rééducation annoncé au niveau CAP se recoupe avec une seconde source.

@@ -2779,3 +2779,33 @@ STATUT (27/12/2026) : publié (envoi b569d37b, version 3cce5e10, « Au quotidien
 « Oui, la maquette », en réponse à : « Je montre comme accessibles les métiers à permis ou agrément, sans diplôme ? » (reste ouvert de la consigne 1104).
 
 STATUT (27/12/2026) : CODÉ après « Oui, coder » (liste unique data/accesSansDiplome.js, réglages conseillés de la maquette). Un écart avec la maquette : « Aucun diplôme cité » est devenu « Pas de diplôme scolaire obligatoire », car plusieurs textes conseillent un diplôme (cariste). Tests verts et écrans essayés ; NON publié.
+
+## Consigne 1163 (27/12/2026) : essayer avant de coder ce qui pourrait faire gagner au moins un point
+
+Réponse de Denis : les ajouts font gagner 0,1 à 0,2 point, très peu. Avant de coder quoi que ce soit de grand, faire un essai pour voir si la pertinence et la cohérence des résultats y gagnent réellement.
+
+STATUT (27/12/2026) : ESSAI FAIT, NO GO : aucun gain (16,3 avant et après sur les neuf profils) ; rien codé. Détail dans docs/EVALUATION_SUGGESTIONS_2026-12-26.md.
+
+## Consigne 1164 (27/12/2026) : page où Denis juge lui-même les métiers proposés
+
+« Oui, la préparer » : les neuf profils, et sous chaque métier « pertinent » ou « hors sujet ». Chercher ensuite la cause de chaque « hors sujet » et compter combien il en reste.
+
+STATUT (27/12/2026) : page prête (docs/JUGEMENT_METIERS_2026-12-27.html, 9 profils, 93 métiers) ; en attente des réponses de Denis.
+
+## Consigne 1165 (27/12/2026) : défaut trouvé en relevant les listes, des métiers hors de portée prenaient des places
+
+Sur la liste « Métiers proches de ceux-là », les dix places comptaient aussi les métiers rangés à part (bien plus d’études, poste de chef) : une personne n’en voyait parfois que six à sa portée.
+
+STATUT (27/12/2026) : CORRIGÉ et vérifié (tests et navigateur), NON publié : la liste est complétée jusqu’à dix métiers à portée quand il en existe ; rien ne disparaît.
+
+## Consigne 1166 (27/12/2026) : deux juges pour les métiers proposés, Denis tranche les désaccords
+
+« Oui, les deux », en réponse à : « J’envoie les profils inventés à ChatGPT et je juge de mon côté ? ». Chacun juge sans voir l’avis de l’autre ; Denis ne tranche que les désaccords, expliqués en mots simples.
+
+STATUT (27/12/2026) : les deux avis sont recueillis ; 15 métiers (17 avant la consigne 1167) attendent la décision de Denis (docs/DESACCORDS_METIERS_2026-12-27.html).
+
+## Consigne 1167 (27/12/2026) : corriger les hors sujet sur lesquels les deux juges s’accordent
+
+« Oui, corriger », en réponse à : « Je cherche à corriger les 8 hors sujet sur lesquels les deux juges s’accordent ? ».
+
+STATUT (27/12/2026) : 3 des 8 corrigés et vérifiés (non publiés) ; les 5 autres n’ont pas de règle générale sûre, dit à Denis.

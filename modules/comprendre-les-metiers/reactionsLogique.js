@@ -24,6 +24,11 @@ function _cmrPlace(m, cat, id) {
   _cmrSignatures(m).forEach(function (s) { var i = (s[cat] || []).indexOf(id); if (i >= 0 && (best < 0 || i < best)) { best = i; } });
   return best;
 }
+// Le métier ne reprend aucune des actions ni aucun des publics ou objets choisis (false quand rien n’a été choisi dans ces deux listes).
+function cmrSansAucunChoix(m, choix) {
+  var voulus = ['actions', 'activites'].reduce(function (l, c) { return l.concat(((choix && choix[c]) || []).map(function (id) { return [c, id]; })); }, []);
+  return voulus.length > 0 && !voulus.some(function (v) { return _cmrPlace(m, v[0], v[1]) >= 0; });
+}
 // Les métiers qui retrouvent les choix : un choix rare pèse plus, une étiquette principale aussi ; un choix à éviter divise par deux.
 function cmrCandidats(base, choix, opts) {
   var o = opts || {}, offres = o.offres || function () { return 0; };
@@ -133,7 +138,10 @@ function cmrGestes(m) { return (m.actions || []).slice(0, 2); }
 // « Pour départager ces métiers » (consigne 1142) : liste = [ { m, de } ] classés, au complet. connus = les gestes choisis et ceux des
 // métiers qui parlent ; refus = ceux que la personne a touchés. Rend les gestes proposés (dans au moins deux des métiers montrés),
 // devant = la liste montrée, sans ce qui est refusé, derriere = les métiers montrés qui passent plus bas. Rien n'est retiré.
-function cmrDepartager(liste, connus, refus) {
+// compte(x) (facultatif) : ce métier occupe une place de la liste. Un métier qui n’en occupe pas (bien plus d’études, poste de chef :
+// rangé dans son groupe à part) n’en prend pas à un métier à portée : la liste est complétée (consigne 1165).
+// digne(x) (facultatif) : condition en plus pour être AJOUTÉ au-delà des premiers (les dix premiers ne changent pas).
+function cmrDepartager(liste, connus, refus, compte, digne) {
   var avant = liste.slice(0, CMR_MAX_PROCHES), nombre = {};
   avant.forEach(function (x) { cmrGestes(x.m).forEach(function (a) { if ((connus || []).indexOf(a) === -1) { nombre[a] = (nombre[a] || 0) + 1; } }); });
   var gestes = Object.keys(nombre).filter(function (a) { return nombre[a] >= 2; }).sort(function (a, b) { return nombre[b] - nombre[a]; }).slice(0, CMR_MAX_DEPART);
@@ -141,10 +149,19 @@ function cmrDepartager(liste, connus, refus) {
   var moins = function (m) { return cmrGestes(m).filter(function (a) { return actifs.indexOf(a) !== -1; }); };
   return {
     gestes: gestes.map(function (a) { return { id: a, n: nombre[a], refuse: actifs.indexOf(a) !== -1 }; }),
-    devant: liste.filter(function (x) { return !moins(x.m).length; }).slice(0, CMR_MAX_PROCHES),
+    devant: _cmrCompleter(liste.filter(function (x) { return !moins(x.m).length; }), compte, digne),
     derriere: avant.filter(function (x) { return moins(x.m).length; }).map(function (x) { return { m: x.m, de: x.de, moins: moins(x.m) }; }),
     remplaces: liste.slice(avant.length).some(function (x) { return !moins(x.m).length; }) && avant.some(function (x) { return moins(x.m).length; })
   };
+}
+
+// Les premiers de la liste, puis autant d’autres qu’il en faut pour que CMR_MAX_PROCHES occupent une place.
+function _cmrCompleter(liste, compte, digne) {
+  var devant = liste.slice(0, CMR_MAX_PROCHES);
+  if (!compte) { return devant; }
+  var places = devant.filter(compte).length;
+  liste.slice(CMR_MAX_PROCHES).forEach(function (x) { if (places < CMR_MAX_PROCHES && compte(x) && (!digne || digne(x))) { devant.push(x); places++; } });
+  return devant;
 }
 
 // « Votre profil » : la liste rangée d'après les réponses, sans rien retirer : ce qui parle, puis le métier déjà exercé, puis la
@@ -195,5 +212,5 @@ function cmrRetrouves(m, choix) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { CMR_TAILLE_LOT: CMR_TAILLE_LOT, CMR_MAX_PROCHES: CMR_MAX_PROCHES, cmrDelicat: cmrDelicat, cmrTaches: cmrTaches, cmrDepartager: cmrDepartager, cmrGestes: cmrGestes, cmrRanger: cmrRanger, cmrAjouts: cmrAjouts, cmrRetrouves: cmrRetrouves, cmrCandidats: cmrCandidats, cmrLot: cmrLot, cmrOfficiel: cmrOfficiel, cmrRessemble: cmrRessemble, cmrRefaire: cmrRefaire };
+  module.exports = { CMR_TAILLE_LOT: CMR_TAILLE_LOT, cmrSansAucunChoix: cmrSansAucunChoix, CMR_MAX_PROCHES: CMR_MAX_PROCHES, cmrDelicat: cmrDelicat, cmrTaches: cmrTaches, cmrDepartager: cmrDepartager, cmrGestes: cmrGestes, cmrRanger: cmrRanger, cmrAjouts: cmrAjouts, cmrRetrouves: cmrRetrouves, cmrCandidats: cmrCandidats, cmrLot: cmrLot, cmrOfficiel: cmrOfficiel, cmrRessemble: cmrRessemble, cmrRefaire: cmrRefaire };
 }

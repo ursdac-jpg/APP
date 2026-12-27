@@ -129,3 +129,26 @@ test('consigne 1156 : ce qui passe après reste dans la liste', () => {
   assert.equal(range[range.length - 1], tous[0]);
   assert.deepEqual(range.slice().sort(), tous.slice().sort());
 });
+
+test('consigne 1165 : un métier rangé à part ne prend pas la place d’un métier à portée, et rien ne disparaît', () => {
+  const liste = [];
+  for (let i = 0; i < 30; i++) { liste.push({ m: { nom: 'M' + i, actions: ['vendre'] }, de: null }); }
+  const compte = (x) => Number(x.m.nom.slice(1)) % 2 === 0;
+  const sans = R.cmrDepartager(liste, ['vendre'], []).devant.map((x) => x.m.nom);
+  const avec = R.cmrDepartager(liste, ['vendre'], [], compte).devant;
+  assert.deepStrictEqual(avec.slice(0, R.CMR_MAX_PROCHES).map((x) => x.m.nom), sans, 'les dix premiers ne bougent pas');
+  assert.strictEqual(avec.filter(compte).length, R.CMR_MAX_PROCHES);
+  assert.ok(avec.slice(R.CMR_MAX_PROCHES).every(compte), 'seuls des métiers à portée sont ajoutés');
+  assert.strictEqual(R.cmrDepartager(liste.slice(0, 12), ['vendre'], [], compte).devant.filter(compte).length, 6, 'liste courte : ce qu’il y a');
+  const digne = (x) => Number(x.m.nom.slice(1)) !== 10;
+  const choisi = R.cmrDepartager(liste, ['vendre'], [], compte, digne).devant.map((x) => x.m.nom);
+  assert.ok(choisi.indexOf('M10') === -1 && choisi.slice(0, R.CMR_MAX_PROCHES).join() === sans.join(), 'un métier non digne n’est pas ajouté ; les dix premiers restent');
+});
+
+test('consigne 1167 : un métier qui ne reprend aucun choix est reconnu comme tel', () => {
+  const choix = { actions: ['creer'], activites: ['instruments_objets_art'] };
+  assert.strictEqual(R.cmrSansAucunChoix({ actions: ['former'], activites: ['clients'] }, choix), true);
+  assert.strictEqual(R.cmrSansAucunChoix({ actions: ['creer'], activites: [] }, choix), false);
+  assert.strictEqual(R.cmrSansAucunChoix({ actions: [], activites: [], signatureRome: { activites: ['instruments_objets_art'] } }, choix), false, 'la signature officielle compte');
+  assert.strictEqual(R.cmrSansAucunChoix({ actions: ['former'] }, { actions: [], activites: [] }), false, 'rien de choisi : personne n’est écarté');
+});

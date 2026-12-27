@@ -731,7 +731,7 @@ var TEXTES_METIERS_K = {
     nom: "Éducateur en locomotion",
     b: ['La personne qui fait ce métier aide des personnes à se déplacer de façon autonome.',
       'Le travail se fait à domicile ou en établissement, avec des horaires décalés et des week-ends possibles.',
-      'Pour y entrer : la fiche officielle indique un niveau du CAP au Bac dans l’accompagnement et le soin. Vérifiez auprès des employeurs.'],
+      'Pour y entrer : un diplôme d’État de niveau Bac + 3 (par exemple ergothérapeute ou éducateur spécialisé), puis un certificat d’environ 10 mois, selon l’Onisep. La fiche officielle de France Travail indique un niveau bien plus bas (du CAP au Bac) : vérifiez avant de vous engager.'],
     t: [['Évaluer', ['Vous observez ce que la personne sait faire.']],
       ['Accompagner', ['Vous préparez un programme et guidez les exercices.', 'Vous adaptez au fil des progrès.']],
       ['Informer', ['Vous expliquez les aides techniques à la famille.']]],

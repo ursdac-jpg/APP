@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nos désaccords : à vous de trancher</title>
+<style>
+  :root { color-scheme: light dark; --fond:#f6f7f9; --carte:#ffffff; --texte:#1c2430; --doux:#566173; --trait:#d5dae2; --accent:#1f5fbf; --oui:#1d6b3a; --non:#a4301f; --bulle:#eaf0f8; }
+  @media (prefers-color-scheme: dark) { :root { --fond:#14181f; --carte:#1d232d; --texte:#e8ecf2; --doux:#aab4c4; --trait:#343d4b; --accent:#8db8ff; --oui:#7fd3a0; --non:#ff9d8c; --bulle:#263042; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fond); color:var(--texte); font:16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  .page { max-width:1100px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.5rem; margin:8px 0; }
+  h2 { font-size:1.25rem; margin:32px 0 8px; scroll-margin-top:120px; }
+  h3 { font-size:1.05rem; margin:20px 0 8px; }
+  .barre { position:sticky; top:0; z-index:5; background:var(--fond); border-bottom:1px solid var(--trait); }
+  .barre .page { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding-top:8px; padding-bottom:8px; }
+  .compte { margin-right:auto; font-weight:600; }
+  button { font:inherit; min-height:44px; padding:6px 14px; border-radius:8px; border:2px solid var(--accent); background:var(--carte); color:var(--accent); cursor:pointer; }
+  .sommaire { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .sommaire button { text-align:left; }
+  .profil { background:var(--bulle); border-radius:10px; padding:12px 14px; }
+  .profil p { margin:4px 0; }
+  .grille { display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); }
+  .carte { background:var(--carte); border:2px solid var(--trait); border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; scroll-margin-top:130px; }
+  .carte[data-avis="oui"] { border-color:var(--oui); }
+  .carte[data-avis="non"] { border-color:var(--non); }
+  .carte h4 { margin:0; font-size:1.05rem; }
+  .carte ul { margin:0; padding-left:20px; }
+  .petit { color:var(--doux); font-size:.92rem; margin:0; }
+  .premier { display:inline-block; border:1px solid var(--trait); border-radius:6px; padding:0 8px; font-size:.85rem; color:var(--doux); }
+  .choix { display:flex; gap:8px; margin-top:auto; }
+  .choix button { flex:1; }
+  .choix button[data-v="oui"] { border-color:var(--oui); color:var(--oui); }
+  .choix button[data-v="non"] { border-color:var(--non); color:var(--non); }
+  .choix button[aria-pressed="true"][data-v="oui"] { background:var(--oui); color:var(--carte); }
+  .choix button[aria-pressed="true"][data-v="non"] { background:var(--non); color:var(--carte); }
+  @media (max-width:520px) { .barre .page { padding:6px 10px; } .compte { width:100%; font-size:.9rem; } .barre button { flex:1; padding:4px 8px; font-size:.9rem; } }
+  input.pourquoi, textarea { width:100%; font:inherit; padding:8px; border-radius:8px; border:1px solid var(--trait); background:var(--carte); color:var(--texte); }
+  textarea { min-height:180px; }
+</style>
+</head>
+<body>
+<div class="barre"><div class="page">
+  <span class="compte" id="compte" aria-live="polite"></span>
+  <button type="button" id="suivant">Prochain sans réponse</button>
+  <button type="button" data-copier>Copier mes réponses</button>
+</div></div>
+<main class="page">
+  <h1>Nos désaccords : à vous de trancher</h1>
+  <p>Deux juges ont regardé les métiers proposés chacun de son côté. Voici les 15 métiers qui restent à départager. Une seule question : le montreriez-vous à cette personne ?</p>
+  <p><strong>Pertinent</strong> : oui. <strong>Hors sujet</strong> : non. En cas de doute, laissez le métier sans réponse.</p>
+  <p class="petit">Vos réponses restent sur cet ordinateur.</p>
+  <nav class="sommaire" id="sommaire" aria-label="Les profils concernés"></nav>
+  <div id="profils"></div>
+  <h2>Quand vous avez fini</h2>
+  <p>Copiez vos réponses, puis collez-les dans notre conversation. Une partie seulement suffit.</p>
+  <p><button type="button" data-copier>Copier mes réponses</button> <span id="copie" role="status"></span></p>
+  <textarea id="reponses" readonly aria-label="Vos réponses"></textarea>
+</main>
+<script>
+var DONNEES = {"profils": [{"cle": "decouvre", "nom": "Une personne qui découvre ce genre de test", "diplome": "Sans diplôme", "choix": "Des enfants, Des personnes âgées, Accompagner, aider, Nettoyer, Cuisiner, Au domicile des particuliers", "aime": "Assistant de vie aux familles (ADVF)", "refuse": "Directeur espaces verts et biodiversité, Cuisinier de collectivité, Masseur bien-être", "difficile": "travailler la nuit", "groupes": [["Avec une formation", [["Animateur coordinateur socioculturel", 1, "Assistant de vie aux familles (ADVF)"], ["Animateur socioéducatif", 1, "Assistant de vie aux familles (ADVF)"], ["Moniteur d'atelier en milieu de travail protégé", 0, "Assistant de vie aux familles (ADVF)"]]]]}, {"cle": "connait", "nom": "Une personne qui connaît déjà le principe", "diplome": "CAP ou BEP", "choix": "Un ordinateur, Des véhicules, Réparer, Conduire / Piloter, Extérieur / Chantier", "aime": "Dépanneur-remorqueur de véhicules", "refuse": "Pilote de ligne", "difficile": "", "groupes": [["Avec une formation", [["Mécanicien en mécanique marine ou navale", 1, "Dépanneur-remorqueur de véhicules"]]]]}, {"cle": "concepteur", "nom": "Une personne qui aime créer des objets", "diplome": "Bac + 2", "choix": "Des instruments, des objets d'art, Créer, Imaginer, Fabriquer, Salle de spectacle / Événementiel", "aime": "Ébéniste, Maroquinier", "refuse": "Comédien, Danseur", "difficile": "", "groupes": [["Accessibles avec son niveau", [["Chaudronnier", 1, "Maroquinier"]]]]}, {"cle": "confie", "nom": "Une personne envoyée par son conseiller", "diplome": "CAP ou BEP", "choix": "Des personnes en difficulté, Des familles, Accompagner, aider, Conseiller, Former, Association, Établissement social, médico-social ou crèche", "aime": "Conseiller en économie sociale et familiale (CESF)", "refuse": "Éducateur sportif, Secouriste", "difficile": "", "groupes": [["Accessibles avec son niveau", [["Auxiliaire de vie sociale auprès d'enfants", 1, "Conseiller en économie sociale et familiale (CESF)"]]]]}, {"cle": "commerce", "nom": "Une personne tournée vers le commerce", "diplome": "CAP ou BEP", "choix": "Des clients, Des marchandises, Vendre, Conseiller, Encaisser, tenir une caisse, Magasin / Commerce", "aime": "Vendeur en alimentation", "refuse": "Croupier, Technicien logistique", "difficile": "", "groupes": [["Accessibles avec son niveau", [["Barista", 1, "Vendeur en alimentation"], ["Crêpier", 1, "Vendeur en alimentation"], ["Employé polyvalent de restauration", 1, "Vendeur en alimentation"], ["Pizzaïolo", 1, "Vendeur en alimentation"]]], ["Avec une formation", [["Vendeur grossiste en produits frais", 1, "Vendeur en alimentation"]]], ["Postes de chef, de responsable ou de directeur", [["Responsable de caisses", 1, "Vendeur en alimentation"]]]]}, {"cle": "dos", "nom": "Une personne qui a mal au dos", "diplome": "CAP ou BEP", "choix": "Des matériaux (bois, métal, béton...), Des clients, Conseiller, Contrôler, diagnostiquer, Vendre, Magasin / Commerce", "aime": "Vendeur de cuisines", "refuse": "Coiffeur", "difficile": "porter des charges", "groupes": [["Accessibles avec son niveau", [["Conseiller vendeur à domicile", 1, "Vendeur de cuisines"]]], ["Avec une formation", [["Conseiller en matériel médical ou paramédical", 1, "Vendeur de cuisines"]]]]}, {"cle": "change", "nom": "Une personne diplômée qui veut changer", "diplome": "Bac + 3", "choix": "Des adolescents, Des salariés ou professionnels à accompagner, Former, Organiser, planifier, Expliquer, présenter à l'oral, École / Centre de formation", "aime": "Responsable ingénierie de la formation professionnelle", "refuse": "Animateur", "difficile": "", "groupes": [["Avec une formation", [["Conseiller en gestion de carrière", 1, "Responsable ingénierie de la formation professionnelle"]]]]}], "fiches": {"Animateur coordinateur socioculturel": ["Social et services à la personne", "Vous imaginez et préparez des projets.|Vous menez des ateliers et vous coordonnez les activités.|Vous veillez à ce que chacun participe.", "Accès : Bac."], "Animateur socioéducatif": ["Social et services à la personne", "Vous repérez les besoins du public.|Vous organisez des activités éducatives, sportives et culturelles.|Vous montez des projets collectifs.", "Accès : Bac."], "Moniteur d'atelier en milieu de travail protégé": ["Social et services à la personne", "Vous animez le groupe et organisez la journée.|Vous adaptez les postes à chacun.|Vous suivez la production et la qualité.", "Accès : Bac."], "Mécanicien en mécanique marine ou navale": ["Mécanique et automobile", "Vous montez ou remplacez des moteurs.|Vous cherchez les pannes et réparez.|Vous faites les essais.", "Accès : Bac."], "Chaudronnier": ["Industrie, production et énergie", "Vous étudiez le plan ou le modèle en 3D.|Vous préparez les machines et votre poste, et vous faites des gabarits (des modèles pour tracer).|Vous fabriquez des structures et des ensembles en métal en suivant les plans.", "Accès : CAP ou BEP."], "Auxiliaire de vie sociale auprès d'enfants": ["Social et services à la personne", "Vous êtes une présence rassurante.|Vous aidez dans la vie quotidienne.|Vous proposez des jeux et des activités.", "Accès : CAP ou BEP."], "Barista": ["Hôtellerie, restauration et tourisme", "Vous conseillez sur les boissons et ce qui les accompagne.|Vous préparez et servez avec soin.|Vous créez des boissons selon les goûts.", "Accès : CAP ou BEP."], "Crêpier": ["Hôtellerie, restauration et tourisme", "Vous faites la pâte, cuisez et garnissez.|Vous servez au comptoir ou à table.", "Accès : CAP ou BEP."], "Employé polyvalent de restauration": ["Hôtellerie, restauration et tourisme", "Vous préparez les produits alimentaires en respectant les règles d’hygiène.|Vous préparez des boissons et des plats simples, vous réchauffez des pains.|Vous servez les clients rapidement et avec politesse.", "Accès : CAP ou BEP."], "Pizzaïolo": ["Hôtellerie, restauration et tourisme", "Vous préparez la pâte, vous garnissez et vous cuisez.|Vous gérez les ingrédients et leur fraîcheur.|Vous prenez les commandes.", "Accès : CAP ou BEP."], "Vendeur grossiste en produits frais": ["Commerce et vente", "Vous prenez les commandes et conseillez.|Vous suivez les stocks et commandez.", "Accès : Bac."], "Responsable de caisses": ["Commerce et vente", "Vous organisez, formez et suivez les hôtes de caisse.|Vous limitez l’attente.|Vous réglez les désaccords.", "Accès : Bac."], "Conseiller vendeur à domicile": ["Commerce et vente", "Vous organisez des réunions à domicile.|Vous conseillez selon les besoins.|Vous prenez les commandes et les paiements.", "Accès : Sans diplôme."], "Conseiller en matériel médical ou paramédical": ["Commerce et vente", "Vous cherchez le matériel adapté à la personne.|Vous montrez comment s’en servir.|Vous l’installez à domicile.", "Accès : Bac."], "Conseiller en gestion de carrière": ["Administration, gestion et bureau", "Vous repérez les compétences.|Vous aidez chacun à préparer son évolution.|Vous construisez des plans de formation.", "Accès : Bac + 5."]}, "avis": {"decouvre|Animateur coordinateur socioculturel": ["Les publics choisis peuvent s’y retrouver, avec une formation.", "Le métier consiste à monter des projets de groupe : ni repas, ni ménage, ni domicile."], "decouvre|Animateur socioéducatif": ["Accompagner des publics, avec une formation.", "Des activités collectives, loin de l’aide à domicile."], "decouvre|Moniteur d'atelier en milieu de travail protégé": ["Accompagner des personnes au quotidien, avec une formation.", "Un atelier de travail protégé : ni domicile, ni enfants."], "connait|Mécanicien en mécanique marine ou navale": ["Réparer des moteurs : le même geste sur un autre véhicule.", "Des bateaux : une spécialité éloignée de ses choix."], "concepteur|Chaudronnier": ["Fabriquer de ses mains d’après des plans.", "Du métal pour l’industrie, loin des objets d’art."], "confie|Auxiliaire de vie sociale auprès d'enfants": ["Accompagner dans la vie quotidienne, auprès des familles.", "Un métier tourné vers les seuls enfants."], "commerce|Barista": ["Conseiller, servir et encaisser des clients.", "Des boissons dans un café, pas un magasin de marchandises."], "commerce|Crêpier": ["Le contact avec les clients et la vente au comptoir.", "Surtout de la cuisine, que la personne n’a pas choisie."], "commerce|Employé polyvalent de restauration": ["Servir des clients et encaisser.", "De la préparation de repas, pas un magasin."], "commerce|Pizzaïolo": ["Prendre les commandes et vendre.", "Surtout de la cuisine, que la personne n’a pas choisie."], "commerce|Vendeur grossiste en produits frais": ["Vendre et conseiller des produits alimentaires.", "Une vente à des professionnels, pas en magasin."], "commerce|Responsable de caisses": ["Une évolution possible après la caisse.", "Un poste de chef, avec une équipe à diriger."], "dos|Conseiller vendeur à domicile": ["Conseiller et vendre, sans diplôme demandé.", "Hors magasin, avec des produits à transporter malgré le mal de dos."], "dos|Conseiller en matériel médical ou paramédical": ["Conseiller des clients sur du matériel, avec une formation.", "Le matériel s’installe chez les gens : des charges à porter."], "change|Conseiller en gestion de carrière": ["Accompagner des salariés qui veulent évoluer.", "Un suivi individuel, peu de formation devant un groupe."]}};
+var CLE = 'desaccords-metiers-2026-12-27';
+var avis = {};
+try { avis = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { avis = {}; }
+function garder() { try { localStorage.setItem(CLE, JSON.stringify(avis)); } catch (e) { /* rien à garder */ } }
+function h(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+var TOUS = [];
+function carte(p, m) {
+  var id = p.cle + '|' + m[0], d = DONNEES.fiches[m[0]];
+  TOUS.push(id);
+  return '<article class="carte" data-id="' + h(id) + '"><h4>' + h(m[0]) + '</h4>' +
+    '<p class="petit">' + h(d[0]) + (m[1] ? ' <span class="premier">Vu en premier</span>' : '') + '</p>' +
+    '<ul>' + d[1].split('|').map(function (t) { return '<li>' + h(t) + '</li>'; }).join('') + '</ul>' +
+    '<p class="petit">' + h(d[2]) + '</p>' + (m[2] ? '<p class="petit">Proche de «\u00a0' + h(m[2]) + '\u00a0».</p>' : '') +
+    '<p><strong>Pour</strong> : ' + h(DONNEES.avis[id][0]) + '</p><p><strong>Contre</strong> : ' + h(DONNEES.avis[id][1]) + '</p>' +
+    '<div class="choix"><button type="button" data-v="oui">Pertinent</button><button type="button" data-v="non">Hors sujet</button></div>' +
+    '<input class="pourquoi" type="text" placeholder="Pourquoi ? (quelques mots)" aria-label="Pourquoi ce métier est hors sujet" hidden></article>';
+}
+document.getElementById('profils').innerHTML = DONNEES.profils.map(function (p) {
+  return '<section><h2 id="p-' + p.cle + '">' + h(p.nom) + '</h2><div class="profil">' +
+    '<p><strong>Ses choix</strong> : ' + h(p.choix) + '</p>' +
+    '<p><strong>Diplôme</strong> : ' + h(p.diplome) + '</p>' +
+    (p.difficile ? '<p><strong>Difficile pour cette personne</strong> : ' + h(p.difficile) + '</p>' : '') +
+    '<p><strong>Ça lui parle</strong> : ' + h(p.aime) + '</p>' +
+    '<p><strong>Pas pour elle</strong> : ' + h(p.refuse) + '</p></div>' +
+    p.groupes.map(function (g) { return '<h3>' + h(g[0]) + '</h3><div class="grille">' + g[1].map(function (m) { return carte(p, m); }).join('') + '</div>'; }).join('') + '</section>';
+}).join('');
+function cartes(p) { var l = []; p.groupes.forEach(function (g) { g[1].forEach(function (m) { l.push(m); }); }); return l; }
+function texte() {
+  var juges = TOUS.filter(function (id) { return avis[id] && avis[id].v; }).length;
+  var non = TOUS.filter(function (id) { return avis[id] && avis[id].v === 'non'; }).length;
+  var l = ['DÉSACCORDS TRANCHÉS (27/12/2026) : ' + juges + ' jugés sur ' + TOUS.length + ', ' + non + ' hors sujet.'];
+  DONNEES.profils.forEach(function (p) {
+    var hors = [], sans = [], tout = cartes(p);
+    tout.forEach(function (m) {
+      var a = avis[p.cle + '|' + m[0]] || {};
+      if (a.v === 'non') { hors.push(m[0] + (m[1] ? ' (vu en premier)' : '') + (a.p ? ' : ' + a.p : '')); }
+      else if (!a.v) { sans.push(m[0]); }
+    });
+    l.push('', '[' + p.nom + ']');
+    if (sans.length === tout.length) { l.push('Pas encore jugé.'); return; }
+    l.push('Hors sujet : ' + (hors.length ? hors.join(' ; ') : 'aucun'));
+    if (sans.length) { l.push('Sans réponse : ' + sans.join(' ; ')); }
+  });
+  return l.join('\n');
+}
+function montrer() {
+  var juges = 0, non = 0;
+  document.querySelectorAll('.carte').forEach(function (c) {
+    var a = avis[c.dataset.id] || {}, champ = c.querySelector('input');
+    if (a.v) { juges++; }
+    if (a.v === 'non') { non++; }
+    c.dataset.avis = a.v || '';
+    c.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === a.v)); });
+    champ.hidden = a.v !== 'non';
+    if (champ.value !== (a.p || '')) { champ.value = a.p || ''; }
+  });
+  document.getElementById('compte').textContent = 'Jugés : ' + juges + ' sur ' + TOUS.length + '. Hors sujet : ' + non + '.';
+  document.getElementById('sommaire').innerHTML = DONNEES.profils.map(function (p) {
+    var tout = cartes(p), n = tout.filter(function (m) { var a = avis[p.cle + '|' + m[0]]; return a && a.v; }).length;
+    return '<button type="button" data-aller="p-' + p.cle + '">' + h(p.nom) + ' : ' + n + ' sur ' + tout.length + '</button>';
+  }).join('');
+  document.getElementById('reponses').value = texte();
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button');
+  if (!b) { return; }
+  if (b.dataset.v) {
+    var id = b.closest('.carte').dataset.id, a = avis[id] || {};
+    a.v = a.v === b.dataset.v ? '' : b.dataset.v;
+    avis[id] = a; garder(); montrer();
+  } else if (b.dataset.aller) {
+    document.getElementById(b.dataset.aller).scrollIntoView();
+  } else if (b.id === 'suivant') {
+    var cible = Array.prototype.find.call(document.querySelectorAll('.carte'), function (c) { return !c.dataset.avis; });
+    if (cible) { cible.scrollIntoView(); cible.querySelector('button').focus({ preventScroll: true }); }
+  } else if (b.hasAttribute('data-copier')) {
+    var zone = document.getElementById('reponses'), etat = document.getElementById('copie');
+    var fini = function (ok) {
+      b.textContent = ok ? 'Réponses copiées' : 'Copie impossible';
+      etat.textContent = ok ? 'Collez-les dans la conversation.' : 'Sélectionnez le texte ci-dessous, puis Ctrl + C.';
+      if (!ok) { zone.scrollIntoView(); zone.select(); }
+      setTimeout(function () { b.textContent = 'Copier mes réponses'; }, 2500);
+    };
+    var ancienne = function () { zone.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (err) { ok = false; } fini(ok); };
+    if (navigator.clipboard) { navigator.clipboard.writeText(zone.value).then(function () { fini(true); }, ancienne); } else { ancienne(); }
+  }
+});
+document.addEventListener('input', function (e) {
+  if (!e.target.classList.contains('pourquoi')) { return; }
+  var id = e.target.closest('.carte').dataset.id;
+  avis[id].p = e.target.value; garder();
+  document.getElementById('reponses').value = texte();
+});
+montrer();
+</script>
+</body>
+</html>

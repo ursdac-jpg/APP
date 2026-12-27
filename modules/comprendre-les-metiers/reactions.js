@@ -170,9 +170,21 @@ function cmrBlocResultats(etat) {
   // Les priorités désignées par la personne rangent aussi cette liste (consigne 1116 : « partout où elle est lue »).
   var classes = cmlTrierParPriorites(r.liste, cmlPriorites(etat.choix), function (x) { return _cmrIdsRetrouves(x.m, etat); }, function (x) { return x.m; });
   var connus = oui.reduce(function (l, m) { return l.concat(cmrGestes(m)); }, etat.choix.actions.slice());
-  var d = cmrDepartager(classes, connus, _cmrEtat(etat).depart);
-  var mention = function (x) { return 'Proche de « ' + cmvE(x.de.nom) + ' », qui vous parle.'; };
   var niveau = gmNiveauCourant();
+  // Consigne 1165 : les métiers rangés à part (bien plus d’études, poste de chef) ne prennent pas la place d’un métier à portée.
+  var aPortee = niveau === null ? null : function (x) {
+    var cle = gmGroupe({ nom: x.m.nom, code: x.m.rome, niveau: cmlNiveauDeMetier(x.m) }, niveau, gmParcours()).cle;
+    return cle !== 'loin' && cle !== 'chef';
+  };
+  // Pour compléter la liste, le métier doit reprendre au moins une des actions choisies (sinon la liste allait chercher des métiers sans rapport).
+  var choisies = etat.choix.actions || [];
+  var reprend = !choisies.length ? null : function (x) { return (x.m.actions || []).some(function (a) { return choisies.indexOf(a) !== -1; }); };
+  var d = cmrDepartager(classes, connus, _cmrEtat(etat).depart, aPortee, reprend);
+  // Consigne 1167 : un métier qui ne reprend AUCUN choix n’est pas proposé (une passerelle officielle ou un même secteur ne suffisent
+  // pas). Il est retiré sans être remplacé par un métier plus faible ; s’il ne resterait presque rien, la liste est gardée telle quelle.
+  var justes = d.devant.filter(function (x) { return !cmrSansAucunChoix(x.m, etat.choix); });
+  if (justes.length >= 3) { d.devant = justes; }
+  var mention = function (x) { return 'Proche de « ' + cmvE(x.de.nom) + ' », qui vous parle.'; };
   var proches = niveau === null ? _cmrGrille(gmChefsEnDernier(d.devant, function (x) { return { nom: x.m.nom, code: x.m.rome }; }, gmParcours()).map(function (x) { return _cmrCarte(x.m, etat, { mention: mention(x) }); }))
     : gmGroupesHTML('avis', d.devant.map(function (x) { return { nom: x.m.nom, x: x }; }), function (e) { return { nom: e.nom, code: e.x.m.rome, niveau: cmlNiveauDeMetier(e.x.m) }; }, niveau,
       function (e) { return _cmrCarte(e.x.m, etat, { mention: mention(e.x) }); });

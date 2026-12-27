@@ -502,3 +502,26 @@ Neuf personnages rejoués à l’écran pour « Votre profil » et dans le moteu
 - « Explorer les métiers », moyenne : **16,7 / 16,1** (au lieu de 16,6 / 16,1).
 - « Votre profil » : un personnage essayé à l’écran (garde d’enfants : « Assistant maternel » passe en accessible), les autres non rejoués ; **16,8 / 15,8** inchangé.
 - But de 19 non atteint.
+
+## Essai « cœur de métier » écrit à la main (27/12/2026, consigne 1163) : NO GO, rien codé
+
+- Essai hors de l’application : 275 métiers relus sur leurs tâches (deux gestes et deux « avec qui ou quoi » au plus), un choix seulement secondaire compté pour un quart. Neuf profils rejoués avec et sans.
+- Listes notées mélangées (« X » et « Y »), notes écrites avant d’ouvrir la clé (masquage imparfait : je connais les listes d’avant).
+- Résultat : **16,3 avant, 16,3 après**. Trois profils gagnent ou perdent un point dans chaque sens. Aucun gain.
+- Limite de la mesure : une note sur 20 bouge d’un point pour un ou deux métiers différents ; un écart de 0,1 ou 0,2 sur la moyenne ne se distingue pas de l’impression du moment.
+
+## Deux juges sur les métiers proposés (27/12/2026, consignes 1164 à 1166)
+
+- « Explorer les métiers », après « Ça me parle », neuf profils inventés, 93 métiers. Juge 1 : Claude, avis écrit avant l’envoi. Juge 2 : ChatGPT sans compte, sur des descriptions résumées ; précision ajoutée en cours de route (une formation n’est pas à elle seule un motif d’écart, oubliée au premier envoi).
+- Avis de départ : Claude 22 hors sujet, ChatGPT 15, 10 en commun.
+- Défaut trouvé : le complément de liste (consigne 1165) ajoutait des métiers ne reprenant aucune action choisie. Corrigé : trois métiers retirés (dont deux jugés hors sujet par les deux), trois autres à leur place, jugés par Claude seul.
+- Après correction : **8 hors sujet pour les deux juges, 17 à départager par Denis, 68 sans objection**.
+- Les 8 : « Éducateur en locomotion » (deux profils), « Agent de soins en hydrothérapie », « Formateur » (concepteur), « Auxiliaire petite enfance » (confié), « Agent des réseaux d’assainissement », « Chargé de recrutement », « DRH ».
+- Causes visibles : une passerelle officielle du métier aimé suivie même sans rien en commun avec les choix (« Formateur », « DRH ») ; une seule action générale suffit (« petite enfance », « recrutement ») ; la bonne action dans un domaine éloigné (« assainissement », « locomotion »).
+- Limite : deux assistants peuvent se tromper ensemble ; ceci ne remplace pas de vraies personnes.
+
+## Les 8 hors sujet communs : ce qui a pu être corrigé (27/12/2026, consigne 1167)
+
+- Corrigés (3) : « Formateur » (aucun choix repris) et « Éducateur en locomotion » dans deux profils (niveau faux : CAP annoncé, l’Onisep exige au moins Bac + 4). Deux métiers contestés partent avec « Formateur » (aucun choix repris). Aucun métier jugé pertinent n’est retiré ; « créer des objets » passe de 10 à 7 propositions, sans remplacement par plus faible.
+- Non corrigés (5) : « Agent de soins en hydrothérapie », « Auxiliaire petite enfance », « Assainissement », « Chargé de recrutement », « DRH ». Ils reprennent les mêmes choix que des métiers jugés pertinents : aucune règle générale ne les sépare sans retirer des métiers justes. Une liste à la main pour ces cas reviendrait à régler l’application sur neuf personnages inventés : non fait.
+- Autre essai écarté : faire passer derrière les métiers sans choix repris allait chercher des opérateurs sur machine pour la personne qui crée des objets.

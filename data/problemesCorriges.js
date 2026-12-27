@@ -9,6 +9,12 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-27', origine: 'nous', titre: 'Métiers : « Éducateur en locomotion » annoncé avec un niveau trop bas',
+    signale: 'La carte annonçait un niveau CAP. Ce métier demande en réalité un diplôme d’État de trois ans, puis un certificat.',
+    corrige: 'La carte annonce « Bac + 3 » et la fiche explique le parcours. Le texte officiel, qui dit autre chose, reste signalé.' },
+  { date: '2026-12-27', origine: 'nous', titre: 'Métiers : peu de métiers à votre portée dans la liste',
+    signale: 'Après « Ça me parle », la liste des métiers proches en comptait parfois très peu à votre portée : des métiers demandant de longues études ou des postes de chef y prenaient des places.',
+    corrige: 'La liste est complétée avec d’autres métiers à votre portée, quand il y en a. Les autres métiers restent visibles.' },
   { date: '2026-12-27', origine: 'nous', titre: 'Aide : le bouton « Fermer » recouvert',
     signale: 'En bas de la fenêtre d’aide, la flèche qui remonte pouvait se poser sur le bouton « Fermer » : en le touchant, la fenêtre remontait au lieu de se fermer.',
     corrige: 'La flèche a sa place à côté du bouton : « Fermer » ferme bien la fenêtre.' },
