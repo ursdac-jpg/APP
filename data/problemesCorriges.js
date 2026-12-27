@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-27', origine: 'nous', titre: 'Métiers : huit niveaux de diplôme annoncés trop bas',
+    signale: 'La carte de certains métiers annonçait un niveau plus bas que le texte officiel : « Chef des ventes » apparaissait sans diplôme alors qu’il demande de longues études ou des années d’expérience.',
+    corrige: 'Huit cartes sont corrigées : chef des ventes, architecte naval, œnologue, directeur administratif et financier, actuaire, inspecteur du travail, cavalier de spectacle et armurier.' },
   { date: '2026-12-27', origine: 'nous', titre: 'Métiers : « Éducateur en locomotion » annoncé avec un niveau trop bas',
     signale: 'La carte annonçait un niveau CAP. Ce métier demande en réalité un diplôme d’État de trois ans, puis un certificat.',
     corrige: 'La carte annonce « Bac + 3 » et la fiche explique le parcours. Le texte officiel, qui dit autre chose, reste signalé.' },

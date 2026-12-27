@@ -1175,3 +1175,4 @@
 2026-12-27 | Aide | En bas de la fenêtre d’aide, la flèche « Remonter » ne recouvre plus le bouton « Fermer », et la fenêtre dit « Partie » au lieu de « Module ». | à condenser
 2026-12-27 | Explorer les métiers | La liste des métiers proches de ceux qui vous parlent est complétée avec des métiers à votre portée (les métiers à longues études et les postes de chef n’y prennent plus de places). | à condenser
 2026-12-27 | Explorer les métiers | Parmi les métiers proches, ceux qui ne reprennent aucun de vos choix ne sont plus proposés ; « Éducateur en locomotion » est rangé avec les métiers à études plus longues. | à condenser
+2026-12-27 | Explorer les métiers | Huit niveaux de diplôme relevés après contrôle du texte officiel de tous les métiers (chef des ventes, architecte naval, œnologue, inspecteur du travail...). | à condenser

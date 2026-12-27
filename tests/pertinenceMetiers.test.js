@@ -202,6 +202,7 @@ test('consigne 1159 : les niveaux relus sur le texte entier passent avant les au
   assert.equal(M.niveauAccesMetier({ rome: 'C1504' }), 5);
   assert.equal(M.niveauAccesMetier({ rome: 'F1126' }), 4);
   assert.equal(M.niveauAccesMetier({ rome: 'B1104' }), 2);
+  [['D1417', 6], ['F1144', 7], ['A1423', 7], ['M1205', 7], ['C1120', 7], ['K1502', 6], ['L1206', 5], ['H2925', 4]].forEach(([c, v]) => assert.equal(M.niveauAccesMetier({ rome: c }), v, 'consigne 1168 ' + c));
   assert.equal(M.niveauAccesMetier({ rome: 'K1301' }), 6, 'consigne 1167 : instructeur en locomotion, diplôme d’État puis certificat');
   Object.keys(METIERS_ROME_NIVEAUX_RELUS).forEach((c) => assert.equal(M.niveauAccesMetier({ rome: c }), METIERS_ROME_NIVEAUX_RELUS[c], c));
 });

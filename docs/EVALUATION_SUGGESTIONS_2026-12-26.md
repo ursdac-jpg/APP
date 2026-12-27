@@ -525,3 +525,17 @@ Neuf personnages rejoués à l’écran pour « Votre profil » et dans le moteu
 - Corrigés (3) : « Formateur » (aucun choix repris) et « Éducateur en locomotion » dans deux profils (niveau faux : CAP annoncé, l’Onisep exige au moins Bac + 4). Deux métiers contestés partent avec « Formateur » (aucun choix repris). Aucun métier jugé pertinent n’est retiré ; « créer des objets » passe de 10 à 7 propositions, sans remplacement par plus faible.
 - Non corrigés (5) : « Agent de soins en hydrothérapie », « Auxiliaire petite enfance », « Assainissement », « Chargé de recrutement », « DRH ». Ils reprennent les mêmes choix que des métiers jugés pertinents : aucune règle générale ne les sépare sans retirer des métiers justes. Une liste à la main pour ces cas reviendrait à régler l’application sur neuf personnages inventés : non fait.
 - Autre essai écarté : faire passer derrière les métiers sans choix repris allait chercher des opérateurs sur machine pour la personne qui crée des objets.
+
+## Niveaux de diplôme : contrôle de tous les métiers (27/12/2026, consigne 1168)
+
+- Trois contrôles : écarts avec l’Onisep (381 métiers au même nom), texte officiel d’accès (1 923 codes), phrase « Pour y entrer » des fiches (1 757).
+- Les écarts avec l’Onisep sont presque tous normaux (niveau conseillé, pas minimum). Les deux autres contrôles ont trouvé les vraies erreurs : huit niveaux relevés.
+- Laissés tels quels, à confirmer : « Pilote de ligne » (carte Bac + 3, texte Bac + 5), « Prothésiste dentaire » (texte officiel Bac + 3, Onisep baccalauréat professionnel), « Éclairagiste », cinq métiers à certificat de qualification professionnelle affichés sans diplôme (vente et station-service), « Artisan démonstrateur » (plusieurs années d’expérience exigées).
+
+## Avis de DeepSeek et de Perplexity (27/12/2026, consigne 1168)
+
+- Déjà en place : choix rares qui pèsent plus, difficultés prises en compte, métiers refusés repoussés, gestes pour départager, expérience et nombre d’offres (oubliés dans la question posée).
+- À essayer hors de l’application : comparer les métiers entre eux sur les compétences officielles (les 489 phrases, les plus rares pesant davantage), proposé sous une forme proche par les deux ; rien à télécharger.
+- Plus tard si besoin : proximités calculées à l’avance par un modèle de langue multilingue, sous forme de tableau (rien ne tourne chez la personne ; téléchargement sur le poste, accord requis).
+- Écarté : modèle de langue chargé dans le navigateur (téléchargement lourd pour le public ; celui cité par DeepSeek est prévu pour l’anglais), apprentissage sur les réponses des personnes (rien n’est collecté).
+- Prudence : « exiger deux indices » retire aussi des métiers jugés justes (essais de la consigne 1167).

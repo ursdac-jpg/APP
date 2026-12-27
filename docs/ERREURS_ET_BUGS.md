@@ -1176,3 +1176,9 @@ Constat : « Bac + 3 » et « CAP ou BEP » sur la carte, alors que le texte off
 - **Symptôme** : proposé à des personnes sans diplôme ou en CAP.
 - **Cause** : le texte d’accès du ROME dit « CAP/BEP jusqu’au bac » ; l’Onisep (instructeur en locomotion) exige un diplôme d’État puis un certificat.
 - **Correction** : niveau Bac + 3 dans les niveaux relus, texte simple de la fiche réécrit. **Règle** : un métier de rééducation annoncé au niveau CAP se recoupe avec une seconde source.
+
+## Huit niveaux de diplôme trop bas (27/12/2026, consigne 1168)
+
+- **Symptôme** : la carte annonçait moins que la fiche du même métier (« Chef des ventes » sans diplôme, la fiche disant Bac + 3 à Bac + 5).
+- **Cause** : niveaux lus métier par métier ; « aucune certification obligatoire » pris pour « sans diplôme » alors que dix ans d’expérience sont exigés.
+- **Correction** : niveaux relus. **Règle** : après tout changement de niveaux, comparer la carte au texte d’accès et à la phrase « Pour y entrer » sur tous les métiers.

@@ -1,6 +1,13 @@
 {
- "_lisezMoi": "Textes officiels « accès au métier » relus en entier le 27/12/2026 (consigne 1159), à la demande de Denis. Niveau retenu : le plus bas diplôme qui permet d’entrer sans avoir déjà exercé le métier (la voie « avec une expérience, sans diplôme » ne l’abaisse pas : un métier déjà exercé est rangé accessible par ailleurs). Toutes les fiches relues sont listées, corrigées ou non : ce niveau passe avant les autres. Complété le même jour (consigne 1160) par les métiers dont le texte dit « sans diplôme » ou « sans qualification » sans exiger d’expérience, puis (consigne 1161) par ceux dont le texte le dit avec d’autres mots (« pas conditionné par un diplôme », « aucune de ces formations n’est obligatoire »). Exception (consigne 1167) : « Éducateur en locomotion » (K1301), dont le texte officiel du ROME dit « CAP à Bac » alors que l’Onisep (instructeur en locomotion) exige un diplôme d’État de 3 ans puis un certificat, niveau minimum Bac + 4 ; retenu : Bac + 3.",
+ "_lisezMoi": "Textes officiels « accès au métier » relus en entier le 27/12/2026 (consigne 1159), à la demande de Denis. Niveau retenu : le plus bas diplôme qui permet d’entrer sans avoir déjà exercé le métier (la voie « avec une expérience, sans diplôme » ne l’abaisse pas : un métier déjà exercé est rangé accessible par ailleurs). Toutes les fiches relues sont listées, corrigées ou non : ce niveau passe avant les autres. Complété le même jour (consigne 1160) par les métiers dont le texte dit « sans diplôme » ou « sans qualification » sans exiger d’expérience, puis (consigne 1161) par ceux dont le texte le dit avec d’autres mots (« pas conditionné par un diplôme », « aucune de ces formations n’est obligatoire »). Exception (consigne 1167) : « Éducateur en locomotion » (K1301), dont le texte officiel du ROME dit « CAP à Bac » alors que l’Onisep (instructeur en locomotion) exige un diplôme d’État de 3 ans puis un certificat, niveau minimum Bac + 4 ; retenu : Bac + 3. Balayage des textes d’accès et des phrases « Pour y entrer » des fiches (consigne 1168) : huit niveaux relevés (chef des ventes, architecte naval, œnologue, directeur financier, actuaire, inspecteur du travail, cavalier de spectacle, armurier de fabrication).",
  "niveaux": {
+  "H2925": 4,
+  "L1206": 5,
+  "K1502": 6,
+  "C1120": 7,
+  "M1205": 7,
+  "A1423": 7,
+  "F1144": 7,
   "K1301": 6,
   "G1702": 2,
   "L1207": 2,
@@ -49,7 +56,7 @@
   "D1232": 5,
   "D1235": 2,
   "D1241": 2,
-  "D1417": 2,
+  "D1417": 6,
   "D1421": 4,
   "D1424": 2,
   "D1507": 2,

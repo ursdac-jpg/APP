@@ -2809,3 +2809,9 @@ STATUT (27/12/2026) : les deux avis sont recueillis ; 15 métiers (17 avant la c
 « Oui, corriger », en réponse à : « Je cherche à corriger les 8 hors sujet sur lesquels les deux juges s’accordent ? ».
 
 STATUT (27/12/2026) : 3 des 8 corrigés et vérifiés (non publiés) ; les 5 autres n’ont pas de règle générale sûre, dit à Denis.
+
+## Consigne 1168 (27/12/2026) : vérifier les niveaux des autres métiers, viser au-delà de 19 sur 20, et préparer la question pour d’autres assistants
+
+« Oui, publier d’abord », puis : « il faudra impérativement faire le nécessaire avec les corrections » ; « Qu’est-ce qu’il faut faire » pour aller au-delà de 19 sur 20 ; « si tu as besoin d’un autre avis [...] et que ChatGPT il est limité, donne-moi la question, j’irai voir du côté Perplexity et [...] DeepSeek. »
+
+STATUT (27/12/2026) : publication faite et vérifiée (envoi 4a15d5c6) ; huit niveaux corrigés et enregistrés (non publiés) ; question donnée, réponses de DeepSeek et de Perplexity reçues, avis noté dans l’évaluation.
