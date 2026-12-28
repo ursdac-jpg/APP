@@ -1279,6 +1279,8 @@ test('consigne 981 : la recherche carte est nettoyée, un point enregistré l’
   const enseigne = [{ id: 'e', etablissementsListe: [{ commune: 'Bellac', adresse: '' }, { commune: 'Isle', adresse: '' }] }];
   assert.deepStrictEqual(L.mtAppliquerVerification('employeurs', enseigne, 'employeurs | e | Bellac: | introuvable | 2026-12-16', '')[0].etablissementsListe.map(x => x.commune), ['Isle']);
   assert.strictEqual(L.mtAppliquerVerification('lieux', [{ id: 'x', adresse: 'z' }], 'lieux | x |  | introuvable | 2026-12-16', '').length, 0);
+  const structures = () => [{ id: 'x', adresse: '1 rue A, 87300 Bellac' }, { id: 'y', adresse: '2 rue B' }];
+  assert.deepStrictEqual(L.mtAppliquerVerification('lieux', structures(), 'lieux | x | 1 rue A, 87300 Bellac | fermé | 2026-12-28\nlieux | y | ancienne adresse | introuvable | 2026-12-28', '').map(f => f.id), ['y']);
 });
 
 test('adresses du registre : « code postal Commune » correspond à la commune de la fiche (leçon 9.297)', () => {

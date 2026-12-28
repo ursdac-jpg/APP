@@ -8,7 +8,6 @@ employeurs | cfppa-les-vaseix | Bellac:7 Rue des Rochettes, 87300 | la carte sit
 employeurs | carrefour | Bellac:Route Du Dorat | doublon de Carrefour Market, même magasin | 2026-12-16
 employeurs | groupe-faurie-renault | Bellac:Route de Poitiers, 87300 Bellac | aucun garage Faurie trouvé à Bellac | 2026-12-16
 employeurs | odhys-bellac | Bellac:Les Rochettes, 87300 Bellac | introuvable | 2026-12-16
-lieux | aformac-bellac-87 | 46 rue du Coq, 87300 Bellac | ni numéro, ni trace à cette adresse sur la carte | 2026-12-16
 employeurs | action-dordogne | Saint-Junien:Les Martines | doublon du magasin Action de la zone des Martines | 2026-12-16
 employeurs | but | Saint-Junien:Lot No 4 les Martines | doublon du magasin BUT de la zone des Martines | 2026-12-16
 employeurs | sodexo | Saint-Junien:restauration collective | aucun site de restauration Sodexo identifiable | 2026-12-16
@@ -48,10 +47,6 @@ employeurs | metal-lim-saint-yrieix-la-perche | Saint-Yrieix-la-Perche:4 Route d
 employeurs | c-m-b-saint-yrieix-la-perche | Saint-Yrieix-la-Perche:6 Rue de la Fonderie, 87500 Saint-Yrieix-la-Perche | la carte ne montre qu'un Crédit Mutuel, 34 place de la Nation, pas rue de la Fonderie | 2026-12-17
 employeurs | spar | Saint-Yrieix-la-Perche: | le seul Spar de la carte est à Saint-Paul | 2026-12-17
 lieux | inae-cloture-et-piquet-87 |  | agence d'une entreprise basée à Isle, pas d'établissement à Saint-Yrieix | 2026-12-17
-lieux | cio-saint-yrieix-la-perche-87 | Rue du 8-Mai-1945, 87500 Saint-Yrieix-la-Perche | aucun centre d'information et d'orientation à Saint-Yrieix sur la carte | 2026-12-17
-lieux | cmp-saint-yrieix-la-perche-87 | 4 rue Paul-Bert, 87500 Saint-Yrieix-la-Perche | la carte ne montre que le CMPP, avenue Jules Ferry, pas le centre médico-psychologique | 2026-12-17
-lieux | caisse-d-allocations-familiales-caf-de-haute-vienne-accueil-de-saint-y-87 | Rue du 8-Mai-1945 Immeuble Intercommunal, 87500 Saint-Yrieix-la-Perche | la carte ne montre aucun accueil de la Caf à Saint-Yrieix (Limoges seulement) | 2026-12-17
-lieux | point-conseil-budget-udaf-87-saint-yrieix-la-perche-87 | UDAF 87 Rue du 8 Mai 1945 87500 Saint-Yrieix-la-Perche | aucune permanence du point conseil budget trouvée à Saint-Yrieix (Limoges seulement) | 2026-12-17
 lieux | point-justice-saint-yrieix-la-perche-87 |  | aucune fiche Point-Justice à Saint-Yrieix (ancien point d'accès au droit, avenue du Docteur Lemoyne) | 2026-12-17
 employeurs | ad-garages-haute-vienne | Couzeix: | réseau de garages, aucun établissement identifiable à Couzeix | 2026-12-17
 employeurs | pfg-peintures-couzeix | Couzeix:10 Rue du Montin, 87270 Couzeix | introuvable sur la carte | 2026-12-17
@@ -61,8 +56,6 @@ employeurs | ambiance-pose-couzeix | Couzeix:116 Route de Poitiers, 87270 Couzei
 employeurs | soc-de-bat-d-equipement-de-loisirs-couzeix | Couzeix:Rn 147 1 Impasse du Mas Sarrazin, 87270 Couzeix | la carte donne la société définitivement fermée : à confirmer par le registre | 2026-12-17
 employeurs | maconnerie-construction-monteiro-couzeix | Couzeix:2 Allée Montplaisir, 87270 Couzeix | plusieurs entreprises Monteiro sur la carte, aucune à cette adresse | 2026-12-17
 employeurs | spiderbat-couzeix | Couzeix:Zac Ocealim 9 Avenue Antoine de Saint Exupery, 87270 Couzeix | la carte n'indique ni adresse ni établissement, numéro identique à une autre entreprise | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-couzeix-87 | Maison du département Place du 8-Mai-1945 87270 Couzeix | aucun point d'information dédié aux personnes âgées trouvé sur la carte à Couzeix | 2026-12-17
-lieux | maison-du-departement-de-couzeix-87 | Rue Martial Drouet, 87270 Couzeix | plusieurs Maisons du Département sur la carte, aucune à Couzeix | 2026-12-17
 employeurs | ctauto87 | Panazol: | la carte ne montre pas de centre CT Auto 87 à Panazol | 2026-12-17
 employeurs | team-securite | Panazol:16 Rue de la Liberté, 87350 Panazol | la carte place Team Sécurité à Limoges, pas à Panazol | 2026-12-17
 employeurs | century-21 | Panazol: | aucune agence Century 21 à Panazol sur la carte | 2026-12-17
@@ -75,10 +68,7 @@ employeurs | bm-coiffure-panazol | Panazol:4 Place du Commerce, 87350 Panazol | 
 employeurs | capela-batiment-panazol | Panazol:29 Allée de la Rue Basse, 87350 Panazol | la carte donne Capela José, Rue des Vignes, adresse différente | 2026-12-17
 employeurs | probatisseurs-panazol | Panazol:5 Route de la Couture Charbon, 87350 Panazol | introuvable sur la carte | 2026-12-17
 employeurs | jet-coiff-panazol | Panazol:Lot No 9 Galerie du Hameau Avenue du Président Sadi Carnot, 87350 Panazol | introuvable sur la carte | 2026-12-17
-lieux | federation-departementale-des-chasseurs-haute-vienne-87 | 2 avenue Georges-Guingouin 87350 Panazol | la carte place la fédération à Limoges (10 allée de la Biodiversité) : à confirmer | 2026-12-17
-lieux | service-remplacement-haute-vienne-87 | 2 avenue Georges Guingouin, CS 80912, Panazol, 87017 Limoges Cedex | non trouvé à part, même adresse que la Chambre d'agriculture | 2026-12-17
 lieux | point-justice-panazol-87 |  | aucun Point-Justice à Panazol sur la carte | 2026-12-17
-lieux | fdsea-haute-vienne-service-employeurs-87 | Immeuble Safran, 2 avenue Georges Guingouin, 87350 Panazol ; second numéro (05 87 50 41 04) donné par Denis le 29/11/2026, noté dans la description (une fiche ne garde qu’un numéro) | non trouvé à part, même adresse que la Chambre d'agriculture | 2026-12-17
 employeurs | human-immobilier | Feytiat: | la carte ne montre qu'une agence HM Immo à Feytiat, pas Human Immobilier | 2026-12-17
 employeurs | janon-feytiat | Feytiat:3 Rue Georges Guynemer, 87220 Feytiat | la carte ne montre pas Janon à cette adresse (Rexel au 1) | 2026-12-17
 employeurs | hexa-meubles-meubles-du-val-de-vienne-feytiat | Feytiat:Parc de la Valoine 1 6 All Baltard, 87220 Feytiat | la carte montre Hémisphère Sud au 4 allée Baltard, pas Hexa Meubles | 2026-12-17
@@ -95,28 +85,17 @@ employeurs | besse-echafaudages-feytiat | Feytiat:Les Coteaux de l’Auzette 1 R
 employeurs | acl-renovaton-feytiat | Feytiat:8 Allée de la Basse Plagne, 87220 Feytiat | introuvable sur la carte (un ACL existe à Saint-Léonard-de-Noblat) | 2026-12-17
 employeurs | al-beaute-feytiat | Feytiat:41 Avenue Martial Valin, 87220 Feytiat | la carte montre Bulles d'Ô au 41e avenue Martial Valin, nom différent | 2026-12-17
 employeurs | r-m-construction-renovation-feytiat | Feytiat:2 Imp des Genevriers, 87220 Feytiat | introuvable sur la carte | 2026-12-17
-lieux | centre-communal-d-action-sociale-feytiat-87 | Rue Fréderic Legrand 87220 Feytiat | plusieurs CCAS sur la carte, aucun clairement à Feytiat | 2026-12-17
 employeurs | admr-haute-vienne | Saint-Léonard-de-Noblat: | la carte renvoie une autre structure (ACAFPA) | 2026-12-17
 employeurs | aapmb | Saint-Léonard-de-Noblat:15 rue de Beaufort | la carte renvoie une autre structure (ACAFPA) à la même adresse | 2026-12-17
 employeurs | confiez-nous-haute-vienne | Saint-Léonard-de-Noblat:1 Place Wilson | la carte renvoie une autre structure (Cocon Services) | 2026-12-17
 employeurs | ctauto87 | Saint-Léonard-de-Noblat: | la carte renvoie un autre établissement (Autovision) | 2026-12-17
 employeurs | la-boulangerie-de-la-place-saint-leonard-de-noblat | Saint-Léonard-de-Noblat:3 Place de la République, 87400 Saint-Léonard-de-Noblat | fermeture définitive indiquée sur la carte, à confirmer par le registre | 2026-12-17
 employeurs | bar-a-burger-factory-saint-leonard-de-noblat | Saint-Léonard-de-Noblat:10 Avenue du Champ de Mars, 87400 Saint-Léonard-de-Noblat | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | point-info-famille-saint-leonard-87 | Espace Denis Dussoubs Association foyer rural de Saint-Léonard 87400 Saint-Léonard-de-Noblat | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | point-conseil-budget-udaf-87-saint-leonard-de-noblat-87 | Maison France services 15 rue de Beaufort 87400 Saint-Léonard-de-Noblat | la carte place la structure à Limoges, permanence non confirmée | 2026-12-17
-lieux | cmp-saint-leonard-de-noblat-87 | Rue Daniel Lamazière, 87400 Saint-Léonard-de-Noblat | la carte renvoie le centre hospitalier, pas le centre médico psychologique | 2026-12-17
-lieux | maison-du-departement-de-saint-leonard-de-noblat-87 | 11 Rue de Beaufort, 87400 Saint-Léonard-de-Noblat | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | caisse-d-allocations-familiales-caf-de-haute-vienne-accueil-de-saint-l-87 | 11 rue de Beaufort, 87400 Saint-Léonard-de-Noblat | accueil non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | centre-communal-d-action-sociale-ccas-saint-leonard-de-noblat-87 | Place du 14 Juillet, 87400 Saint-Léonard-de-Noblat | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | ctauto87 | Aixe-sur-Vienne: | établissement non rattaché à la commune sur la carte | 2026-12-17
 employeurs | aixe-brico-jardi-aixe-sur-vienne | Aixe-sur-Vienne:2 Avenue Pasteur, 87700 Aixe-sur-Vienne | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | losmonerie-aixe-sur-vienne | Aixe-sur-Vienne:Ld Losmonerie, 87700 Aixe-sur-Vienne | la carte indique une fermeture temporaire | 2026-12-17
 employeurs | shabil-aixe-sur-vienne | Aixe-sur-Vienne:1 Rue de Cognac, 87700 Aixe-sur-Vienne | la carte renvoie une autre entreprise à cette adresse | 2026-12-17
 employeurs | ket-coiffure-aixe-sur-vienne | Aixe-sur-Vienne:1 Rue Outre Vienne, 87700 Aixe-sur-Vienne | la carte indique un autre salon, fermé définitivement, à cette adresse | 2026-12-17
-lieux | apsah-aixe-sur-vienne-87 | 17 route de Rignac, 87700 Aixe-sur-Vienne | la carte place la structure à Limoges | 2026-12-17
-lieux | ccas-aixe-sur-vienne-87 | 44 Avenue du Président Wilson 87700 Aixe-sur-Vienne | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | secours-catholique-aixe-sur-vienne-87 | 48 avenue Raymond Poincaré, 87700 Aixe-sur-Vienne | la carte indique une fermeture définitive à une autre adresse | 2026-12-17
-lieux | secours-populaire-aixe-sur-vienne-87 | 48 avenue Raymond Poincaré, 87700 Aixe-sur-Vienne | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | korian | Isle: | la carte renvoie une autre maison de retraite à cette adresse | 2026-12-17
 employeurs | colisee | Isle: | la carte renvoie une autre maison de retraite à cette adresse | 2026-12-17
 employeurs | amir-market-isle | Isle:2 Avenue de Limoges, 87170 Isle | la carte renvoie une autre enseigne à cette adresse | 2026-12-17
@@ -129,15 +108,11 @@ employeurs | cocon-services-isle | Isle:10 Rue Joseph Cazautets, 87170 Isle | la
 employeurs | menisledrey-isle | Isle:1001 Route de Thias, 87170 Isle | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | l-ouvrage-isle | Isle:34 Avenue des Courrières, 87170 Isle | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | oda-batiment-isle | Isle:17 Rue Jean Moulin, 87170 Isle | la carte renvoie une autre entreprise | 2026-12-17
-lieux | amis-sans-frontieres-isle-87 | 6 rue Léon Betoulle (résidence le Lioran), 87170 Isle | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | ctauto87 | Ambazac: | établissement non rattaché à la commune sur la carte | 2026-12-17
 employeurs | ad-garages-haute-vienne | Ambazac: | non retrouvé sur la carte dans la commune | 2026-12-17
 employeurs | advelec-ambazac | Ambazac:70 les Quatre Vents, 87240 Ambazac | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | adequate-renovation-ambazac | Ambazac:25 Rue de la Barre, 87240 Ambazac | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | tech-a-dom-ambazac | Ambazac:21 Rue Gay-Lussac, 87240 Ambazac | la carte renvoie une autre entreprise | 2026-12-17
-lieux | france-services-ambazac-itinerant-87 | Bus France services Pimms Médiation Ambazac 2 place de la Gare 87240 Ambazac | service itinérant sans adresse fixe sur la carte | 2026-12-17
-lieux | centre-communal-d-action-sociale-ambazac-87 | Place de L Hotel de Ville 87240 Ambazac | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | assurance-maladie-cpam-de-haute-vienne-accueil-d-ambazac-87 | 2 place de la Gare 87240 Ambazac | accueil non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | chaussea-haute-vienne | Boisseuil: | la carte place ce magasin au Vigen | 2026-12-17
 employeurs | besson-chaussures-haute-vienne | Boisseuil: | la carte place ce magasin à Limoges | 2026-12-17
 employeurs | cultura-haute-vienne | Boisseuil: | la carte place ce magasin à Limoges | 2026-12-17
@@ -148,119 +123,59 @@ employeurs | service-express-mobile-boisseuil | Boisseuil:Centre Commercial de B
 employeurs | bistore-6l-boisseuil | Boisseuil:Centre Commercial Carrefour Boisseuil Rte de Toulouse - Lotissement 12, 87220 Boisseuil | la carte renvoie le centre commercial, non retrouvé | 2026-12-17
 employeurs | armis-btp-boisseuil | Boisseuil:Chemin de Leycuras, 87220 Boisseuil | adresse non confirmée sur la carte | 2026-12-17
 employeurs | dd-travaux-boisseuil | Boisseuil:16 Impasse de Leycuras, 87220 Boisseuil | la carte renvoie une autre entreprise, non retrouvé | 2026-12-17
-lieux | france-services-boisseuil-87 | Mairie Place de Soneja 87220 Boisseuil | la carte renvoie la mairie, accueil non retrouvé | 2026-12-17
-lieux | centre-communal-d-action-sociale-boisseuil-87 | Place de Soneja 87220 Boisseuil | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | ctauto87 | Rochechouart: | établissement non rattaché à la commune sur la carte | 2026-12-17
 employeurs | groupama-centre-atlantique-87 | Rochechouart: | agence non retrouvée à Rochechouart sur la carte | 2026-12-17
 employeurs | le-fournil-de-cavardus-rochechouart | Rochechouart:6 Place Marquet, 87600 Rochechouart | adresse précise et numéro non confirmés sur la carte | 2026-12-17
 employeurs | le-panorama-des-delices-rochechouart | Rochechouart:8 Place de l'Eglise, 87600 Rochechouart | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | l-estaminet-du-chateau-rochechouart | Rochechouart:2 Rue Thérèse Tenant, 87600 Rochechouart | la carte indique une fermeture temporaire | 2026-12-17
-lieux | centre-communal-d-action-sociale-rochechouart-87 | Place du Château 87600 Rochechouart | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | concept-chauffage-sanitaire-verneuil-sur-vienne | Verneuil-sur-Vienne:Parc d’Activite du Verdoyer, 87430 Verneuil-sur-Vienne | pas d'adresse précise sur la carte | 2026-12-17
 employeurs | ves-verneuil-sur-vienne | Verneuil-sur-Vienne:33 Chemin des Granges, 87430 Verneuil-sur-Vienne | pas d'adresse précise sur la carte | 2026-12-17
 employeurs | p-r-verneuil-sur-vienne | Verneuil-sur-Vienne:Rue de Haut-félix, 87430 Verneuil-sur-Vienne | pas d'adresse précise sur la carte | 2026-12-17
 employeurs | ecs-truck-bus-verneuil-sur-vienne | Verneuil-sur-Vienne:1 Rue des Lauriers, 87430 Verneuil-sur-Vienne | la carte renvoie une autre entreprise | 2026-12-17
-lieux | centre-communal-d-action-sociale-ccas-verneuil-sur-vienne-87 | 2 Place de l'Église, 87430 Verneuil-sur-Vienne | la carte renvoie la mairie, service non retrouvé | 2026-12-17
 employeurs | smf-le-palais-sur-vienne | Le Palais-sur-Vienne:13 Avenue des Rivailles, 87410 Le Palais-sur-Vienne | la carte renvoie une autre entreprise, non retrouvé | 2026-12-17
 employeurs | mgc-centre-le-palais-sur-vienne | Le Palais-sur-Vienne:25 Route des Bardys, 87410 Le Palais-sur-Vienne | la carte renvoie une autre adresse, non confirmé | 2026-12-17
 employeurs | ravalements-de-facades-maconnerie-projection-d-enduit-hydrau | Le Palais-sur-Vienne:31 Rue du Châtenet, 87410 Le Palais-sur-Vienne | la carte renvoie une autre entreprise | 2026-12-17
 lieux | odhac87-87 |  | la carte place cette structure à Isle | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-le-palais-sur-vienne-87 | Maison du département 57 rue Jean-Jaurès 87410 Le Palais-sur-Vienne | la carte renvoie une autre commune | 2026-12-17
-lieux | espace-conseil-france-renov-le-palais-sur-vienne-87 | 8 rue d'Anguernaud Nov habitat 87, 87410 Le Palais-sur-Vienne | la carte place cette structure à Limoges | 2026-12-17
-lieux | centre-communal-d-action-sociale-ccas-le-palais-sur-vienne-87 | 20 Rue Jules Ferry, 87410 Le Palais-sur-Vienne | la carte renvoie la mairie, service non retrouvé | 2026-12-17
-lieux | secours-populaire-le-palais-sur-vienne-87 | Pavillon Jean Rostand, 16 rue Jules Ferry, 87410 Le Palais-sur-Vienne | la carte place cette antenne à Limoges | 2026-12-17
 employeurs | orchestra | Le Vigen:Bâtiment 8, lot de la Tour 2, 87110 Le Vigen | la carte place ce magasin à Boisseuil | 2026-12-17
-lieux | centre-communal-d-action-sociale-le-vigen-87 | Le Bourg 87110 Le Vigen | non retrouvé sur la carte | 2026-12-17
 employeurs | bati-rilhac-rilhac-rancon | Rilhac-Rancon:Les Termes 135 Route des Bardys, 87570 Rilhac-Rancon | la carte renvoie une autre entreprise | 2026-12-17
 employeurs | k-a-s-c-rilhac-rancon | Rilhac-Rancon:Moulin Chabrou, 87570 Rilhac Rancon | non retrouvé sur la carte | 2026-12-17
 employeurs | yanis-cut-rilhac-rancon | Rilhac-Rancon:38 Rue de Payaux, 87570 Rilhac-Rancon | la carte renvoie un autre salon | 2026-12-17
 employeurs | ats-batiment-rilhac-rancon | Rilhac-Rancon:10 Rue Eva Gonzales, 87570 Rilhac-Rancon | la carte renvoie une autre adresse, non confirmé | 2026-12-17
-lieux | centre-communal-d-action-sociale-rilhac-rancon-87 | 2 Impasse du Peyrou 87570 Rilhac-Rancon | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | admr-haute-vienne | Eymoutiers: | antenne non retrouvée sur la carte | 2026-12-17
 employeurs | aapmb | Eymoutiers:8 rue de la Collégiale | la carte renvoie un autre établissement | 2026-12-17
 employeurs | ctauto87 | Eymoutiers: | établissement non rattaché à la commune sur la carte | 2026-12-17
 employeurs | ad-garages-haute-vienne | Eymoutiers: | la carte place ce garage dans une autre commune | 2026-12-17
-lieux | centre-communal-d-action-sociale-eymoutiers-87 | 8 Rue de la Collégiale 87120 Eymoutiers | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | assurance-maladie-cpam-de-haute-vienne-accueil-d-eymoutiers-87 | Mairie 8 rue Collégiale 87120 Eymoutiers | accueil non retrouvé sur la carte | 2026-12-17
 employeurs | au-four-et-au-moulin-condat-sur-vienne | Condat-sur-Vienne:62 Avenue de Limoges, 87920 Condat-sur-Vienne | la carte renvoie une autre boulangerie, non confirmé | 2026-12-17
 employeurs | db-concept-platrerie-condat-sur-vienne | Condat-sur-Vienne:23 Rue Mozart, 87920 Condat-sur-Vienne | pas d'adresse précise sur la carte | 2026-12-17
 employeurs | alex-construction-condat-sur-vienne | Condat-sur-Vienne:17 Rue Olympe de Gouges, 87920 Condat-sur-Vienne | pas d'établissement retrouvé à cette adresse | 2026-12-17
 employeurs | boucher-condat-sur-vienne | Condat-sur-Vienne:63 Route du Pre Saint-Yrieix, 87920 Condat-sur-Vienne | la carte renvoie une autre boucherie | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-condat-sur-vienne-87 | Antenne sociale 4 rue Jules-Ferry 87920 Condat-sur-Vienne | service non retrouvé sur la carte | 2026-12-17
 employeurs | cias-pays-nexon-monts-de-chalus | Nexon:6 Place de l'Église | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | ctauto87 | Nexon: | établissement non rattaché à la commune sur la carte | 2026-12-17
-lieux | info-jeunes-nexon-87 | 5 rue Jean-Jacques-Rousseau 87800 Nexon | service non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | centre-communal-d-action-sociale-nexon-87 | 6 Place de l’Église 87800 Nexon | la carte renvoie la mairie, service non retrouvé | 2026-12-17
-lieux | assurance-maladie-cpam-de-haute-vienne-accueil-de-nexon-87 | Centre social du pays de Nexon 5 rue Jean-Jacques-Rousseau 87800 Nexon | accueil non retrouvé sur la carte | 2026-12-17
-lieux | france-services-nexon-87 | 5 rue Jean-Jacques-Rousseau 87800 Nexon | service non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | ctauto87 | Bessines-sur-Gartempe: | établissement non rattaché à la commune sur la carte | 2026-12-17
 employeurs | aspf-bessines-sur-gartempe | Bessines-sur-Gartempe:Mairie, 1 place de la Liberté, 87250 Bessines-sur-Gartempe | non retrouvé sur la carte à cette adresse | 2026-12-17
 lieux | inae-ei-de-la-gartempe-87 |  | non retrouvé sur la carte | 2026-12-17
-lieux | point-justice-bessines-sur-gartempe-87 | 1 place de la Liberté 87250 BESSINES-SUR-GARTEMPE | la carte renvoie la mairie, service non retrouvé | 2026-12-17
-lieux | restos-du-coeur-bessines-sur-gartempe-87 | 2 avenue Chez Maillard, 87250 Bessines-sur-Gartempe | la carte place cette antenne à Limoges | 2026-12-17
-lieux | centre-communal-d-action-sociale-peyrat-de-bellac-87 | Rue de la Colline 87300 Peyrat-de-Bellac | la carte renvoie la mairie, service non retrouvé | 2026-12-17
 employeurs | cc-haut-limousin-en-marche | Le Dorat:Maison de l'Intercommunalité | la carte place cette structure à Bellac | 2026-12-17
 employeurs | ctauto87 | Le Dorat: | établissement non rattaché à la commune sur la carte | 2026-12-17
 employeurs | la-poste-bureaux-24-87 | Le Dorat:14 rue Robert Lapeyrière, 87210 Le Dorat | non retrouvé sur la carte | 2026-12-17
-lieux | france-services-le-dorat-87 | Bureau de poste 14 rue Robert-Lapeyrière 87210 Le Dorat | non retrouvé sur la carte | 2026-12-17
-lieux | centre-communal-d-action-sociale-le-dorat-87 | 11 Avenue Louis Ricoux 87210 Le Dorat | la carte renvoie la mairie, service non retrouvé | 2026-12-17
 lieux | point-justice-le-dorat-87 |  | non retrouvé sur la carte | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-chateauponsac-87 | Maison du département 22 avenue du 8-Mai-1945 87290 Châteauponsac | service non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | centre-communal-d-action-sociale-chateauponsac-87 | 1 Place de la République 87290 Châteauponsac | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | ctauto87 | Oradour-sur-Glane: | établissement non rattaché à la commune sur la carte | 2026-12-17
-lieux | centre-communal-d-action-sociale-oradour-sur-glane-87 | 1 Place Charles de Gaulle 87520 Oradour-sur-Glane | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | ctauto87 | Châlus: | établissement non rattaché à la commune sur la carte | 2026-12-17
-lieux | info-jeunes-chalus-87 | Place Salvador-Allende 87230 Châlus | service non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-chalus-87 | Maison du département 2 place Salvador-Allende 87230 Châlus | service non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | centre-communal-d-action-sociale-chalus-87 | 32 Avenue François Mittérrand 87230 Châlus | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | assurance-maladie-cpam-de-haute-vienne-accueil-de-chalus-87 | 28 avenue François-Mitterrand 87230 Châlus | accueil non retrouvé sur la carte | 2026-12-17
 employeurs | ctauto87 | Magnac-Laval: | établissement non rattaché à la commune sur la carte | 2026-12-17
-lieux | centre-communal-d-action-sociale-magnac-laval-87 | 11 Place de la République 87190 Magnac-Laval | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | cmp-magnac-laval-87 | 8 avenue Georges Sand 87190 Magnac-Laval | la carte renvoie l'hôpital, service non retrouvé | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-nieul-87 | Maison du département 30 rue du 8-Mai-1945 87510 Nieul | la carte renvoie une autre structure | 2026-12-17
-lieux | centre-communal-d-action-sociale-nieul-87 | 12 Rue du 8 Mai 1945 87510 Nieul | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | henault-recyclage | Bonnac-la-Côte:27 Impasse de Maison Rouge, 87270 Bonnac-la-Côte | la carte place cet établissement à Limoges | 2026-12-17
-lieux | centre-communal-d-action-sociale-bonnac-la-cote-87 | 10 Rue de la Mazelle 87270 Bonnac-la-Côte | la carte renvoie la mairie, service non retrouvé | 2026-12-17
 employeurs | camping-cheyenne-limousin | Châteauneuf-la-Forêt:Avenue Michel Sinibaldi | fermeture temporaire indiquée sur la carte | 2026-12-17
 employeurs | aapmb | Châteauneuf-la-Forêt:3 rue de la Combe aux Bœufs | la carte indique un autre nom et un autre numéro | 2026-12-17
-lieux | centre-communal-d-action-sociale-nantiat-87 | 14 Avenue de l'Hôtel de Ville 87140 Nantiat | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-oradour-sur-vayres-87 | Maison du département 14 rue Louis-Pasteur 87150 Oradour-sur-Vayres | service non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-saint-germain-les-belles-87 | Maison du département 17 rue du Petit-Moulin 87380 Saint-Germain-les-Belles | la carte ne donne que la commune, adresse non confirmée | 2026-12-17
 employeurs | bmpah | Val d'Issoire:8 Rue du Marché Ovin (Mézières-sur-Issoire) | la carte renvoie une autre structure | 2026-12-17
-lieux | centre-communal-d-action-sociale-val-d-issoire-87 | 2 Centre Andre Raynaud 87330 Val d'Issoire | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | france-services-saint-just-le-martel-87 | PLace Wolinski 87590 Saint-Just-le-Martel | la carte renvoie un cabinet à cette adresse, structure non confirmée | 2026-12-17
-lieux | centre-communal-d-action-sociale-saint-victurnien-87 | 13 Rue Alluaud 87420 Saint-Victurnien | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | agro-service-2000-blanzac | Blanzac:ZAC du, Le Monteil | la carte place cet établissement à Bellac | 2026-12-17
 employeurs | action-dordogne | Glandon:Route de Saint Yrieix | doublon de la fiche Action du centre commercial Les 3D | 2026-12-17
 employeurs | menuiserie-de-la-maulde | Bujaleuf: | la carte place cet atelier à Peyrat-le-Château | 2026-12-17
-lieux | centre-communal-d-action-sociale-bujaleuf-87 | 1 Route du Mont 87460 Bujaleuf | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | eveil-aides-services | Compreignac:Bachellerie | la carte ne donne que la commune, adresse non confirmée | 2026-12-17
-lieux | centre-communal-d-action-sociale-arnac-la-poste-87 | 2 Place du Champ de Foire 87160 Arnac-la-Poste | la carte renvoie France Services, service non retrouvé | 2026-12-17
-lieux | centre-communal-d-action-sociale-chaptelat-87 | 54 Rue Saint-Eloi 87270 Chaptelat | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | centre-communal-d-action-sociale-bosmie-l-aiguille-87 | Rue du Boucheron 87110 Bosmie-l'Aiguille | la carte ne donne qu'une rue, structure non confirmée | 2026-12-17
 employeurs | maziere-michel-veyrac | Veyrac:Des Cinq Routes, 87520 Veyrac | la carte ne donne que la commune, adresse non confirmée | 2026-12-17
-lieux | centre-communal-d-action-sociale-veyrac-87 | 1 Place de La Mairie 87520 Veyrac | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | camping-les-deux-iles-87 | Peyrat-le-Château:lieu-dit Auphelle | fermeture temporaire indiquée sur la carte | 2026-12-17
 employeurs | edf-hydraulique-limousin | Peyrat-le-Château:Usine hydroélectrique | la carte renvoie un autre site d'EDF, établissement non confirmé | 2026-12-17
-lieux | centre-communal-d-action-sociale-peyrilhac-87 | 1 Place de la Mairie 87510 Peyrilhac | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | centre-communal-d-action-sociale-saint-jouvent-87 | 30 Rue des Ecoles 87510 Saint-Jouvent | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | centre-communal-d-action-sociale-blond-87 | 2 Rue du 7 Aout 1944 87300 Blond | la carte renvoie une autre structure | 2026-12-17
-lieux | appel-87 | 22 rue jean lurcat 87480 ST PRIEST TAURION | la carte ne donne que l'adresse, structure non confirmée | 2026-12-17
 employeurs | maison-or-limousin | Le Chalard:1 Route du Paladas, 87500 | fermeture temporaire indiquée sur la carte | 2026-12-17
 employeurs | alk-securite | Nedde:100 Rue des Écoliers, 87120 Nedde | la carte ne donne qu'une rue, établissement non confirmé | 2026-12-17
 employeurs | gamm-vert-village | Vicq-sur-Breuilh:Les Ponts de Geasse, 87260 Vicq-sur-Breuilh | la carte place ce magasin à Saint-Hilaire-Bonneval | 2026-12-17
 employeurs | sarl-dumasdelage-batiment-saint-martin-de-jussac | Saint-Martin-de-Jussac:Le Bourg | la carte place cette entreprise à Saint-Junien | 2026-12-17
-lieux | centre-communal-d-action-sociale-eybouleuf-87 | 2 Rue de l'Étang 87400 Eybouleuf | la carte ne donne qu'une adresse, structure non confirmée | 2026-12-17
-lieux | centre-communal-d-action-sociale-royeres-87 | 2 Place de la Mairie 87400 Royères | la carte ne donne qu'une adresse, structure non confirmée | 2026-12-17
-lieux | centre-communal-d-action-sociale-lauriere-87 | 3 Place du Général Thoumas 87370 Laurière | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | centre-communal-d-action-sociale-surdoux-87 | 6 Le Bourg 87130 Surdoux | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | centre-communal-d-action-sociale-thouron-87 | 1 Rue de la Mairie 87140 Thouron | la carte ne montre que la mairie, numéro non confirmé | 2026-12-17
-lieux | centre-communal-d-action-sociale-champnetery-87 | Mairie 87400 Champnétery | la carte place ce service à Saint-Junien | 2026-12-17
-lieux | centre-communal-d-action-sociale-la-bazeuge-87 | 2 Le Bourg 87210 La Bazeuge | fermeture temporaire indiquée sur la carte | 2026-12-17
-lieux | centre-communal-d-action-sociale-rempnat-87 | 5 Route des Pinières 87120 Rempnat | la carte ne donne qu'une adresse, structure non confirmée | 2026-12-17
-lieux | centre-communal-d-action-sociale-neuvic-entier-87 | 8 Rue de la République 87130 Neuvic-Entier | la carte ne donne qu'une adresse, structure non confirmée | 2026-12-17
-lieux | centre-communal-d-action-sociale-beaumont-du-lac-87 | Le Bourg 87120 Beaumont-du-Lac | non retrouvé sur la carte à cette adresse | 2026-12-17
-lieux | centre-communal-d-action-sociale-lussac-les-eglises-87 | 3 Avenue Francois de Bourdelle 87360 Lussac-les-Églises | la carte renvoie France Services à cette adresse, service non retrouvé | 2026-12-17
 employeurs | synergie-limoges-limoges-87 | Limoges:3 avenue du Général de Gaulle | fermée définitivement selon la carte, à confirmer au registre | 2026-12-17
 employeurs | reseau-alliance-interim-limoges-limoges-87 | Limoges:8 bis rue François Chénieux | non retrouvé sur la carte à cette adresse | 2026-12-17
 employeurs | job-direct-limoges-limoges-87 | Limoges:12 avenue Garibaldi | la carte renvoie une autre agence à cette adresse | 2026-12-17
@@ -556,55 +471,20 @@ lieux | conseil-departemental-haute-vienne-aeb-limoges-87 |  | service du Dépar
 lieux | plie-limoges-metropole-87 |  | la carte ne retrouve pas ce dispositif à une adresse propre | 2026-12-17
 lieux | points-justice-haute-vienne-87 |  | dispositif départemental, la carte indique la Maison de Justice et du Droit | 2026-12-17
 lieux | pmi-haute-vienne-87 |  | la carte signale une fermeture temporaire | 2026-12-17
-lieux | cio-limoges-87 | 13 cours Jourdan, 87000 Limoges | la carte indique une autre structure (Cité des métiers) à cette adresse | 2026-12-17
 lieux | anefa-limousin-87 |  | adresse et numéro différents sur la carte, fiche à reprendre | 2026-12-17
-lieux | geiq-sage-haute-vienne-87 | 38 rue François Chénieux, 87000 Limoges | la carte indique une autre structure (GEIQ 87 Construction) à une autre adresse | 2026-12-17
 lieux | egee-haute-vienne-87 |  | la carte ne retrouve pas cette structure à cette adresse | 2026-12-17
 lieux | msa-limousin-sante-travail-87 |  | la carte indique la MSA générale, pas ce service | 2026-12-17
-lieux | dipn-haute-vienne-87 | 84 avenue Émile Labussière 87000 Limoges | doublon du commissariat de police de Limoges (même adresse) | 2026-12-17
-lieux | ddfip-haute-vienne-87 | 31 rue Montmailler 87000 Limoges | la carte n'affiche pas d'établissement à cette adresse | 2026-12-17
-lieux | dmd-haute-vienne-87 | 1 rue de la Préfecture 87000 Limoges | la carte indique la préfecture à cette adresse, pas la délégation | 2026-12-17
-lieux | groupement-de-gendarmerie-departementale-haute-vienne-87 | 119 rue Victor Thuillat 87000 Limoges | la carte indique un autre service à cette adresse | 2026-12-17
-lieux | bio-universite-limoges-campus-des-jacobins-87 | Carrefour des étudiants Campus des Jacobins 88 rue du Pont-Saint-Martial 87000 Limoges | la carte indique le campus, pas ce bureau | 2026-12-17
-lieux | centre-de-protection-maternelle-et-infantile-pmi-limoges-87 | 11 rue François-Chénieux 87000 Limoges | la carte signale une fermeture temporaire à cette adresse | 2026-12-17
-lieux | info-jeunes-limoges-val-de-l-aurence-87 | Interval - ALSEA, 1 bis rue du Maréchal Juin, 87100 Limoges | la carte ne retrouve pas ce point à cette adresse | 2026-12-17
-lieux | france-services-limoges-nord-beaubreuil-87 | Nord Beaubreuil 6 allée Marcel-Proust 87280 Limoges | la carte ne retrouve pas ce point à cette adresse | 2026-12-17
-lieux | ares-limoges-87 | 1 rue Henri Barbusse, 87000 Limoges | la carte indique un autre établissement à cette adresse | 2026-12-17
 lieux | barreau-limoges-87 |  | doublon de l'Ordre des avocats du Barreau de Limoges | 2026-12-17
-lieux | hestia-asll-avdl-limoges-87 | 1 rue René Cassin, 87000 Limoges | la carte indique une autre adresse pour Hestia | 2026-12-17
-lieux | chambre-agriculture-haute-vienne-87 | Immeuble Safran, 2 avenue Georges-Guingouin, 87000 Limoges | la carte situe cet établissement à Panazol, fiche à rattacher à la bonne commune | 2026-12-17
-lieux | afp87-limoges-87 | 59 rue Nicolas Appert, 87000 Limoges | la carte ne retrouve pas cette structure | 2026-12-17
-lieux | association-familiale-protestante-partage-limoges-87 | 11 avenue Émile Labussière, 87000 Limoges | la carte indique un autre établissement (église) à cette adresse | 2026-12-17
 lieux | entraide-protestante-bergerac-24 | Bergerac | structure à caractère religieux, écartée (consigne 996) | 2026-12-17
-lieux | arsl-cada-limoges-87 | 8 rue Boileau, 87350 Panazol | la carte situe cet établissement à Panazol, fiche à rattacher à la bonne commune | 2026-12-17
 lieux | agence-conseil-retraite-agirc-arrco-limoges-87 | 5 rue Monte à Regret, 87000 Limoges | doublon du Cicas, même adresse et même agence | 2026-12-17
-lieux | cgt-union-departementale-haute-vienne-87 | 24 rue Charles Michels, 87000 Limoges | la carte indique plusieurs syndicats à cette adresse, pas l'union départementale | 2026-12-17
-lieux | cftc-union-interdepartementale-creuse-haute-vienne-87 | 182 rue Gaston Charlet, 87000 Limoges | la carte ne retrouve pas cette structure à cette adresse | 2026-12-17
-lieux | unsa-union-departementale-haute-vienne-87 | 23 rue de Belfort, 87100 Limoges | la carte indique un autre organisme (UNSA Éducation) à cette adresse | 2026-12-17
-lieux | point-justice-associations-caritatives-limoges-87 | 85 rue du Chinchauvaud 87100 LIMOGES | la carte n'affiche pas d'établissement à cette adresse | 2026-12-17
-lieux | defenseur-droits-haute-vienne-87 | Préfecture, place Stalingrad 87000 Limoges | la carte indique une autre structure à cette adresse | 2026-12-17
-lieux | france-travail-haute-vienne-87 | 135 avenue du Général Leclerc, 87065 Limoges Cedex 2 | doublon de l'agence France Travail du 135 avenue du Général Leclerc | 2026-12-17
-lieux | autisme-87-limoges-87 | 89 rue Fustel de Coulanges, 87000 Limoges | la carte indique une autre enseigne (SESSAD TSA 87) à cette adresse | 2026-12-17
-lieux | service-penitentiaire-insertion-probation-haute-vienne-87 | 36 avenue Émile Labussière, 87000 Limoges | la carte signale une fermeture temporaire | 2026-12-17
 lieux | association-interconsulaire-haute-vienne-87 |  | ni adresse précise ni numéro pour cette structure | 2026-12-17
-lieux | accj-limoges-87 | 7 rue Joseph-Cugnot, 87280 Limoges | doublon des Chantiers Jacquaires (même adresse, même numéro) | 2026-12-17
 lieux | service-social-departemental-haute-vienne-87 |  | ni adresse précise sur la carte ni établissement distinct | 2026-12-17
-lieux | inspection-travail-haute-vienne-87 | 39 avenue de la Libération, 87000 Limoges | la carte indique une autre adresse (DREETS) pour ce service | 2026-12-17
 lieux | france-services-haute-vienne-87 |  | ni adresse précise ni numéro pour ce réseau | 2026-12-17
-lieux | groupe-fel-limoges-87 | 52 rue Turgot, 87000 Limoges | doublon d'Envergure Limoges (même adresse, même numéro) | 2026-12-17
 lieux | couveuse-aster-87 |  | la carte ne retrouve pas cette structure ; numéro identique à celui de BGE | 2026-12-17
-lieux | plateforme-aidants-castel-87 | 43 route de Nexon, Le Castel, 87000 Limoges | la carte indique une autre structure à cette adresse | 2026-12-17
-lieux | espace-conseil-france-renov-limoges-87 | 1 boulevard de la Borie Guichet Habitat de Limoges Métropole, 87100 Limoges | la carte indique un autre guichet (Nov'habitat 87) à une autre adresse | 2026-12-17
 lieux | afpa-centre-de-limoges-babylone-87 | 68 rue de Babylone, 87000 Limoges | doublon d'AFPA Haute-Vienne (même centre Babylone) | 2026-12-17
 lieux | conseil-departemental-haute-vienne-87 | 11 rue François-Chénieux, 87000 Limoges | doublon du Conseil départemental de la Haute-Vienne (même adresse) | 2026-12-17
-lieux | delegation-departementale-aux-droits-des-femmes-et-a-l-egalite-dddfe-h-87 | 39 avenue de la Libération DDETS, 87000 Limoges | la carte indique une autre structure (CIDFF) à une autre adresse | 2026-12-17
-lieux | caisse-d-allocations-familiales-caf-de-haute-vienne-accueil-de-limoges-87 | 36 allée Fabre-d'Églantine Maison du département, 87000 Limoges | la carte ne retrouve pas cet accueil à cette adresse | 2026-12-17
 lieux | ville-limoges-creches-87 |  | la carte ne retrouve pas ce service à cette adresse | 2026-12-17
 lieux | point-justice-france-services-haute-vienne-87 |  | ni adresse précise ni numéro pour ce service | 2026-12-17
-lieux | atd-quart-monde-limoges-87 | 119 avenue du Général Leclerc, 87000 Limoges | la carte indique une autre structure (Maison des Droits de l'Homme) à cette adresse | 2026-12-17
-lieux | snc-solidarites-nouvelles-face-au-chomage-limoges-87 | 17 cours Bugeaud, 87000 Limoges | la carte indique une autre structure (Unis-Cité) à cette adresse | 2026-12-17
-lieux | federation-compagnonnique-des-metiers-du-batiment-limoges-87 | 5 Rue de la Regle, 87000 Limoges | la carte indique une autre structure (Compagnons du Tour de France) à cette adresse | 2026-12-17
-lieux | secours-catholique-delegation-limousin-87 | Résidence Le Capitole, 46 avenue des Bénédictins, 87000 Limoges | la carte indique une autre adresse pour le Secours catholique | 2026-12-17
 employeurs | sodexo | Périgueux:restauration collective | enseigne nationale sans établissement précis à Périgueux | 2026-12-17
 employeurs | elior | Périgueux:restauration collective | enseigne nationale sans établissement précis à Périgueux | 2026-12-17
 employeurs | restalliance | Périgueux:restauration collective | enseigne nationale sans établissement précis à Périgueux | 2026-12-17
@@ -709,31 +589,11 @@ employeurs | mutualite-francaise-dordogne | Périgueux:9 rue du Président Wilso
 employeurs | tep-cimrod-perigueux | Périgueux:76 Boulevard Bertran de Born, 24000 Périgueux | la carte indique un centre d'imagerie à une autre adresse | 2026-12-17
 lieux | perigord-developpement-24 |  | la carte indique une autre commune (Coulounieix-Chamiers) | 2026-12-17
 lieux | egee-dordogne-24 |  | la carte ne retrouve pas cette structure à Périgueux | 2026-12-17
-lieux | dmd-dordogne-24 | 6 rue 34e régiment d'artillerie 24000 Périgueux | la carte indique un autre service à cette adresse | 2026-12-17
-lieux | office-national-des-combattants-servic-rtemental-dordogne-24 | Cité administrative 24000 Périgueux | adresse précise non confirmée par la carte | 2026-12-17
-lieux | tresorerie-des-etablissements-hospitaliers-de-perigueux-24 | 80 avenue Georges-Pompidou 24009 Périgueux Cedex | adresse précise non confirmée par la carte | 2026-12-17
-lieux | federation-departementale-dordogne-24 | 16 rue des Prés 24000 Périgueux | la carte ne retrouve pas cette fédération à Périgueux | 2026-12-17
-lieux | point-justice-restos-du-c-ur-de-perigueux-24 | 24000 PÉRIGUEUX | adresse du point-justice non confirmée par la carte | 2026-12-17
-lieux | centre-de-protection-maternelle-et-infantile-pmi-perigueux-24 | Cité administrative Rue du 26e-Régiment-d'Infanterie 24000 Périgueux | la carte indique un autre service à une autre adresse | 2026-12-17
-lieux | point-conseil-budget-l-atelier-budgetaire-perigueux-24 | locaux du Crédit Municipal 5 rue Sirey 24000 Périgueux | la carte ne montre que l'adresse, sans structure | 2026-12-17
-lieux | point-conseil-budget-udaf-24-sarlat-24 | 12 Bis Cours Fénélon 24000 Périgueux | nom et adresse en contradiction (Sarlat ou Périgueux) | 2026-12-17
-lieux | chambre-agriculture-dordogne-24 | Créavallée Nord, 295 boulevard des Saveurs, 24660 Coulounieix-Chamiers | la carte indique une autre commune (Coulounieix-Chamiers) | 2026-12-17
 lieux | apare-cada-perigueux-24 |  | adresse du centre non confirmée par la carte | 2026-12-17
-lieux | cftc-union-departementale-dordogne-24 | 26 rue Bodin, 24000 Périgueux | adresse non confirmée par la carte | 2026-12-17
-lieux | unsa-union-departementale-dordogne-24 | Bourse du travail, 26 rue Bodin, 24000 Périgueux | adresse non confirmée par la carte | 2026-12-17
 lieux | msa-dordogne-lot-et-garonne-sante-travail-24 |  | adresse précise non confirmée par la carte | 2026-12-17
 lieux | cada-association-soutien-dordogne-24 |  | adresse du centre non confirmée par la carte | 2026-12-17
 lieux | bureau-d-aide-aux-victimes-du-tribunal-judiciaire-de-perigueux-24 |  | adresse précise non confirmée par la carte | 2026-12-17
-lieux | le-grand-perigueux-24 | 255 rue Martha-Desrumaux, 24000 Périgueux | adresse du siège non confirmée par la carte | 2026-12-17
-lieux | federation-centres-sociaux-perigord-24 | 34 rue des près, 24000 Périgueux | la carte indique une autre commune (Marsac-sur-l'Isle) | 2026-12-17
-lieux | apajh-nouvelle-aquitaine-region | 17 place de la Cité, 24000 Périgueux | la carte indique une autre structure à cette adresse | 2026-12-17
 lieux | 60-000-rebonds-nouvelle-aquitaine-dordogne-24 |  | adresse précise non confirmée par la carte | 2026-12-17
-lieux | agir-abcd-perigueux-24 | Maison des associations, 12 cours Fénelon, 24000 Périgueux | adresse non confirmée par la carte | 2026-12-17
-lieux | ecti-dordogne-perigueux-24 | 10 rue Émile Lafond, 24000 Périgueux | adresse non confirmée par la carte | 2026-12-17
-lieux | api-innumerisme-perigueux-24 | Maison des associations, 12 cours Fénelon, 24000 Périgueux | adresse non confirmée par la carte | 2026-12-17
-lieux | cnl-dordogne-perigueux-24 | 26 rue Bodin, 24000 Périgueux | adresse non confirmée par la carte | 2026-12-17
-lieux | maison-relais-safed-perigueux-24 | 10 Cours Fenelon, 24000 Périgueux | adresse non confirmée par la carte | 2026-12-17
-lieux | maison-relais-udaf-24-perigueux-24 | 34 rue Louis Blanc, 24000 Périgueux | la carte ne montre que l'adresse, sans structure | 2026-12-17
 employeurs | menco-bergerac-bergerac-24 | Bergerac:Route de Saint-Alvère, Galerie Carrefour Market | la carte indique une autre commune (Montpon-Ménestérol) | 2026-12-17
 employeurs | profrais-bergerac-bergerac-24 | Bergerac:5 Rue Junien Rabier | la carte indique un autre professionnel à cette adresse | 2026-12-17
 employeurs | action-dordogne | Bergerac:La Cavaille-sud | doublon de la fiche Action de la rue du Tounet | 2026-12-17
@@ -844,29 +704,9 @@ employeurs | mutualite-francaise-dordogne | Bergerac:4 rue du Colonel de Chadois
 employeurs | tradimat-bergerac | Bergerac:Route d'Agen, 24100 Bergerac | adresse précise absente de la fiche | 2026-12-17
 lieux | inae-aide-24 |  | adresse précise absente de la fiche | 2026-12-17
 lieux | af2p-ligue-24-bergerac-24 |  | adresse précise absente de la fiche | 2026-12-17
-lieux | bureau-de-douane-viticulture-bergerac-24 | Pôle Viticole Zone d'activité La Vallade-Bridet Sud 24100 Bergerac | la carte n'affiche ni adresse ni numéro pour ce bureau | 2026-12-17
-lieux | vauclaire-phpb-bergerac-24 | 2 boulevard Albert Claveille, 24100 Bergerac | la carte indique une autre commune | 2026-12-17
-lieux | point-justice-restos-du-c-ur-de-bergerac-24 | 129 avenue Aristide Briand 24100 BERGERAC | la carte n'affiche que l'adresse, sans la structure | 2026-12-17
-lieux | papillons-blancs-esat-creysse-24 | 31 route de la Nauve, 24112 Bergerac | la carte indique une autre commune | 2026-12-17
-lieux | papillons-blancs-savs-samsah-24 | 20 rue Pozzi, 24112 Bergerac | la carte n'affiche pas ce service à cette adresse | 2026-12-17
-lieux | france-services-bergerac-24 | 31 place Gambetta 24100 Bergerac | la carte n'affiche pas cette structure à cette adresse | 2026-12-17
 lieux | ecoles-cci-dordogne-vae-24 |  | la carte indique une autre commune | 2026-12-17
-lieux | point-justice-bergerac-24 | Maison des associations Joséphine Backer, salles 15 et 15 bis, 2e étage, 4 rue du Saint-Esprit, 24100 Bergerac | la carte indique une autre structure à cette adresse | 2026-12-17
-lieux | service-accueil-unique-justiciable-bergerac-24 | 24100 BERGERAC | adresse précise absente de la fiche | 2026-12-17
-lieux | atelier-sao-bergerac-24 | 23 avenue du 108e Régiment d'Infanterie, 24100 Bergerac | la carte indique une autre adresse pour cette structure | 2026-12-17
-lieux | atelier-domiciliation-bergerac-24 | 23 avenue du 108e Régiment d'Infanterie, 24100 Bergerac | la carte indique une autre adresse pour cette structure | 2026-12-17
-lieux | atelier-hebergement-bergerac-24 | 23 boulevard Jean Moulin, 24100 Bergerac | la carte indique une autre adresse pour cette structure | 2026-12-17
-lieux | atelier-cph-bergerac-24 | 129 avenue Aristide Briand, 24100 Bergerac | la carte n'affiche pas cette structure à cette adresse | 2026-12-17
-lieux | atelier-plateforme-bpi-24 | 23 avenue du 108e Régiment d'Infanterie, 24100 Bergerac | la carte n'affiche pas cette structure à cette adresse | 2026-12-17
-lieux | planning-familial-24-bergerac-24 | L'Alimentation générale, 27 boulevard Jean Moulin 24100 Bergerac | la carte signale une fermeture temporaire | 2026-12-17
 lieux | bureau-d-aide-aux-victimes-du-tribunal-judiciaire-de-bergerac-24 |  | adresse précise absente de la fiche | 2026-12-17
-lieux | plateforme-d-accompagnement-et-de-repit-pour-les-aidants-de-personnes-24 | 40 avenue Maréchal-Joffre EHPAD La Madeleine, 24100 Bergerac | adresse précise absente de la fiche | 2026-12-17
-lieux | club-dordogne-entrepreneurs-24 | CCI de la Dordogne, pôle de Bergerac, rue Ragueneau, 24100 Bergerac | la carte indique une autre structure à cette adresse | 2026-12-17
-lieux | empp-bergerac-24 | 19 rue Saint-Michel, 24100 Bergerac | adresse non confirmée par la carte | 2026-12-17
-lieux | perinatalite-bergerac-24 | 2 boulevard Albert-Claveille, 24100 Bergerac | adresse non confirmée par la carte | 2026-12-17
-lieux | sos-surendettement-du-bergeracois-24 | 4 rue Saint-Esprit, 24100 Bergerac | la carte indique une autre structure à cette adresse | 2026-12-17
-lieux | centre-d-hebergement-de-stabilisation-bergerac-24 | 2 Boulevard Beausoleil, 24100 Bergerac | la carte n'affiche que l'adresse, sans la structure | 2026-12-17
-lieux | maison-relais-residence-accueil-bergerac-24 | 32 Rue Professeur Pozzi, 24100 Bergerac | la carte signale une fermeture définitive | 2026-12-17
+lieux | club-dordogne-entrepreneurs-24 | CCI de la Dordogne, pôle de Bergerac, rue Ragueneau, 24100 Bergerac | injoignable : site en panne, absent du répertoire des entreprises | 2026-12-28
 employeurs | gifi-dordogne | Sarlat-la-Canéda: | doublon de la fiche du même magasin | 2026-12-17
 employeurs | boulanger | Sarlat-la-Canéda:La Gendonnie Basse | doublon de la fiche du même magasin | 2026-12-17
 employeurs | sodexo | Sarlat-la-Canéda:restauration collective | la carte indique une autre commune | 2026-12-17
@@ -924,15 +764,8 @@ employeurs | nahetima-sarlat-la-caneda | Sarlat-la-Canéda:5 Rue de la Républiq
 employeurs | coudistrib-sarlat-la-caneda | Sarlat-la-Canéda:238 Avenue Simone Veil, 24200 Sarlat-la-Canéda | la carte indique une autre enseigne | 2026-12-17
 employeurs | capillys-sarlat-la-caneda | Sarlat-la-Canéda:Galerie Labronie Rue de Cahors, 24200 Sarlat-la-Caneda | la carte indique une autre enseigne | 2026-12-17
 employeurs | a-la-croisee-des-chemins-sarlat-la-caneda | Sarlat-la-Canéda:14 Rue Jean-Joseph Escande, 24200 Sarlat-la-Canéda | la carte n'affiche pas cette structure | 2026-12-17
-lieux | greffe-des-associations-dordogne-sarlat-la-caneda-24 | Place Salvador-Allende 24200 Sarlat-la-Canéda | la carte n'affiche pas cette structure, seul le tribunal de proximité est visible | 2026-12-17
 lieux | point-d-accueil-numerique-sarlat-la-caneda-sous-prefecture-24 | Sous-préfecture Place Salvador Allende 24200 Sarlat-la-Canéda | doublon de la fiche France Services de la sous-préfecture | 2026-12-17
-lieux | point-justice-sarlat-la-caneda-24 | Palais de justice de Sarlat, 1er étage, place de la Grande Rigaudie, 24200 Sarlat-la-Canéda | la carte n'affiche que le tribunal de proximité, pas cette structure | 2026-12-17
 lieux | cmp-sarlat-24 |  | adresse précise absente de la fiche | 2026-12-17
-lieux | atelier-cph-sarlat-24 | 2 avenue de la Dordogne, 24200 Sarlat-la-Canéda | la carte indique une autre commune | 2026-12-17
-lieux | creche-gambada-caneda-24 | 31 Impasse d'Artagnan, 24200 Sarlat-la-Canéda | doublon de la fiche employeur du même établissement | 2026-12-17
-lieux | maison-relais-residence-accueil-sarlat-sarlat-la-caneda-24 | 4 Passe du Barry, 24200 Sarlat-la-Canéda | la carte indique une autre structure | 2026-12-17
-lieux | epicerie-althea-sarlat-24 | 486 route Napoléon, 24200 Sarlat-la-Canéda | la carte n'affiche pas cette structure | 2026-12-17
-lieux | epicerie-du-soleil-sarlat-24 | 1 rue Louis Arlet, 24200 Sarlat-la-Canéda | la carte n'affiche pas cette structure | 2026-12-17
 employeurs | mr-bricolage-dordogne | Boulazac Isle Manoire:12 Avenue Marcel Paul | la carte signale une fermeture définitive | 2026-12-17
 employeurs | kiabi | Boulazac Isle Manoire:Parc d'Activite du Ponteix Avenue de la République | doublon de la fiche du même magasin | 2026-12-17
 employeurs | conforama | Boulazac Isle Manoire:ZAC Agora Avenue Firmin Bouvier | doublon de la fiche du même magasin | 2026-12-17
@@ -982,9 +815,6 @@ employeurs | maisons-alienor-boulazac-isle-manoire | Boulazac Isle Manoire:20 Av
 employeurs | delmond-foies-gras-boulazac-isle-manoire | Boulazac Isle Manoire:St Laurent sur Manoire 298 Rue Jules Supervielle, 24750 Boulazac Isle Manoire | la carte indique une autre commune | 2026-12-17
 employeurs | rafaillac-boulazac-isle-manoire | Boulazac Isle Manoire:Zae Zone Industrielle Boulazac 12 Avenue Firmin Bouvier, 24750 Boulazac Isle Manoire | la carte indique une autre enseigne | 2026-12-17
 employeurs | taquipneu-saint-cyprien | Boulazac Isle Manoire:Zae Zone Industrielle Boulazac 2 B Avenue Marcel Paul, 24750 Boulazac Isle Manoire | la carte n'affiche pas cet établissement à cette adresse | 2026-12-17
-lieux | sdis-dordogne-24 | Périgueux 3 route d'Atur 24750 Boulazac-Isle-Manoir | la carte indique une autre commune | 2026-12-17
-lieux | centre-communal-d-action-sociale-ccas-boulazac-isle-manoire-24 | Avenue de l'Agora, 24750 Boulazac Isle Manoire | la carte n'affiche que la mairie, pas cette structure | 2026-12-17
-lieux | afpa-centre-de-perigueux-boulazac-24 | Avenue Ambroise-Croizat, 24750 Boulazac | doublon de la fiche employeur du même centre | 2026-12-17
 employeurs | apajh24 | Montpon-Ménestérol: | la carte indique une autre structure | 2026-12-17
 employeurs | la-perigourdine | Montpon-Ménestérol:ZI | la carte indique une autre commune | 2026-12-17
 employeurs | gamm-vert-perigourdine | Montpon-Ménestérol: | la carte n'affiche pas cette enseigne | 2026-12-17
@@ -999,12 +829,6 @@ employeurs | sarl-lautrette-celerier-montpon-menesterol | Montpon-Ménestérol:5
 employeurs | maisons-de-la-cote-atlantique-mca-montpon-menesterol | Montpon-Ménestérol:1 Lotissement de Brion, 24700 Montpon-Ménestérol | la carte indique une autre commune | 2026-12-17
 employeurs | bc-domotique-montpon-menesterol | Montpon-Ménestérol:13 Rue du Duc de Sully, 24700 Montpon-Ménestérol | la carte indique une autre structure | 2026-12-17
 employeurs | bonnin-entreprise-generale-du-batiment-montpon-menesterol | Montpon-Ménestérol:5 Rue des Moulineaux, 24700 Montpon-Ménestérol | la carte indique une autre structure | 2026-12-17
-lieux | france-services-isle-double-landais-montpon-menesterol-24 | France Services Isle Double Landais 22 bis avenue Jean-Moulin 24700 Montpon-Ménestérol | la carte n'affiche pas cette structure à cette adresse | 2026-12-17
-lieux | centre-communal-d-action-sociale-montpon-menesterol-24 | Place Gambetta 24700 Montpon-Ménestérol | la carte n'affiche que la mairie, pas cette structure | 2026-12-17
-lieux | mission-locale-montpon-menesterol-24 | 1er étage Place Gambetta 24700 Montpon-Ménestérol | la carte n'affiche que la mairie, pas cette structure | 2026-12-17
-lieux | gem-montpon-24 | 20 rue Kouffra, 24700 Montpon-Ménestérol | la carte indique une autre commune | 2026-12-17
-lieux | croix-rouge-montpon-menesterol-24 | 22 bis avenue Jean Moulin, 24700 Montpon-Ménestérol | la carte n'affiche pas cette structure | 2026-12-17
-lieux | maison-relais-residence-accueil-de-montpon-montpon-menesterol-24 | 19 rue du Président Wilson, 24700 Montpon-Ménestérol | la carte n'affiche pas cette structure | 2026-12-17
 employeurs | jardiland-dordogne | Trélissac:RN 21 centre commercial la Feuilleraie | doublon de la fiche du même magasin | 2026-12-17
 employeurs | gifi-dordogne | Trélissac:Les Jalots Est 235 Avenue Michel Grandou | doublon de la fiche du même magasin | 2026-12-17
 employeurs | groupe-parot | Trélissac:29 Avenue de l'Automobile | doublon de la fiche du même groupe | 2026-12-17
@@ -1057,14 +881,6 @@ employeurs | mehdiflo-terrasson-lavilledieu | Terrasson-Lavilledieu:47 Avenue Vi
 employeurs | vm-toit-et-bois-terrasson-lavilledieu | Terrasson-Lavilledieu:11 Rue de la Marzelle, 24120 Terrasson-Lavilledieu | la carte n'affiche pas cette enseigne | 2026-12-17
 employeurs | beauty-dream-academy-terrasson-lavilledieu | Terrasson-Lavilledieu:4 Rue du Gouverneur Général Cournarie, 24120 Terrasson-Lavilledieu | la carte indique une autre enseigne | 2026-12-17
 employeurs | temps-jeunes-terrasson | Terrasson-Lavilledieu:Rue Pasteur, 24120 | la carte indique une autre structure | 2026-12-17
-lieux | france-services-terrasson-lavilledieu-itinerant-24 | Bus France Services de la CC Terrassonnais haut Perigord noir Pôle des services publics 24120 Terrasson-Lavilledieu | service itinérant sans adresse fixe, la carte indique un autre lieu | 2026-12-17
-lieux | bureau-information-jeunesse-terrasson-lavilledieu-24 | 58 avenue Jean-Jaurès 24122 Terrasson-Lavilledieu Cedex | la carte n'affiche pas cette structure | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-terrasson-24 | Terrasson Route de la Barétie Centre médico-social 24120 Terrasson-Lavilledieu | la carte n'affiche pas cette structure | 2026-12-17
-lieux | centre-communal-d-action-sociale-terrasson-lavilledieu-24 | Place Yvon Delbos 24120 Terrasson-Lavilledieu | la carte indique une autre structure | 2026-12-17
-lieux | point-justice-terrasson-lavilledieu-24 | 58 avenue Jean-Jaurès, 24120 Terrasson-Lavilledieu | la carte n'affiche pas cette structure | 2026-12-17
-lieux | gem-terrasson-24 | 15 rue Max Tourailles, 24120 Terrasson-Lavilledieu | la carte n'affiche pas cette structure | 2026-12-17
-lieux | espace-conseil-france-renov-terrasson-lavilledieu-24 | 56 avenue Jean-Jaurès, 24120 Terrasson-Lavilledieu | la carte indique une autre enseigne | 2026-12-17
-lieux | epicerie-sociale-terrasson-24 | 5 rue Marcel Michel, 24120 Terrasson-Lavilledieu | la carte n'affiche pas cette structure | 2026-12-17
 employeurs | terres-du-perigord | Nontron: | la carte indique une autre enseigne | 2026-12-17
 employeurs | o-ptit-shop-nontron | Nontron:14 B Rue de Verdun, 24300 Nontron | la carte indique une autre enseigne | 2026-12-17
 employeurs | bricomarche | Nontron:85 Rue du Commerce Ze la Margot | doublon de la fiche du même magasin | 2026-12-17
@@ -1077,13 +893,6 @@ employeurs | perigordine-de-levage-nontron | Nontron:Goulat, 24300 Nontron | la 
 employeurs | garage-de-la-margot-nontron | Nontron:45 Rue Léon Gaudout, 24300 Nontron | la carte indique une autre commune | 2026-12-17
 employeurs | poupy-rosy-nontron | Nontron:8 Rue des Truffières, 24300 Nontron | la carte indique une autre enseigne | 2026-12-17
 employeurs | mutualite-francaise-dordogne | Nontron:531 avenue Yvon Delbos, 24300 Nontron | la carte signale une fermeture temporaire d'une autre antenne | 2026-12-17
-lieux | greffe-des-associations-dordogne-nontron-24 | Sous-préfecture de Nontron, 208 boulevard Gambetta 24300 Nontron | doublon de la fiche de la sous-préfecture, même lieu | 2026-12-17
-lieux | point-info-famille-nontron-24 | Mutualité sociale agricole Dordogne 24 rue Carnot 24300 Nontron | la carte n'affiche pas cette structure | 2026-12-17
-lieux | france-services-nontron-24 | Maison de l'État 208 boulevard Gambetta 24300 Nontron | la carte indique un autre intitulé, Maison de l'État | 2026-12-17
-lieux | point-information-jeunesse-nontron-24 | Place Paul-Bert 24300 Nontron | la carte n'affiche pas cette structure | 2026-12-17
-lieux | point-justice-nontron-24 | Maison de l'État, sous-préfecture, 208 boulevard Gambetta, 24300 Nontron | la carte n'affiche pas cette structure | 2026-12-17
-lieux | centre-medico-psychologique-nontron-24 | rue du 19 Mars 1962, 24300 Nontron | la carte n'affiche pas cette structure | 2026-12-17
-lieux | unite-territoriale-du-departement-nontron-24 | Allée des Champs, 24300 Nontron | la carte indique une autre structure | 2026-12-17
 lieux | restos-du-coeur-nontron-24 |  | la carte indique une autre commune | 2026-12-17
 employeurs | lea-et-leo-dordogne | Coulounieix-Chamiers: | la carte indique une autre structure | 2026-12-17
 employeurs | msa-dordogne-lot | Coulounieix-Chamiers:24000 Coulounieix-Chamiers | la carte indique une autre commune | 2026-12-17
@@ -1105,18 +914,8 @@ employeurs | gw-gros-uvre-coulounieix-chamiers | Coulounieix-Chamiers:Lieu Dit P
 employeurs | paprec-crv24 | Coulounieix-Chamiers:La Rampinsolle, 24660 Coulounieix-Chamiers | doublon de la fiche du même établissement | 2026-12-17
 employeurs | jcd-coulounieix-chamiers | Coulounieix-Chamiers:Route de la Rampinsolle, 24660 Coulounieix-Chamiers | la carte indique une autre enseigne | 2026-12-17
 lieux | inae-afac-24 |  | doublon de la fiche de l'Association Formation Avenir Conseil 24 | 2026-12-17
-lieux | geiq-agri-limousin-perigord-dordogne-24 | Avenue Churchill, BP 38, 24660 Coulounieix-Chamiers | la carte indique une autre commune | 2026-12-17
-lieux | info-jeunes-coulounieix-chamiers-24 | Centre social Saint-Exupéry 2 avenue du Maréchal-de-Lattre-de-Tassigny 24660 Coulounieix-Chamiers | la carte n'affiche pas cette structure | 2026-12-17
-lieux | point-info-famille-coulounieix-chamiers-24 | 2 avenue Delattre de Tassigny 24660 Coulounieix-Chamiers | la carte n'affiche pas cette structure | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-coulounieix-chamiers-24 | 60 ter Avenue du Général-de-Gaulle Centre médico-social 24660 Coulounieix-Chamiers | la carte n'affiche pas cette structure | 2026-12-17
-lieux | centre-communal-d-action-sociale-coulounieix-chamiers-24 | Avenue du Général de Gaulle 24660 Coulounieix-Chamiers | la carte indique une autre commune | 2026-12-17
-lieux | service-remplacement-dordogne-24 | Boulevard des Saveurs, Créavallée Nord, CS 10250, 24060 Périgueux Cedex 09 | la carte indique une autre structure | 2026-12-17
 lieux | fdsea-service-employeurs-dordogne-24 |  | la carte indique une autre structure | 2026-12-17
-lieux | france-services-coulounieix-chamiers-24 | Centre social Saint-Exupéry 2 Avenue de Marechal de Lattre de Tassigny 24660 Coulounieix-Chamiers | la carte indique une autre structure | 2026-12-17
-lieux | centre-de-ressources-et-d-information-des-benevoles-crib-profession-sp-24 | 44 rue du Sergent-Bonnelie, 24000 Périgueux | la carte indique une autre commune | 2026-12-17
 lieux | adefa-dordogne-24 | Boulevard des Saveurs, 24660 Coulounieix-Chamiers | doublon de la fiche ANEFA Dordogne | 2026-12-17
-lieux | des-jantes-et-des-gens-coulounieix-chamiers-24 | Sîlot, 68 bis avenue de Lattre de Tassigny, 24660 Coulounieix-Chamiers | la carte indique une autre commune | 2026-12-17
-lieux | ecole-des-parents-et-des-educateurs-dordogne-coulounieix-chamiers-24 | Rue Pierre Brossolette, 24660 Coulounieix-Chamiers | la carte n'affiche pas cette structure | 2026-12-17
 employeurs | e-leclerc | Ribérac:1 Rue Georges Trijoulet | doublon de la fiche du même magasin | 2026-12-17
 employeurs | la-perigourdine | Ribérac:ZA de la Gare | la carte n'affiche pas d'adresse précise | 2026-12-17
 employeurs | terres-du-perigord | Ribérac: | la carte indique une autre entité | 2026-12-17
@@ -1128,18 +927,11 @@ employeurs | glad-sport-riberac | Ribérac:Rue André Cheminade, 24600 Ribérac 
 employeurs | esprit-com-riberac | Ribérac:Centre Commercial Leclerc les Chaumes, 24600 Ribérac | la carte n'affiche pas cette enseigne | 2026-12-17
 employeurs | tip-top-riberac | Ribérac:36 Av Guy de Larigaudie Lieu Dit la Fo, 24600 Ribérac | la carte indique une autre enseigne | 2026-12-17
 employeurs | l-c-f-riberac | Ribérac:Lieu Dit Grand Grolaud Nord, 24600 Ribérac | la carte indique une autre enseigne | 2026-12-17
-lieux | cio-riberac-24 | Collège, Cité scolaire, bâtiment A, rue Couleau, 24600 Ribérac | la carte n'affiche pas cette structure | 2026-12-17
-lieux | france-services-riberac-24 | 3 rue Amiral Augey Dufresse 24600 Ribérac | la carte n'affiche pas cette structure | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-riberac-24 | Les Chaumes Est Pôle personnes âgées 24600 Ribérac | la carte indique une autre structure | 2026-12-17
-lieux | point-justice-riberac-24 | France services, 3 rue Amiral Augey Dufraisse, 24600 Ribérac | la carte n'affiche pas cette structure | 2026-12-17
 lieux | unite-territoriale-du-departement-riberac-24 | Place des Érables, 24600 Ribérac | doublon de la fiche Maison du département | 2026-12-17
 employeurs | terres-du-perigord | Saint-Astier: | la carte indique une autre commune | 2026-12-17
 employeurs | saint-astier-distribution-saint-astier | Saint-Astier:Ld Puyhonin, 24110 Saint-Astier | doublon de la fiche E.Leclerc | 2026-12-17
 employeurs | d-installations-techniques-et-electriques-du-batiment-saint | Saint-Astier:Za Astier Val’ 4 Avenue Gabrielle Chanel, 24110 Saint-Astier | la carte indique une autre enseigne | 2026-12-17
 employeurs | bcp-75-saint-astier | Saint-Astier:1 Place de la République, 24110 Saint-Astier | la carte n'affiche pas cette enseigne | 2026-12-17
-lieux | communaute-de-communes-isle-vern-salembre-en-perigord-24 | Le Bateau 43 rue Victor-Hugo 24110 Saint-Astier | la carte n'affiche ni adresse ni numéro | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-saint-astier-24 | Gimel Centre médico-social 24110 Saint-Astier | la carte n'affiche pas cette structure | 2026-12-17
-lieux | point-justice-saint-astier-24 | Mairie de Saint-Astier, 2 avenue Jules Ferry, 24110 Saint-Astier | la carte n'affiche pas cette structure | 2026-12-17
 lieux | aida24-la-caravane-solidaire-24 |  | la carte n'affiche pas cette structure | 2026-12-17
 employeurs | carrefour-market | Brantôme en Périgord:Avenue du 8 Mai 1945 | doublon de la fiche du même magasin | 2026-12-17
 employeurs | moulin-du-roc | Brantôme en Périgord:1 Promenade des Lavandières, Champagnac-de-Bélair | la carte indique une autre commune | 2026-12-17
@@ -1155,9 +947,6 @@ employeurs | un-deux-trois-brantome-en-perigord | Brantôme en Périgord:35 Av d
 lieux | inae-anett-soleil-24 |  | la carte indique une autre commune | 2026-12-17
 lieux | inae-alaije-24 |  | doublon de la fiche ALAIJE | 2026-12-17
 lieux | inae-le-tricycle-enchante-24 |  | la carte n'affiche pas d'adresse précise | 2026-12-17
-lieux | centre-communal-d-action-sociale-brantome-en-perigord-24 | Boulevard Charlemagne 24310 Brantôme en Périgord | la carte indique une autre structure | 2026-12-17
-lieux | france-services-brantome-en-perigord-24 | 14 place du Champ de Foire 24310 Brantôme en Périgord | la carte n'affiche pas cette structure | 2026-12-17
-lieux | point-justice-brantome-en-perigord-24 | place du champs de foire 24310 BRANTÔME EN PÉRIGORD | la carte n'affiche pas cette structure | 2026-12-17
 employeurs | leroy-merlin-dordogne | Chancelade:Les Gabarres Chemin du Pretre | doublon de la fiche du même magasin | 2026-12-17
 employeurs | noz-dordogne | Chancelade:Parc d'Activite Economique Peri-Ouest les Gabares | doublon de la fiche du même magasin | 2026-12-17
 employeurs | le-primeur-de-chancelade-chancelade | Chancelade:2 Chemin du Prêtre, 24650 Chancelade | la carte indique une autre enseigne | 2026-12-17
@@ -1175,16 +964,11 @@ employeurs | la-maison-du-piano-sanilhac | Sanilhac:70 Crs Saint Georges, 24380 
 employeurs | appliq-elec-sanilhac | Sanilhac:La Chabaudie Nord, 24380 Sanilhac | la carte n'affiche pas cette enseigne | 2026-12-17
 employeurs | super-u-dordogne | Sanilhac:120 Allée des Metairies - Espace Couture - | doublon de la fiche du même magasin | 2026-12-17
 employeurs | au-tour-des-traditions | Sanilhac:Espace Couture, 24660 | doublon de la fiche du même commerce | 2026-12-17
-lieux | centre-communal-d-action-sociale-sanilhac-24 | 2 Rue de la Mairie 24660 Sanilhac | la carte indique une autre commune | 2026-12-17
 employeurs | brico-depot-dordogne | Creysse:Parc d'Activites de Saint Lizier Avenue de la Roque | la carte indique une autre commune | 2026-12-17
-lieux | point-d-information-local-creysse-24 | Centre Médico-social 12 Grande Rue 24100 Creysse | la carte indique une autre adresse, à reprendre | 2026-12-17
-lieux | centre-communal-d-action-sociale-creysse-24 | 4 Impasse Bella Riva 24100 Creysse | la carte n'affiche pas cette structure | 2026-12-17
 employeurs | ivan-tout-neuvic | Neuvic:14 Rue du Villageou, 24190 Neuvic | doublon de la fiche Centrakor, même magasin | 2026-12-17
 employeurs | hotellerie-du-chateau-de-neuvic-neuvic | Neuvic:Château de Neuvic, 24190 Neuvic | la carte indique une autre enseigne | 2026-12-17
 employeurs | sna-peinture24-neuvic | Neuvic:60 Avenue de Bordeaux, 24190 Neuvic | la carte n'affiche pas cette enseigne | 2026-12-17
 employeurs | association-neuvicoise-d-animation-de-coordination-et-d-entr | Neuvic:67 Avenue Général de Gaulle, 24190 Neuvic | la carte n'affiche pas cette structure | 2026-12-17
-lieux | anace-neuvic-24 | Rue Arnaud Yvan Delaporte, 24190 Neuvic | la carte signale une fermeture définitive | 2026-12-17
-lieux | centre-intercommunal-d-action-sociale-de-la-communaute-de-communes-d-i-24 | 8 Rue du Villageou, 24190 Neuvic | la carte indique une autre adresse, à reprendre | 2026-12-17
 employeurs | les-equilibristes-prigonrieux | Prigonrieux:31 Impasse de Coucombre, 24130 Prigonrieux | la carte indique une autre enseigne | 2026-12-17
 employeurs | latmic-prigonrieux | Prigonrieux:15 Rue Jules Ferry, 24130 Prigonrieux | la carte signale une fermeture définitive | 2026-12-17
 employeurs | le-cornet-americain-prigonrieux | Prigonrieux:Za de Blanzac, 24130 Prigonrieux | la carte signale une fermeture définitive | 2026-12-17
@@ -1195,109 +979,60 @@ employeurs | precisium-prigonrieux | Prigonrieux:1 Chemin du Guel, 24130 Prigonr
 employeurs | jsd-atelier-prigonrieux | Prigonrieux:2 Rte de Bourdil Za Blanzac, 24130 Prigonrieux | doublon de la fiche JSD Automobiles, même établissement | 2026-12-17
 employeurs | la-perigourdine | Thiviers:Avenue de Verdun | la carte indique une autre commune | 2026-12-17
 employeurs | terres-du-perigord | Thiviers: | la carte indique une autre commune | 2026-12-17
-lieux | point-justice-thiviers-24 | France services, rue Henri Saumande, 24800 Thiviers | la carte indique une autre structure | 2026-12-17
 employeurs | delpit-dylan-montignac-lascaux | Montignac-Lascaux:8 Avenue de la Gare, 24290 Montignac-Lascaux | fiche au nom d'une personne, à reprendre sous un nom d'entreprise | 2026-12-17
-lieux | info-jeunes-montignac-vallee-de-l-homme-24 | Place Yvon-Delbos 24290 Montignac | la carte indique une autre structure | 2026-12-17
-lieux | france-services-montignac-24 | Mairie Place Yvon-Delbos 24290 Montignac-Lascaux | la carte indique une autre structure | 2026-12-17
-lieux | centre-intercommunal-d-action-sociale-vallee-de-l-homme-cias-montignac-24 | 1 Place des Omnibus, 24290 Montignac-Lascaux | la carte indique une autre commune | 2026-12-17
-lieux | centre-communal-d-action-sociale-mussidan-24 | Place Victor Hugo 24400 Mussidan | la carte signale une fermeture définitive | 2026-12-17
 employeurs | gamm-vert-perigourdine | Lalinde: | la carte indique une autre enseigne | 2026-12-17
-lieux | france-services-lalinde-24 | Communauté de communes Bastides Dordogne Périgord 36 boulevard de Stalingrad 24150 Lalinde | la carte indique une autre commune | 2026-12-17
 employeurs | gamm-vert-perigourdine | Le Bugue: | doublon : la carte renvoie au magasin Bricomarché | 2026-12-17
 employeurs | orpi | Le Bugue: | la carte indique une autre commune | 2026-12-17
-lieux | france-services-le-bugue-24 | 3 place du 19 mars 1962 24260 Le Bugue | la carte indique une autre commune | 2026-12-17
 employeurs | ambulances-reunies | Champcevinel: | doublon de la fiche du même établissement | 2026-12-17
 employeurs | burger-king | Champcevinel:5 Rue du 19 Mars 1962, 24750 Champcevinel | la carte indique une autre commune | 2026-12-17
 employeurs | jdr-jardinage-24-champcevinel | Champcevinel:75 Rue de Paris, 24750 Champcevinel | la carte indique une autre enseigne | 2026-12-17
 employeurs | decor-enduit-24-champcevinel | Champcevinel:7 Allée de Majoulet, 24750 Champcevinel | la carte indique une autre enseigne | 2026-12-17
 employeurs | armand-menuiserie-agencement-champcevinel | Champcevinel:69 Rue des Gravettes, 24750 Champcevinel | la carte indique une autre enseigne | 2026-12-17
 employeurs | bonis-energies-champcevinel | Champcevinel:Les Granges de Cap Blanc 566 Route d’Agonac, 24750 Champcevinel | doublon de la fiche du même établissement | 2026-12-17
-lieux | centre-communal-d-action-sociale-champcevinel-24 | 8 Place de l’Abbé Boisseuil 24750 Champcevinel | la carte indique une autre commune | 2026-12-17
 employeurs | l-oie-des-pruneaux-bassillac-et-auberoche | Bassillac et Auberoche:165 Che du Lac Bernard, 24330 Bassillac et Auberoche | la carte indique une autre commune | 2026-12-17
 employeurs | rdjc-bassillac-et-auberoche | Bassillac et Auberoche:Le Change 65 Pl Eugene le Roy, 24330 Bassillac et Auberoche | la carte signale une fermeture temporaire et une autre enseigne | 2026-12-17
 employeurs | stema-platrerie-bassillac-et-auberoche | Bassillac et Auberoche:Les Ardaillers, 24330 Bassillac et Auberoche | la carte indique une autre commune | 2026-12-17
 employeurs | com-neuve-bassillac-et-auberoche | Bassillac et Auberoche:Le Change, 1020 Route de l'Hauterie, 24330 Bassillac et Auberoche | la carte indique une autre commune | 2026-12-17
-lieux | centre-communal-d-action-sociale-ccas-bassillac-et-auberoche-24 | 750 Avenue François Mitterrand, 24330 Bassillac et Auberoche | la carte indique une autre commune | 2026-12-17
 employeurs | la-perigourdine | Vergt:Rue du Moulin de Ripaille (Les Briconautes) | la carte signale une fermeture définitive | 2026-12-17
 lieux | asppi-vergt-24 |  | la carte n'indique pas d'adresse précise | 2026-12-17
-lieux | france-services-vergt-24 | Mairie 3 place Charles-Mangold 24380 Vergt | la carte indique une autre structure | 2026-12-17
-lieux | centre-communal-d-action-sociale-vergt-24 | 3 Place Charles Mangold 24380 Vergt | la carte indique une autre adresse, à reprendre | 2026-12-17
-lieux | point-justice-vergt-24 | France Services et mairie, 3 place Charles Mongold, 24380 Vergt | la carte indique une autre structure | 2026-12-17
 employeurs | taxis-david-lacombe-menesplet | Ménesplet:1 Rue des Bernagauds, 24700 Ménesplet | fiche au nom d'une personne, à reprendre sous un nom d'entreprise | 2026-12-17
 employeurs | favretto-horticulteur-menesplet | Ménesplet:Le Barail, 24700 Ménesplet | fiche au nom d'une personne, à reprendre sous un nom d'entreprise | 2026-12-17
 employeurs | sasu-alexandre-gros-electricite-menesplet | Ménesplet:3 Impasse des Vignes, 24700 Ménesplet | fiche au nom d'une personne, à reprendre sous un nom d'entreprise | 2026-12-17
 employeurs | chaumel-carreleur-menesplet | Ménesplet:La Lande, 24700 Ménesplet | fiche au nom d'une personne, à reprendre sous un nom d'entreprise | 2026-12-17
 employeurs | boulangerie-patisserie-de-menesplet-menesplet | Ménesplet:1 Rue des Bathanettes, 24700 Ménesplet | la carte indique une autre enseigne et une autre adresse | 2026-12-17
 employeurs | chateau-de-hautefort | Hautefort: | la carte signale une fermeture temporaire | 2026-12-17
-lieux | france-services-hautefort-24 | Mairie de Hautefort 200 avenue Sylvain-Floirat 24390 Hautefort | la carte indique une autre commune | 2026-12-17
-lieux | point-d-information-local-dedie-aux-personnes-agees-hautefort-24 | Maison des Services Publics rue Sylvain Floirat 24390 Hautefort | la carte indique une autre adresse, à reprendre | 2026-12-17
-lieux | centre-communal-d-action-sociale-hautefort-24 | Route des Clauds 24390 Hautefort | la carte n'affiche pas cette structure | 2026-12-17
-lieux | centre-de-protection-maternelle-et-infantile-pmi-hautefort-24 | 210 rue Sylvain-Floirat 24390 Hautefort | la carte n'affiche pas cette structure | 2026-12-17
-lieux | point-justice-hautefort-24 | Centre social et culturel Passerelle, 5 place Montaigne, 24390 Hautefort | la carte indique une autre commune | 2026-12-17
 employeurs | les-briconautes-dordogne | Saint-Médard-de-Mussidan:Zone Industrielle les Mauries | doublon de la fiche du même magasin | 2026-12-17
 employeurs | aldi | La Roche-Chalais:52 Avenue d'Aquitaine | la carte n'indique pas d'adresse précise | 2026-12-17
-lieux | france-services-saint-cyprien-24 | Maison des Communes et des Services au Public Avenue de Sarlat 24220 Saint-Cyprien | la carte indique une autre commune | 2026-12-17
-lieux | france-services-saint-cyprien-creation-24 | 16 avenue de la gare 24220 Saint-Cyprien | la carte n'affiche pas cette structure | 2026-12-17
-lieux | info-jeunes-eymet-24 | Porte Sud-Périgord 23 avenue de la Bastide 24500 Eymet | la carte n'affiche pas cette structure | 2026-12-17
-lieux | centre-communal-d-action-sociale-excideuil-24 | Rue Auguste Grandcoing 24160 Excideuil | la carte indique une autre structure à cette adresse | 2026-12-17
 employeurs | sarl-lautrette-celerier-montpon-menesterol | Saint-Martial-d'Artenset:508 Impasse de La Borie Basse, 24700 Saint-Martial-d'Artenset | la carte indique une autre commune | 2026-12-17
 employeurs | instal-poele-24-saint-martial-d-artenset | Saint-Martial-d'Artenset:110 A Fontaine du Burou, 24700 Saint-Martial-d'Artenset | la carte n'indique pas d'adresse précise | 2026-12-17
-lieux | centre-communal-d-action-sociale-tocane-saint-apre-24 | 1 Boulevard Charles ROBY 24350 Tocane-Saint-Apre | la carte indique une autre adresse, à reprendre | 2026-12-17
-lieux | etablissement-et-service-d-aide-par-le-travail-osea-tocane-saint-apre-24 | Zone Artisanale les Jarissoux, 24350 Tocane Saint Apre | la carte indique une autre commune | 2026-12-17
-lieux | france-services-belves-24 | 456 avenue du Lieutenant Giffault 24170 Pays-de-Belvès | la carte n'affiche pas cette structure à cette adresse | 2026-12-17
-lieux | point-info-famille-belves-24 | Maison france services Pôle social de Belves 456 avenue du lieutenant-Jiffault 24170 Pays de Belvès | la carte n'affiche pas cette structure à cette adresse | 2026-12-17
-lieux | france-services-belves-creation-24 | Pôle social, 456 avenue du Lieutenant-Giffault, 24170 Pays de Belvès | la carte n'affiche pas cette structure à cette adresse | 2026-12-17
-lieux | point-justice-belves-24 | Pôle social, 456 avenue du Lieutenant-Giffault, 24170 Pays de Belvès | la carte n'affiche pas cette structure à cette adresse | 2026-12-17
 employeurs | ccm-comte-audiberti-sigoules-et-flaugeac | Sigoulès-et-Flaugeac:Zae Lieudit Roc de la Peyre, 24240 Sigoulès-et-Flaugeac | la carte n'indique pas d'adresse précise | 2026-12-17
 lieux | inae-passerelle-vezere-haut-perigord-noir-24 |  | doublon de la fiche du même centre social | 2026-12-17
-lieux | france-services-thenon-24 | Antenne de Thenon 21 avenue de la IV république 24210 Thenon | la carte n'affiche pas cette structure | 2026-12-17
-lieux | point-justice-thenon-24 | Logis de l'Enclos, 1er étage, 15 place Marquis Jacques François, 24210 Thenon | la carte indique une autre commune | 2026-12-17
 employeurs | e-leclerc | Port-Sainte-Foy-et-Ponchapt:113 Avenue de Bordeaux | la carte indique une autre enseigne à cette adresse | 2026-12-17
 employeurs | logis-hotels-dordogne | Les Eyzies: | la fiche n'a pas d'adresse précise et la carte indique un autre établissement | 2026-12-17
 employeurs | perigord-bois-energie | Saint-Laurent-des-Hommes:ZA Les Mauries | la carte indique une autre commune | 2026-12-17
-lieux | centre-communal-d-action-sociale-salignac-eyvigues-24 | Place de la Mairie 24590 Salignac-Eyvigues | la carte indique une autre commune | 2026-12-17
 employeurs | carrefour | La Force:Lieu-dit les Alains Ouest | doublon de la fiche du même magasin | 2026-12-17
 employeurs | christophe-barriere-monpazier | Monpazier:1 Chemin de la Poterne, 24540 Monpazier | fiche au nom d'une personne, à reprendre sous un nom d'entreprise | 2026-12-17
-lieux | france-services-monpazier-24 | Bureau de poste 7 place du Foirail Nord 24540 Monpazier | la carte n'affiche pas cette structure | 2026-12-17
 lieux | point-justice-monpazier-24 |  | la carte n'affiche pas cette structure | 2026-12-17
 employeurs | e-leclerc | Castelnaud-la-Chapelle:63 Place des Gabarriers | la carte indique une autre commune | 2026-12-17
-lieux | point-justice-saint-aulaye-24 | France Services, rue du Docteur Lacroix, 24410 Saint-Aulaye-Puymangou | la carte n'affiche pas cette structure à cette adresse | 2026-12-17
-lieux | centre-communal-d-action-sociale-chateau-l-eveque-24 | 1 Rue d'Angoulême 24460 Château-l'Évêque | la carte n'indique pas d'adresse précise et un autre numéro | 2026-12-17
-lieux | france-services-saint-pardoux-la-riviere-24 | Bureau de poste 34 rue du Puy de la Barre 24470 Saint-Pardoux-la-Rivière | la carte indique une autre commune | 2026-12-17
 employeurs | st-michel-champagnac | Champagnac-de-Belair:24530 Champagnac-de-Belair | la carte n'indique ni adresse ni numéro | 2026-12-17
-lieux | france-services-mareuil-24 | Bureau de poste Boulevard Bouteiller 24340 Mareuil | la carte indique une autre commune | 2026-12-17
-lieux | france-services-coursac-24 | 1 place de la Mairie 24430 Coursac | la carte n'affiche pas cette structure | 2026-12-18
-lieux | centre-communal-d-action-sociale-coursac-24 | 1 Place de la Mairie 24430 Coursac | la carte indique une autre commune | 2026-12-18
 employeurs | super-u-dordogne | Saint-Martial-d'Albarède:2 Impasse du Commerce | doublon de la fiche du même magasin | 2026-12-18
 employeurs | superjet | Saint-Martial-d'Albarède:lieu-dit le Mayne 10 Avenue de la Résistance, 24160 Saint-Martial-d'Albarède | la carte n'affiche pas cette structure | 2026-12-18
 employeurs | logis-hotels-dordogne | Castels et Bézenac: | la fiche n'a pas d'adresse précise | 2026-12-18
-lieux | centre-communal-d-action-sociale-la-douze-24 | 50 Passage des Citoyens 24330 La Douze | la carte indique une autre commune | 2026-12-18
 employeurs | stephane-rapnouil-antonne-et-trigonant | Antonne-et-Trigonant:Le Chaussier Sud 37 Route de Limoges, 24420 Antonne-et-Trigonant | fiche au nom d'une personne, à reprendre sous un nom d'entreprise | 2026-12-18
 employeurs | colisee | Val de Louyre et Caudeau:5 Rue de Lostanges, Les Jardins des Hauts de Sainte-Alvère | doublon de la fiche du même établissement | 2026-12-18
 employeurs | carrefour | Lanouaille:Lieu-dit Laplanche | doublon de la fiche du même magasin | 2026-12-18
-lieux | france-services-lanouaille-24 | Bureau de poste 9 place de la Fontaine Bugeaud 24270 Lanouaille | la carte n'affiche pas cette structure | 2026-12-18
 employeurs | grotte-de-rouffignac | Rouffignac-Saint-Cernin-de-Reilhac: | marquée temporairement fermée sur la carte | 2026-12-18
 employeurs | nicolas-rouffignac-saint-cernin-de-reilhac | Rouffignac-Saint-Cernin-de-Reilhac:160 All des Farges, 24580 Rouffignac-Saint-Cernin-de-Reilhac | fiche au nom d'une personne, à reprendre sous un nom d'entreprise | 2026-12-18
-lieux | point-justice-saint-medard-dexcideuil-24 | Espace Colibri, 22 rue du Forum, 24160 Saint-Médard-d'Excideuil | la carte indique une autre commune | 2026-12-18
 employeurs | bouthier-pascal-agonac | Agonac:64 Rue des Artisans, 24460 Agonac | fiche au nom d'une personne, à reprendre sous un nom d'entreprise | 2026-12-18
-lieux | centre-communal-d-action-sociale-agonac-24 | 4 Avenue de la Beauronne 24460 Agonac | la carte indique une autre commune | 2026-12-18
 lieux | inae-ai-service-24 |  | la carte indique une autre commune | 2026-12-18
 lieux | inae-c3i-24 |  | la carte indique une autre structure sans adresse précise | 2026-12-18
-lieux | france-services-villefranche-de-lonchat-24 | 58 route des Etangs 24610 Villefranche-de-Lonchat | la carte n'affiche pas cette structure | 2026-12-18
-lieux | centre-communal-d-action-sociale-villefranche-de-lonchat-24 | 58 Route des Etangs 24610 Villefranche-de-Lonchat | la carte indique une autre structure marquée définitivement fermée | 2026-12-18
 employeurs | logis-hotels-dordogne | Coly-Saint-Amand: | la fiche n'a pas d'adresse précise | 2026-12-18
 employeurs | logis-hotels-dordogne | Thonac: | la fiche n'a pas d'adresse précise | 2026-12-18
-lieux | parc-naturel-regional-perigord-limousin-24 | Maison du parc La Barde 555 route de l'Ancienne Filature 24450 La Coquille | la carte n'affiche pas cette structure | 2026-12-18
-lieux | centre-communal-d-action-sociale-le-pizou-24 | Place Sénateur Eymery 24700 Le Pizou | la carte n'affiche pas cette structure | 2026-12-18
 employeurs | carrefour | La Coquille:Avenue de Perigueux | doublon de la fiche du même magasin | 2026-12-18
 employeurs | carrefour | Vélines:Les Reaux | doublon de la fiche du même magasin | 2026-12-18
 employeurs | carrefour | Saint-Cyprien:Rue du Priolat | doublon de la fiche du même magasin | 2026-12-18
 employeurs | sgp-goudronnage-et-travaux-du-batiment-moulin-neuf | Moulin-Neuf:12 Rue Monge, 24700 Moulin-Neuf | la carte indique une autre enseigne à cette adresse | 2026-12-18
 employeurs | la-juvenie-payzac | Payzac:La Juvenie, 24270 Payzac | la carte n'affiche pas cette structure | 2026-12-18
-lieux | centre-communal-d-action-sociale-annesse-et-beaulieu-24 | 8 Rue du Colonel Gaucher 24430 Annesse-et-Beaulieu | la carte n'affiche pas cette structure | 2026-12-18
-lieux | centre-communal-d-action-sociale-fossemagne-24 | 1 Place Des Platanes 24210 Fossemagne | la carte n'affiche pas cette structure | 2026-12-18
-lieux | france-services-saint-martial-de-nabirat-domme-et-villefranche-du-perigord-24 | Maison des communes 21 rue Grande-Rue 24250 Saint-Martial-de-Nabirat | la carte n'affiche pas cette structure | 2026-12-18
-lieux | france-services-salagnac-24 | Mairie annexe de Clairvivre 205A Place Albert-Delsuc 24160 Salagnac | la carte n'affiche pas cette structure | 2026-12-18
 employeurs | homair-dordogne | Saint-Avit-de-Vialard:Camping Le Val d'Ussel | la carte indique une autre commune | 2026-12-18
 employeurs | yelloh-village-dordogne | Saint-Antoine-de-Breuilh:Camping Pomport Beach | la carte indique une autre commune | 2026-12-18
 employeurs | rebinguet-freres | Ginestet: | ni la fiche ni la carte n'indiquent d'adresse précise | 2026-12-18
@@ -1310,13 +1045,7 @@ employeurs | la-joie-de-vivre-lolme | Lolme:24540 Lolme | ni la fiche ni la cart
 employeurs | dmc-24-les-leches | Les Lèches:493 Rue Fontaine Courtaise, 24400 Les Lèches | la carte indique une autre enseigne à cette adresse | 2026-12-18
 employeurs | yannick-sedran-sourzac | Sourzac:Le Mas Petit Beaufort, 24400 Sourzac | fiche au nom d'une personne, à reprendre sous un nom d'entreprise | 2026-12-18
 lieux | inae-association-placements-exterieurs-et-services-24-apes-24 |  | la carte n'affiche pas cette structure | 2026-12-18
-lieux | point-justice-du-centre-de-detention-de-mauzac-24 | 24150 MAUZAC-ET-GRAND-CASTANG | la carte n'affiche pas cette structure | 2026-12-18
-lieux | centre-communal-d-action-sociale-boisse-24 | Le Bourg 24560 Boisse | la carte n'affiche pas l'adresse de cette structure | 2026-12-18
-lieux | centre-communal-d-action-sociale-monmarves-24 | 15 Route du Moulin 24560 Monmarvès | la carte n'affiche pas l'adresse de cette structure | 2026-12-18
-lieux | centre-communal-d-action-sociale-montagnac-d-auberoche-24 | 9 Place Jean Eugène Flageat 24210 Montagnac-d'Auberoche | la carte n'affiche pas l'adresse de cette structure | 2026-12-18
-lieux | centre-communal-d-action-sociale-saint-perdoux-24 | 160 route de sadillac 24560 Saint-Perdoux | la carte n'affiche pas l'adresse de cette structure | 2026-12-18
 lieux | point-justice-villefranche-du-perigord-24 |  | la carte n'affiche pas cette structure | 2026-12-18
 lieux | caf-dordogne |  | doublon de la fiche CAF de la Dordogne | 2026-12-18
-lieux | entraide-protestante-bergerac-24 | 3 rue des Récollets, 24100 Bergerac | introuvable sur la carte (seul le temple apparaît à cette adresse) | 2026-12-18
 lieux | association-des-cites-du-secours-catholique-caritas-24 |  | sans adresse, même organisme que la Cité Béthanie | 2026-12-18
 employeurs | le-cheverny-saint-junien | Saint-Junien:17 Avenue Henri Barbusse, 87200 Saint-Junien | même adresse que « Le 28 », établissement inscrit plus récemment au registre | 2026-12-19

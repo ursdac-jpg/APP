@@ -664,6 +664,8 @@ function mtAppliquerVerification(registre, lignes, texteAVerifier, textePoints) 
   return lignes.filter(function (f) {
     if (caches[mtCleAdresse(registre, f.id, '')]) { return false; }
     if (registre !== 'employeurs') {
+      // Une ligne qui précise l'adresse cache aussi la structure (28/12/2026) : elle ne doit pas rester à l'écran.
+      if (caches[mtCleAdresse(registre, f.id, f.adresse)]) { return false; }
       var p = points[mtCleAdresse(registre, f.id, f.adresse)];
       if (p) { f.pointCarte = p; }
       return true;

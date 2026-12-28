@@ -1,9 +1,11 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
-## 28/12/2026 : « Qui fait quoi » : des structures « à vérifier » restent montrées au public (À CORRIGER, décision de Denis attendue)
+## 28/12/2026 : « Qui fait quoi » : des structures « à vérifier » restent montrées au public (CORRIGÉ le 28/12/2026)
 Symptôme : 278 lignes de `a-verifier.txt` désignent une structure avec son adresse, et l’application la montre quand même (exemple : `aformac-bellac-87`).
 Cause : `mtAppliquerVerification` (`modules/mon-territoire/logique.js`) ne cache une structure que si la ligne a une adresse vide ; pour « lieux » l’adresse n’est jamais comparée (depuis le 16/12/2026). Le test ne couvre que le cas sans adresse.
 Règle : une règle de masquage écrite pour deux registres s’essaie sur les deux, avec les deux formes de ligne (avec et sans adresse), et se compte sur les vrais fichiers.
+
+- **Correction (28/12/2026)** : à la demande de Denis, les 278 fiches ont été contrôlées une à une avant tout masquage (annuaire de l’administration, annuaires des mairies, pages des réseaux, répertoire des entreprises). 7 restent cachées (6 doubles, 1 injoignable), 271 restent montrées. Une ligne avec adresse cache maintenant la structure (test ajouté). Détail : `docs/VERIFICATION_STRUCTURES_2026-12-28.md`.
 
 ## 27/12/2026 : « Comparer mes pistes » : la phrase sous « Continuer » restait en retard (corrigé)
 Symptôme : les pistes écrites, le bouton restait gris et la phrase demandait toujours de parler de ses pistes, au lieu de « Indiquez où vous en êtes en ce moment ».
