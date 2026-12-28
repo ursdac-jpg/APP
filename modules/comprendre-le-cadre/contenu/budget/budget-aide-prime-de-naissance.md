@@ -7,7 +7,7 @@ tags: [prime de naissance, grossesse, je suis enceinte, bébé, Paje, CAF, MSA]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-14
+verifie_le: 2026-12-28
 lexique:
   - terme: "Paje"
     definition: "prestation d’accueil du jeune enfant, l’ensemble des aides à la naissance"
@@ -19,6 +19,7 @@ ce_qui_change_souvent:
 chiffres:
   - "Prime à la naissance | 1 093,11 € | montant"
 revisions:
+  - "2026-12-28 : année des revenus précisée pour les demandes de 2027 (arrêté des plafonds du 18/12/2026 paru au Journal officiel du 24/12/2026)."
   - "2026-12 : fiche créée à partir de la page officielle, vérifiée le 01/04/2026."
 phrase_generale: "Une prime peut être versée pendant la grossesse pour préparer l’arrivée de l’enfant, selon les revenus. Son montant change : il se vérifie sur la page officielle ou auprès de la Caf."
 collecte: budget.collecte.md
@@ -37,7 +38,7 @@ Une prime versée pendant la grossesse pour préparer l’arrivée de l’enfant
 
 - Vous avez passé le premier examen de grossesse.
 - Vous avez déclaré la grossesse avant la fin du 3e mois.
-- Vos revenus de 2024 ne dépassent pas le plafond fixé pour votre foyer.
+- Vos revenus de l’avant-dernière année ne dépassent pas le plafond fixé pour votre foyer : ceux de 2024 pour une demande en 2026, ceux de 2025 en 2027.
 
 ## Comment ça se passe
 

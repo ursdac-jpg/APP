@@ -3285,6 +3285,58 @@
         ],
         "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
+    },
+    {
+      "id": "tour-20261228-121",
+      "titre": "À confirmer : demande d’ASPA (minimum vieillesse) en ligne",
+      "date": "2027-01-15",
+      "estimee": true,
+      "pourquoi": "Un site d’information (24/12) dit que la demande se fait en ligne ; la fiche Service-Public lue ne décrit que le formulaire papier",
+      "quoi": "Vérifier sur lassuranceretraite.fr si une personne seule peut demander l’ASPA en ligne, puis compléter la fiche ASPA.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Toutsurmesfinances (24/12/2026)",
+          "url": "https://www.toutsurmesfinances.com/actualites/a/retraite-la-demande-du-minimum-vieillesse-facilitee"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-28",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261228-122",
+      "titre": "À confirmer : taux du LEP et du Livret A au 1er février 2027",
+      "date": "2027-01-15",
+      "estimee": true,
+      "pourquoi": "Une hausse du LEP est prévue par la formule de calcul, pas encore décidée",
+      "quoi": "Lire l’annonce officielle des taux, mettre à jour les fiches et les chiffres concernés, ajouter une carte si le taux change.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "MoneyVox (28/12/2026)",
+          "url": "https://www.moneyvox.fr/votre-argent/actualites/111911/hausse-du-taux-du-lep-credit-immobilier-plus-cher-frais-bancaires-harmonises-les-3-infos-du-jour"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-28",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
     }
   ]
 }
