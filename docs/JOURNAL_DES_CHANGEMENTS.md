@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-28 | Alertes arnaques | Trois nouvelles alertes : faux dépanneur, faux agent à la porte, diplôme présenté comme reconnu | interne
 2026-12-28 | Droits et règles | Amendes en ligne coupées, site de Suez fermé, CSP jusqu’à 2028 en attente, nouvelle fiche sur les faux diplômes, titres-restaurant et péages mis à jour | interne
 2026-12-27 | Droits et règles | Six nouveautés (logement social 2027, pompe à chaleur, épargne retraite, « taxe attentat », examen du compte formation, absences des agents publics), deux fiches à jour et deux cartes corrigées. | interne
 2026-12-27 | Explorer les métiers et « Votre profil » | Les cartes de métier montrent deux ou trois boutons ; le reste est sous « En savoir plus », et ce qui est ouvert passe en bleu. | fait le 2026-12-27
