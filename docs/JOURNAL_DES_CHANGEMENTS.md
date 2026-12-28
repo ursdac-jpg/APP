@@ -15,7 +15,7 @@
 
 ## Journal
 2026-12-28 | Alertes arnaques | Deux nouvelles alertes : appel manqué ou faux opérateur, dépannage en urgence à prix très élevé. | interne
-2026-12-28 | Employeurs près de chez moi | Des employeurs ajoutés dans des communes de Dordogne et de Haute-Vienne qui n’en avaient aucun (66 pour commencer) | à condenser
+2026-12-28 | Employeurs près de chez moi | Des employeurs ajoutés dans des communes de Dordogne et de Haute-Vienne qui n’en avaient aucun (plus de 650 en tout) | fait le 2026-12-28
 2026-12-28 | comprendre-le-cadre | Passage de toutes les sources de nouveautés : deux cartes ajoutées (droits sociaux du foyer, stationnement avant les passages piétons), année des revenus corrigée sur la prime à la naissance, deux alertes en attente (faux appel, serrurier). | interne
 2026-12-28 | Alertes arnaques | Nouvelle alerte sur la dépanneuse non appelée, avec un tri « Voiture » | interne
 2026-12-28 | Alertes arnaques | Trois nouvelles alertes : faux dépanneur, faux agent à la porte, diplôme présenté comme reconnu | interne
