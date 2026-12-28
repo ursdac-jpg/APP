@@ -783,7 +783,7 @@
     {
       "id": "csp-apres-2026-controle-fin-decembre",
       "titre": "CSP : second contrôle après l'arrêté d'agrément (fin décembre 2026)",
-      "date": "2026-12-29",
+      "date": "2027-01-05",
       "estimee": false,
       "pourquoi": "L'an dernier l'avenant a été signé le 25 novembre et agréé par arrêté le 24 décembre (publié au Journal officiel le 28 décembre). Au 12/12/2026, aucune prolongation n'est publiée : le contrôle du 15/12 donnera probablement « rien », la réponse sûre n'arrive qu'après le 24/12.",
       "quoi": "Le CSP est-il prolongé en 2027 (avenant, arrêté d'agrément, nouvelle date) ? Marche à suivre et textes prêts : docs/PREPARATION_VEILLE_CSP_2026-12-12.md. Si rien n'est publié, mettre la phrase « aucune prolongation n'avait été publiée à la date de la dernière vérification ».",
@@ -3048,7 +3048,7 @@
           "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1637"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-28",
       "creee_le": "2026-12-26",
       "miseAJour": {
         "module": "Comprendre le cadre",
@@ -3206,6 +3206,58 @@
           "Alertes arnaques"
         ],
         "nouveaute": "Aucune ligne : un contrôle de lien ne change pas l’application."
+      }
+    },
+    {
+      "id": "tour-20261228-118",
+      "titre": "À confirmer : amendes.gouv.fr rétabli, et un délai accordé pour payer ?",
+      "date": "2027-01-04",
+      "estimee": false,
+      "pourquoi": "Site suspendu depuis le 24/12/2026, aucune date de retour annoncée au 28/12",
+      "quoi": "Voir si le site de paiement des amendes a rouvert et si un report a été annoncé ; corriger ou retirer la carte « Amendes : le paiement en ligne est coupé ».",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.amendes.gouv.fr/"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-28",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261228-119",
+      "titre": "À confirmer : Suez, site rétabli et vol de données ?",
+      "date": "2027-01-08",
+      "estimee": false,
+      "pourquoi": "Site suspendu après une cyberattaque, aucune fuite confirmée au 28/12",
+      "quoi": "Voir si le site « Tout sur mon eau » a rouvert et si Suez confirme un vol d’informations d’abonnés ; mettre à jour la carte, et proposer une alerte arnaque si des faux messages sont signalés.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.toutsurmoneau.fr/"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-28",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     }
   ]

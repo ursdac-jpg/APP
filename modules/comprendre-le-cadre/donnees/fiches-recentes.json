@@ -1,5 +1,26 @@
 [
  {
+  "id": "emploi-csp",
+  "rayon": "emploi",
+  "titre": "Le contrat de sécurisation professionnelle (CSP), comment ça marche ?",
+  "date": "2026-12-28",
+  "ajoutee": ""
+ },
+ {
+  "id": "emploi-titres-restaurant",
+  "rayon": "emploi",
+  "titre": "Les titres-restaurant : jusqu’à quand les utiliser",
+  "date": "2026-12-28",
+  "ajoutee": "2026-12-26"
+ },
+ {
+  "id": "former-verifier-un-diplome",
+  "rayon": "former",
+  "titre": "Bachelor, mastère : vérifier qu’un diplôme est vraiment reconnu",
+  "date": "2026-12-28",
+  "ajoutee": "2026-12-28"
+ },
+ {
   "id": "former-compte-personnel-de-formation",
   "rayon": "former",
   "titre": "Le compte personnel de formation (CPF) : comment ça marche ?",
@@ -17,13 +38,6 @@
   "id": "budget-sinistre-prevenir-son-assurance",
   "rayon": "budget",
   "titre": "Un sinistre chez vous : prévenir son assurance à temps",
-  "date": "2026-12-26",
-  "ajoutee": "2026-12-26"
- },
- {
-  "id": "emploi-titres-restaurant",
-  "rayon": "emploi",
-  "titre": "Les titres-restaurant : jusqu’à quand les utiliser",
   "date": "2026-12-26",
   "ajoutee": "2026-12-26"
  },
@@ -542,13 +556,6 @@
   "id": "emploi-contrats-de-l-insertion",
   "rayon": "emploi",
   "titre": "Les contrats de l'insertion : CDD d'insertion, parcours emploi compétences, CDD Tremplin",
-  "date": "2026-12-15",
-  "ajoutee": ""
- },
- {
-  "id": "emploi-csp",
-  "rayon": "emploi",
-  "titre": "Le contrat de sécurisation professionnelle (CSP), comment ça marche ?",
   "date": "2026-12-15",
   "ajoutee": ""
  },

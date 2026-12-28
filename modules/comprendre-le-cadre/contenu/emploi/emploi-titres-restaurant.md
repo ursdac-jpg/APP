@@ -10,12 +10,14 @@ frein: false
 verifie_le: 2026-12-26
 sources:
   - economie-titres-restaurant-salarie
+  - vie-publique-loi-titre-restaurant
 ce_qui_change_souvent:
   - "Les règles d’utilisation et ce que l’on peut acheter."
 revisions:
   - "2026-12 : 2026-12-26 : fiche créée d’après la page du ministère de l’Économie (mise à jour le 24/12/2026)"
-phrase_generale: "Les titres-restaurant d’une année s’utilisent jusqu’à fin février de l’année suivante. Ceux qui restent sur papier peuvent être échangés par l’employeur, dans un délai court."
-maj_resume: "2026-12-26 : Nouvelle fiche : jusqu’à quand utiliser les titres-restaurant de 2026."
+  - "2026-12 : 2026-12-28 : loi n° 2026-1238 du 23/12/2026 précisée (ce qui change en 2028), date de la loi corrigée, d’après Vie publique (24/12/2026), lue le 28/12/2026"
+phrase_generale: "Les titres-restaurant ont une durée d’utilisation limitée, et leurs règles changent. Vérifiez la date sur votre titre ou votre carte, et demandez à votre employeur."
+maj_resume: "2026-12-28 : À partir de 2028, les titres-restaurant pourront servir tous les jours, et les titres en papier disparaîtront."
 date_limite:
   - "2027-02-28 | Titres-restaurant de 2026 à dépenser | Ils s’utilisent jusqu’à fin février 2027. Les titres papier restants peuvent être échangés : rendez-les à votre employeur dans les 15 jours qui suivent."
 ---
@@ -31,7 +33,9 @@ Les titres périmés ne sont pas remboursés.
 
 ## Et aussi
 
-Une loi du 24 décembre 2026 permet de continuer à acheter avec ses titres des produits alimentaires qui ne se mangent pas tout de suite (pâtes, riz, huile, farine). Les titres ne s’utilisent pas les dimanches et jours fériés, sauf si vous travaillez ces jours-là et que votre employeur l’a fait noter.
+La loi du 23 décembre 2026 permet de continuer à acheter avec ses titres des produits alimentaires qui ne se mangent pas tout de suite (pâtes, riz, huile, farine). Pour l’instant, les titres ne s’utilisent pas les dimanches et jours fériés, sauf si vous travaillez ces jours-là et que votre employeur l’a fait noter.
+
+**À partir de 2028** : ils pourront servir **tous les jours**, les titres en papier ne seront plus donnés, et il y aura un montant maximum par jour différent au restaurant et au magasin.
 
 ## Où s'adresser
 

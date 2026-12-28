@@ -33,7 +33,7 @@ France Travail, France VAE, Transitions Pro, France compétences), consignée da
      404) : à réintégrer si une adresse vérifiable est retrouvée (matière dans
      `docs/NOTES_RESSOURCES_2026-09-08.md` § 4ter) ;
 
-## Les 15 fiches
+## Les 16 fiches
 
 | id | titre |
 |---|---|
@@ -52,6 +52,7 @@ France Travail, France VAE, Transitions Pro, France compétences), consignée da
 | `former-aide-fonds-social-formation` | Fonds social formation de la Région : suspendu pour le moment |
 | `former-aide-remuneration-stagiaire-formation-professionnelle` | Être rémunéré pendant une formation : le barème des stagiaires de la formation professionnelle |
 | `former-periode-de-reconversion` | La période de reconversion : changer de poste ou de métier avec l’accord de votre employeur (ajoutée le 2026-12-24) |
+| `former-verifier-un-diplome` | Bachelor, mastère : vérifier qu’un diplôme est vraiment reconnu |
 
 ## Reste à collecter (noté dans `former.collecte.md`)
 

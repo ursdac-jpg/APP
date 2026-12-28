@@ -1,5 +1,10 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 28/12/2026 : « Qui fait quoi » : des structures « à vérifier » restent montrées au public (À CORRIGER, décision de Denis attendue)
+Symptôme : 278 lignes de `a-verifier.txt` désignent une structure avec son adresse, et l’application la montre quand même (exemple : `aformac-bellac-87`).
+Cause : `mtAppliquerVerification` (`modules/mon-territoire/logique.js`) ne cache une structure que si la ligne a une adresse vide ; pour « lieux » l’adresse n’est jamais comparée (depuis le 16/12/2026). Le test ne couvre que le cas sans adresse.
+Règle : une règle de masquage écrite pour deux registres s’essaie sur les deux, avec les deux formes de ligne (avec et sans adresse), et se compte sur les vrais fichiers.
+
 ## 27/12/2026 : « Comparer mes pistes » : la phrase sous « Continuer » restait en retard (corrigé)
 Symptôme : les pistes écrites, le bouton restait gris et la phrase demandait toujours de parler de ses pistes, au lieu de « Indiquez où vous en êtes en ce moment ».
 Cause : pendant la frappe, seule l’info-bulle du bouton était mise à jour ; la phrase visible (`definirRaisonSuivantBarre`) ne l’était pas. Même oubli dans `majEtatBoutonRevelation`.
