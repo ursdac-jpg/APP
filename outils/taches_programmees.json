@@ -3259,6 +3259,32 @@
         ],
         "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
+    },
+    {
+      "id": "tour-20261228-120",
+      "titre": "À confirmer : nouveaux tarifs 2027 du dépannage sur autoroute",
+      "date": "2027-01-05",
+      "estimee": true,
+      "pourquoi": "L’alerte cite les tarifs 2026, qui changent d’habitude au 1er janvier",
+      "quoi": "Lire la fiche de la Répression des fraudes et mettre à jour les montants de l’alerte « Dépanneuse que vous n’avez pas appelée ».",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/vehicules-que-faire-en-cas-de-panne-sur-autoroute"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-28",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
     }
   ]
 }

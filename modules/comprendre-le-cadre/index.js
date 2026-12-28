@@ -135,7 +135,8 @@ var COMPRENDRE_LE_CADRE_THEMES_ARNAQUES = [
   { cle: 'aides', libelle: 'Aides et administrations', icone: 'bi-envelope' },
   { cle: 'argent', libelle: 'Banque', icone: 'bi-bank' },
   { cle: 'logement', libelle: 'Logement', icone: 'bi-house' },
-  { cle: 'telephone', libelle: 'Téléphone', icone: 'bi-telephone' }
+  { cle: 'telephone', libelle: 'Téléphone', icone: 'bi-telephone' },
+  { cle: 'route', libelle: 'Voiture', icone: 'bi-car-front' }
 ];
 var COMPRENDRE_LE_CADRE_ARNAQUES_MAX = 30;
 var COMPRENDRE_LE_CADRE_ARNAQUES_MOIS_MAX = 12;

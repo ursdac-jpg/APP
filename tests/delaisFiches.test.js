@@ -65,7 +65,7 @@ test('les alertes « a-valider » ne se montrent que sur l\'ordinateur de travai
   assert.strictEqual(M._comprendreLeCadreArnaquesAffichables(liste, '2026-12-26').length, 0);
   assert.strictEqual(M._comprendreLeCadreArnaquesAffichables(liste, '2026-12-26', true).length, 1);
   M._comprendreLeCadreParserArnaques(fs.readFileSync(ARNAQUES, 'utf8')).forEach((a) => {
-    assert.ok(['emploi', 'aides', 'argent', 'logement', 'telephone'].indexOf(a.theme) !== -1, a.id + ' : famille inconnue');
+    assert.ok(['emploi', 'aides', 'argent', 'logement', 'telephone', 'route'].indexOf(a.theme) !== -1, a.id + ' : famille inconnue');
     assert.ok(a.exemple, a.id + ' : message d\'exemple absent');
   });
 });
