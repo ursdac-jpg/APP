@@ -25,7 +25,7 @@
    - microcrédit : **8 000 €** max, **6 mois à 7 ans** ;
    - droit au compte : délais 1 jour ouvré / 3 jours ouvrés.
 
-## Les 43 fiches
+## Les 44 fiches
 
 | id | titre |
 |---|---|
@@ -72,6 +72,7 @@
 | `budget-aide-secours-catholique` | Le Secours catholique : accueil, écoute et aide (Dordogne et Haute-Vienne) |
 | `budget-aide-difficultes-de-paiement-impots` | Difficultés pour payer vos impôts : délai de paiement et remise gracieuse |
 | `budget-sinistre-prevenir-son-assurance` | Un sinistre chez vous : prévenir son assurance à temps (ajoutée le 2026-12-26) |
+| `budget-credit-refuse` | Crédit refusé : comprendre pourquoi et demander un nouvel examen (ajoutée le 2026-12-29) |
 
 ## Section « à qui s'adresser »
 

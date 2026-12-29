@@ -1,5 +1,5 @@
 // Où suivre ce qui se discute (consigne 853, 13/12/2026) : la liste montrée sous « En discussion » (page « Nouveautés », « Droits et règles »)
-// et relue par la tournée de Claude. Chaque adresse a été ouverte le 13/12/2026 (ajouts : les 14, 16 et 22 et 23/12/2026). La tournée les consulte toutes (consigne 869). Une seule source : ne pas recopier cette liste ailleurs.
+// et relue par la tournée de Claude. Chaque adresse a été ouverte le 13/12/2026 (ajouts : les 14, 16 et 22, 23 et 29/12/2026). La tournée les consulte toutes (consigne 869). Une seule source : ne pas recopier cette liste ailleurs.
 var SITES_DE_SUIVI = [
   { groupe: 'Les textes officiels', aide: 'Pour savoir où en est un texte : c’est là que la décision se prend.', sites: [
     { nom: 'Assemblée nationale', url: 'https://www.assemblee-nationale.fr/dyn/17/dossiers', quoi: 'Les dossiers des lois en cours.' },
@@ -38,6 +38,7 @@ var SITES_DE_SUIVI = [
   { groupe: 'Les contrôles et les études', sites: [
     { nom: 'Cour des comptes', url: 'https://www.ccomptes.fr/fr/publications', quoi: 'Comment l’argent public est dépensé.' },
     { nom: 'Défenseur des droits', url: 'https://www.defenseurdesdroits.fr/', quoi: 'Les droits mal appliqués, les alertes.' },
+    { nom: 'CNIL : vos informations personnelles', url: 'https://www.cnil.fr/fr/actualites', quoi: 'Fichiers, fuites de données et décisions prises par un logiciel.' },
     { nom: 'Dares', url: 'https://dares.travail-emploi.gouv.fr/', quoi: 'Les chiffres et études sur l’emploi.' },
     { nom: 'Drees', url: 'https://drees.solidarites-sante.gouv.fr/', quoi: 'Les chiffres sur la santé et les aides.' },
     { nom: 'Observatoire des inégalités', url: 'https://www.inegalites.fr/', quoi: 'Les écarts entre les personnes, expliqués.' },

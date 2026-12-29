@@ -38,6 +38,9 @@ sources:
   - "solidarites-colis-alimentaires | Ministère des Solidarités : les distributions de colis ou paniers alimentaires | https://solidarites.gouv.fr/les-distributions-de-colis-alimentaires-ou-paniers-alimentaires | 2026-11-05"
   - "solidarites-etude-epiceries-sociales | Ministère des Solidarités : étude qualitative sur les épiceries sociales | https://solidarites.gouv.fr/etude-qualitative-sur-les-epiceries-sociales | 2026-11-05"
   - "service-public-ass | Service Public : allocation de solidarité spécifique (ASS) | https://www.service-public.gouv.fr/particuliers/vosdroits/F12484 | 2026-11-07"
+  - "cnil-refus-de-credit | CNIL : le refus de crédit en questions | https://www.cnil.fr/fr/le-refus-de-credit-en-questions | 2026-12-29"
+  - "cnil-demandes-de-credit | CNIL : demandes de crédit, vos informations et vos droits | https://www.cnil.fr/fr/demandes-de-credit-comprendre-lutilisation-de-vos-donnees-et-vos-droits | 2026-12-29"
+  - "economie-reforme-credit-consommation | Ministère de l’Économie : la réforme du crédit à la consommation | https://www.economie.gouv.fr/daj/la-reforme-du-credit-la-consommation-entre-en-vigueur-le-20-novembre-2026 | 2026-12-29"
 structures:
   - "point-conseil-budget-annuaire | Points conseil budget : accompagnement budgétaire gratuit et confidentiel, aide au dossier de surendettement. Annuaire par territoire. | https://lannuaire.service-public.gouv.fr/navigation/pcb | 2026-09-04"
   - "mesquestionsdargent-pcb | Mes questions d'argent (Banque de France) : trouver un point conseil budget, information sur le budget et l'endettement | https://www.mesquestionsdargent.fr/ | 2026-09-04"

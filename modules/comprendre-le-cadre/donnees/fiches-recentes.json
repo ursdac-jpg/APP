@@ -1,5 +1,33 @@
 [
  {
+  "id": "budget-credit-refuse",
+  "rayon": "budget",
+  "titre": "Crédit refusé : comprendre pourquoi et demander un nouvel examen",
+  "date": "2026-12-29",
+  "ajoutee": "2026-12-29"
+ },
+ {
+  "id": "emploi-recrutement-ce-qu-on-peut-vous-demander",
+  "rayon": "emploi",
+  "titre": "Recrutement : ce qu’un employeur peut vous demander",
+  "date": "2026-12-29",
+  "ajoutee": "2026-12-29"
+ },
+ {
+  "id": "juridique-decision-prise-par-un-logiciel",
+  "rayon": "juridique",
+  "titre": "Un logiciel a-t-il décidé à votre place ?",
+  "date": "2026-12-29",
+  "ajoutee": "2026-12-29"
+ },
+ {
+  "id": "juridique-savoir-ce-qui-est-enregistre-sur-vous",
+  "rayon": "juridique",
+  "titre": "Savoir ce qui est enregistré sur vous, et le faire corriger",
+  "date": "2026-12-29",
+  "ajoutee": "2026-12-29"
+ },
+ {
   "id": "emploi-csp",
   "rayon": "emploi",
   "titre": "Le contrat de sécurisation professionnelle (CSP), comment ça marche ?",

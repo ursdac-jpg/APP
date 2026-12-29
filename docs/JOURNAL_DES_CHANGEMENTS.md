@@ -14,6 +14,8 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-29 | Comprendre le cadre | Quatre fiches ajoutées : décision prise par un logiciel, questions d’un employeur, crédit refusé, informations enregistrées sur vous | interne
+2026-12-29 | Nouveautés, Comprendre le cadre | La CNIL ajoutée aux sites suivis et au tableau des sources officielles (vos informations personnelles) | à condenser
 2026-12-29 | Employeurs près de chez moi, Qui fait quoi | Recherche de commune en tapant ses premières lettres ou son code postal | à condenser
 2026-12-29 | Employeurs près de chez moi | 27 maisons de retraite et établissements publics des départements voisins ajoutés | à condenser
 2026-12-29 | Employeurs près de chez moi | 42 employeurs ajoutés, dont des maisons de retraite publiques | à condenser

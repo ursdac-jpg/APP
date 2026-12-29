@@ -28,7 +28,7 @@ les 4 questions y figurent, plus 2 ajoutées.
    le 31 décembre 2024, non reconduit en 2025 (recoupé sur plusieurs sources) - présenté comme arrêté
    dans les fiches, jamais comme disponible.
 
-## Les 19 fiches
+## Les 23 fiches
 
 | id | titre |
 |---|---|
@@ -54,6 +54,7 @@ les 4 questions y figurent, plus 2 ajoutées.
 | `emploi-aide-reprise-apres-csp` | En CSP et vous reprenez un emploi : la prime ou le complément de salaire |
 | `emploi-aide-conges-evenements-familiaux` | Mariage, naissance, décès : les jours de congé auxquels vous avez droit |
 | `emploi-titres-restaurant` | Les titres-restaurant : jusqu’à quand les utiliser (ajoutée le 2026-12-26, à relire) |
+| `emploi-recrutement-ce-qu-on-peut-vous-demander` | Recrutement : ce qu’un employeur peut vous demander (ajoutée le 2026-12-29) |
 
 ## Section « à qui s'adresser »
 

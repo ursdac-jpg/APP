@@ -16,6 +16,11 @@ sources:
   - "caf-faire-une-reclamation | Réclamations, recours hiérarchiques et recours administratifs préalables obligatoires (RAPO) | https://www.service-public.gouv.fr/particuliers/vosdroits/F2474 | 2026-09-05"
   - "justice-fr-annuaires | Justice.fr : trouver un point-justice, un tribunal, une aide | https://www.justice.fr/ | 2026-09-04"
   - "legifrance-decret-2026-683-prudhommes | Légifrance : décret n° 2026-683, procédure prud'homale | https://www.legifrance.gouv.fr/jorf/id/JORFSCTA000054541160 | 2026-10-05"
+  - "cnil-decisions-automatisees | CNIL : quand une décision est prise par un logiciel (11 décembre 2026) | https://www.cnil.fr/fr/decisions-automatisees-quelles-regles | 2026-12-29"
+  - "cnil-intervention-humaine | CNIL : demander qu’une personne examine une décision automatique | https://www.cnil.fr/fr/vos-droits-lintervention-humaine-face-votre-profilage-ou-une-decision-automatisee | 2026-12-29"
+  - "cnil-droit-d-acces | CNIL : le droit d’accès aux informations sur vous | https://www.cnil.fr/fr/le-droit-dacces-connaitre-les-donnees-quun-organisme-detient-sur-vous | 2026-12-29"
+  - "cnil-vos-droits | CNIL : les droits pour maîtriser vos informations | https://www.cnil.fr/fr/mes-demarches/les-droits-pour-maitriser-vos-donnees-personnelles | 2026-12-29"
+  - "cnil-vos-droits-facile-a-lire | CNIL : vos droits en facile à lire et à comprendre | https://www.cnil.fr/fr/falc-quels-sont-vos-droits | 2026-12-29"
 structures:
 ---
 

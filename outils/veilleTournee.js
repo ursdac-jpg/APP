@@ -199,7 +199,7 @@ const SANS_PAGE = ['A.reponses', 'A.ecartes', 'A.taches', 'A.dates-fixes', 'A.ex
 function pageRequise(point) { return !point.sansSource && point.passage !== 'G' && SANS_PAGE.indexOf(point.id) === -1 && !/^C\./.test(point.id); }
 // Les sites d'actualité officiels à lire un par un (passage B).
 const ACTUALITES = [['Service-public', 'service-public'], ['ministère du Travail', 'travail-emploi.gouv.fr'], ['ministère de la Santé', 'sante.gouv.fr'], ['ministère du Logement', 'ecologie.gouv.fr|logement.gouv.fr'], ['ministère de l\'Intérieur', 'interieur.gouv.fr'],
-  ['France Travail', 'francetravail'], ['Caf', 'caf.fr'], ['Ameli', 'ameli.fr'], ['Urssaf', 'urssaf.fr'], ['Banque de France', 'banque-france.fr'], ['Commission de régulation de l\'énergie', 'cre.fr'], ['Sénat', 'senat.fr'], ['Assemblée nationale', 'assemblee-nationale.fr']];
+  ['France Travail', 'francetravail'], ['Caf', 'caf.fr'], ['Ameli', 'ameli.fr'], ['Urssaf', 'urssaf.fr'], ['Banque de France', 'banque-france.fr'], ['Commission de régulation de l\'énergie', 'cre.fr'], ['Sénat', 'senat.fr'], ['Assemblée nationale', 'assemblee-nationale.fr'], ['CNIL', 'cnil.fr']];
 function adresseNue(u) { return String(u || '').trim().replace(/#.*$/, '').replace(/\/+$/, ''); }
 function registreAdresses(racine) {
   const m = {};

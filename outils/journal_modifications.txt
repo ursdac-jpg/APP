@@ -7424,3 +7424,7 @@
 2026-12-28 20:36 | cadre | emploi-csp | modifiée | 2026-12-28 : accord signé le 24/11/2026 pour prolonger le CSP jusqu’au 31/12/2028 ajouté, d’après l’avis paru au Journal officiel du 16/12/2026, lu le 28/12/2026 ; validation de l’État pas encore publiée
 2026-12-28 20:36 | cadre | emploi-titres-restaurant | modifiée | 2026-12-28 : loi n° 2026-1238 du 23/12/2026 précisée (ce qui change en 2028), date de la loi corrigée, d’après Vie publique (24/12/2026), lue le 28/12/2026
 2026-12-28 20:36 | cadre | former-verifier-un-diplome | ajoutée | nouvelle fiche
+2026-12-29 20:08 | cadre | juridique-decision-prise-par-un-logiciel | ajoutée | nouvelle fiche
+2026-12-29 20:08 | cadre | emploi-recrutement-ce-qu-on-peut-vous-demander | ajoutée | nouvelle fiche
+2026-12-29 20:08 | cadre | budget-credit-refuse | ajoutée | nouvelle fiche
+2026-12-29 20:08 | cadre | juridique-savoir-ce-qui-est-enregistre-sur-vous | ajoutée | nouvelle fiche

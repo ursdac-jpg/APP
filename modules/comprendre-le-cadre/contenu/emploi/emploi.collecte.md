@@ -43,6 +43,9 @@ sources:
   - "service-public-ij-accident-travail-2027 | Service-Public : accident du travail, de nouvelles règles pour les indemnités journalières | https://www.service-public.gouv.fr/particuliers/actualites/A18969 | 2026-12-10"
   - "dreets-bilan-emplois-francs | DREETS Nouvelle-Aquitaine : bilan des emplois francs | https://nouvelle-aquitaine.dreets.gouv.fr/sites/nouvelle-aquitaine.dreets.gouv.fr/IMG/pdf/bilan_ef_150126.pdf | 2026-12-13"
   - "legifrance-decret-emplois-francs | Légifrance : décret 2019-1471, les emplois francs jusqu’au 31 décembre 2024 | https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039682979/ | 2026-12-13"
+  - "cnil-candidats-recrutement | CNIL : candidats, protéger ses informations pendant un recrutement | https://www.cnil.fr/fr/candidats-adoptez-les-4-bons-reflexes-pour-proteger-vos-informations-personnelles-lors-dun | 2026-12-29"
+  - "cnil-recrutement-petites-entreprises | CNIL : recrutement, les questions à se poser (petites entreprises) | https://www.cnil.fr/fr/recrutement-et-donnees-personnelles-dans-les-tpepme-cinq-questions-incontournables-se-poser | 2026-12-29"
+  - "service-public-methodes-de-recrutement | Service Public : les méthodes de recrutement autorisées | https://www.service-public.gouv.fr/particuliers/vosdroits/F1684 | 2026-12-29"
 structures:
   - "france-travail | France Travail : inscription, accompagnement, information sur les droits liés à un contrat et à sa fin | https://www.francetravail.fr/ | 2026-09-04"
   - "cdad-dordogne-points-justice | Points-justice et maisons de justice et du droit de la Dordogne : information juridique gratuite, dont le droit du travail | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/dordogne/c75765f2-d8f8-4224-ba57-d8a92c30ce4b | 2026-11-03"

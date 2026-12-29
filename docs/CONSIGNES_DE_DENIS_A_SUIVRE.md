@@ -2996,3 +2996,8 @@ STATUT : fait le 29/12/2026 (30 relevées, 27 ajoutées ; Monflanquin et Cancon 
 Sur la page d’un secteur, toutes les communes en boutons : un champ qui filtre à chaque lettre. Façon A retenue (maquette MAQUETTE_RECHERCHE_COMMUNE_2026-12-29.html).
 
 STATUT : fait le 29/12/2026 (au-delà de 12 communes, sur les quatre listes à boutons de communes). Mis en ligne le 29/12/2026.
+
+## Consigne 1200 (29/12/2026) : la CNIL, un article sur les décisions automatisées, des fiches et la veille
+Lire l’article de la CNIL du 11 décembre 2026, chercher d’autres articles utiles, proposer des fiches, citer la CNIL comme source et l’ajouter à la veille. Choix de Denis : « Les fiches 1 à 4 », puis « Elles me conviennent ».
+
+STATUT : fait le 29/12/2026 (CNIL ajoutée aux sources et à la veille ; quatre fiches écrites et acceptées par Denis). Pas encore mis en ligne.
