@@ -735,15 +735,54 @@ function _mtMemeCommune(a, b) { return mtNormaliser(a) === mtNormaliser(b); }
 function _mtToutVoir(choix) { return choix.indexOf('*') !== -1; }
 // Vrai si cette commune est l'une de celles choisies.
 function _mtDansChoix(nom, choix) { return choix.some(function (x) { return x !== '*' && _mtMemeCommune(x, nom); }); }
+// Au-delà de ce nombre de communes, un champ remplace le mur de boutons : ils apparaissent à mesure que la personne tape (maquette A validée le 29/12/2026).
+var MT_SEUIL_RECHERCHE_COMMUNE = 12;
+function _mtCodesPostaux(nom) {
+  var cle = mtNormaliser(nom), c = _mtCommunes().filter(function (x) { return x.cle === cle; })[0];
+  return (c && c.codesPostaux) || [];
+}
+// Ce que la saisie laisse voir : les communes qui commencent ainsi, plus celles déjà choisies ; et la phrase qui le dit.
+function _mtFiltrerCommunes(noms, choix, saisie) {
+  var montrees = {}, trouvees = 0;
+  noms.forEach(function (v) {
+    var ok = mtCommuneCorrespond(v, _mtCodesPostaux(v), saisie);
+    if (ok) { trouvees++; }
+    montrees[v] = ok || _mtDansChoix(v, choix);
+  });
+  var info = !mtNormaliser(saisie) ? '' : (trouvees ? trouvees + (trouvees > 1 ? ' communes trouvées' : ' commune trouvée') : 'Aucune commune de cette liste ne commence ainsi. Essayez une commune voisine, ou « Voir toute la liste ».');
+  return { montrees: montrees, info: info };
+}
 function _mtBandeauCommunes(ecran, noms, choix) {
+  var cherche = noms.length > MT_SEUIL_RECHERCHE_COMMUNE;
+  var saisie = cherche && _mtEtat.filtreCommune && _mtEtat.filtreCommune.ecran === ecran ? _mtEtat.filtreCommune.v : '';
+  var f = cherche ? _mtFiltrerCommunes(noms, choix, saisie) : null;
   var bouton = function (v, libelle) {
     var actif = v === '*' ? _mtToutVoir(choix) : _mtDansChoix(v, choix);
-    return '<button type="button" class="btn btn-sm ' + (actif ? 'btn-primary' : 'btn-outline-primary') + '" aria-pressed="' + actif + '" data-mt-commune="' + _mtEsc(ecran) + '" data-mt-commune-v="' + _mtEsc(v) + '">' + _mtEsc(libelle) + '</button>';
+    return '<button type="button" class="btn btn-sm ' + (actif ? 'btn-primary' : 'btn-outline-primary') + (f && v !== '*' && !f.montrees[v] ? ' d-none' : '') + '" aria-pressed="' + actif + '" data-mt-commune="' + _mtEsc(ecran) + '" data-mt-commune-v="' + _mtEsc(v) + '">' + _mtEsc(libelle) + '</button>';
   };
-  return '<p class="text-center mb-1"><strong>Choisissez une ou plusieurs communes</strong> pour voir ce qui les concerne, ou affichez toute la liste.</p>' +
+  var champ = cherche
+    ? '<label for="mtFiltreCommune" class="fw-semibold d-block text-center mt-2 mb-1">Cherchez votre commune : tapez ses premières lettres ou son code postal</label>' +
+      '<input id="mtFiltreCommune" class="form-control champ-bien-visible mx-auto" style="max-width:22rem" autocomplete="off" data-mt-filtre-communes="' + _mtEsc(ecran) + '" value="' + _mtEsc(saisie) + '">' +
+      '<p class="small text-muted text-center mt-1 mb-0" aria-live="polite" data-mt-filtre-info>' + _mtEsc(f.info) + '</p>'
+    : '';
+  return '<p class="text-center mb-1"><strong>Choisissez une ou plusieurs communes</strong> pour voir ce qui les concerne, ou affichez toute la liste.</p>' + champ +
     '<div class="d-flex flex-wrap gap-2 justify-content-center my-3" role="group" aria-label="Communes">' + noms.map(function (v) { return bouton(v, _mtCommuneCp(v)); }).join('') + bouton('*', 'Voir toute la liste') + '</div>';
 }
-function _mtAucuneCommune() { return '<p class="small text-muted text-center border rounded p-3">Aucune commune choisie pour l’instant. Cliquez sur une ou plusieurs communes ci-dessus.</p>'; }
+function _mtBrancherFiltreCommunes() {
+  var champ = document.querySelector('[data-mt-filtre-communes]');
+  if (!champ) { return; }
+  // Pas de nouveau rendu pendant la saisie : le champ garde le curseur, seuls les boutons se montrent ou se cachent.
+  champ.addEventListener('input', function () {
+    var ecran = champ.dataset.mtFiltreCommunes;
+    _mtEtat.filtreCommune = { ecran: ecran, v: champ.value };
+    var boutons = [].filter.call(document.querySelectorAll('[data-mt-commune="' + ecran + '"]'), function (b) { return b.dataset.mtCommuneV !== '*'; });
+    var choix = boutons.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.dataset.mtCommuneV; });
+    var f = _mtFiltrerCommunes(boutons.map(function (b) { return b.dataset.mtCommuneV; }), choix, champ.value);
+    boutons.forEach(function (b) { b.classList.toggle('d-none', !f.montrees[b.dataset.mtCommuneV]); });
+    document.querySelector('[data-mt-filtre-info]').textContent = f.info;
+  });
+}
+function _mtAucuneCommune() { return '<p class="small text-muted text-center border rounded p-3">Aucune commune choisie pour l’instant. Cherchez ou cliquez une commune ci-dessus, ou « Voir toute la liste ».</p>'; }
 
 function _mtRenduListe() {
   var cle = _mtEtat.secteur;
@@ -1298,6 +1337,7 @@ function _mtBrancherPage() {
   if (suivants) { suivants.addEventListener('click', function () { _mtEtat.nbAffiches = (_mtEtat.nbAffiches || MT_PAGE_TAILLE) + MT_PAGE_TAILLE; pageMonTerritoire(); }); }
   document.querySelectorAll('[data-mt-criteres]').forEach(function (b) { b.addEventListener('click', function () { _mtAller('criteres'); }); });
   document.querySelectorAll('[data-mt-criteres-offres]').forEach(function (b) { b.addEventListener('click', function () { _mtAller('criteres-offres'); }); });
+  _mtBrancherFiltreCommunes();
   document.querySelectorAll('[data-mt-commune]').forEach(function (b) { b.addEventListener('click', function () {
     var v = b.dataset.mtCommuneV, ecran = b.dataset.mtCommune, actif = b.getAttribute('aria-pressed') === 'true', nouveau;
     if (v === '*') { nouveau = actif ? [] : ['*']; }

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Maquette : trouver sa commune en tapant</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:960px;margin:0 auto;padding:16px;background:#f8fafc;color:#1f2937}
+h1{font-size:1.4rem;text-align:center}
+.note{background:#fff7e6;border:1px solid #f0d090;border-radius:8px;padding:10px 14px;margin-bottom:16px}
+button{font:inherit;font-size:.9rem;border:1px solid #1d5fc4;color:#1d5fc4;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#1d5fc4;color:#fff}
+.zone{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+label{display:block;text-align:center;font-weight:600;margin:12px 0 6px}
+input{display:block;margin:0 auto;width:100%;max-width:22rem;font-size:1.1rem;padding:10px 12px;border:2px solid #1d5fc4;border-radius:8px}
+#info{text-align:center;color:#6b7280;font-size:.9rem;min-height:1.4em}
+</style></head><body>
+<div class="note"><strong>Maquette à essayer.</strong> Vraies communes du secteur « Bâtiment et travaux publics » en Dordogne (153). Tapez B, puis BU. Deux façons de faire au choix :
+<div class="zone"><button id="vA" aria-pressed="true">A : les boutons apparaissent quand on tape</button><button id="vB" aria-pressed="false">B : tous les boutons, qui se réduisent quand on tape</button></div></div>
+<h1>Bâtiment et travaux publics, en Dordogne</h1>
+<label for="q">Cherchez votre commune : tapez ses premières lettres ou son code postal</label>
+<input id="q" autocomplete="off" placeholder="Exemple : Berg">
+<p id="info" aria-live="polite"></p>
+<div class="zone" id="communes"></div>
+<div class="zone"><button id="tout" aria-pressed="false">Voir toute la liste</button></div>
+<p style="text-align:center;color:#6b7280">Ici, comme aujourd'hui, les employeurs des communes choisies.</p>
+<script>
+const D=[["Agonac","24460"],["Allemans","24600"],["Alles-sur-Dordogne","24480"],["Angoisse","24270"],["Anlhiac","24160"],["Aubas","24290"],["Auriac-du-Périgord","24290"],["Azerat","24210"],["Badefols-d'Ans","24390"],["Bassillac et Auberoche","24330 24640"],["Beaumontois en Périgord","24440"],["Beleymas","24140"],["Bergerac","24100"],["Biras","24310"],["Boulazac Isle Manoire","24330 24750"],["Bouniagues","24560"],["Brantôme en Périgord","24310 24460 24530"],["Calès","24150"],["Carlux","24370"],["Carsac-Aillac","24200"],["Cénac-et-Saint-Julien","24250"],["Chalagnac","24380"],["Champagnac-de-Belair","24530"],["Champcevinel","24750"],["Champniers-et-Reilhac","24360"],["Chancelade","24650"],["Château-l'Évêque","24460"],["Coulaures","24420"],["Coulounieix-Chamiers","24660"],["Coursac","24430"],["Coux et Bigaroque-Mouzens","24220"],["Creysse","24100"],["Cunèges","24240"],["Daglan","24250"],["Douville","24140"],["Douzillac","24190"],["Eyraud-Crempse-Maurens","24130 24140"],["Eyzerac","24800"],["Fanlac","24290"],["Fonroque","24500"],["Gageac-et-Rouillac","24240"],["Gardonne","24680"],["Groléjac","24250"],["Hautefort","24390"],["Jayac","24590"],["Journiac","24260"],["Jumilhac-le-Grand","24630"],["La Bachellerie","24210"],["La Chapelle-Aubareil","24290"],["La Force","24130"],["La Roche-Chalais","24490"],["La Tour-Blanche-Cercles","24320"],["Lamonzie-Montastruc","24520"],["Lamothe-Montravel","24230"],["Lanouaille","24270"],["Lanquais","24150"],["Le Bugue","24260"],["Le Buisson-de-Cadouin","24480"],["Le Lardin-Saint-Lazare","24570"],["Les Coteaux Périgourdins","24120"],["Les Lèches","24400"],["Lisle","24350"],["Lussas-et-Nontronneau","24300"],["Marcillac-Saint-Quentin","24200"],["Marquay","24620"],["Marsac-sur-l'Isle","24430"],["Ménesplet","24700"],["Mialet","24450"],["Milhac-de-Nontron","24470"],["Minzac","24610"],["Monpazier","24540"],["Montagnac-la-Crempse","24140"],["Montagrier","24350"],["Montignac-Lascaux","24290"],["Montpeyroux","24610"],["Montpon-Ménestérol","24700"],["Mouleydier","24520"],["Moulin-Neuf","24700"],["Mussidan","24400"],["Nailhac","24390"],["Nantheuil","24800"],["Négrondes","24460"],["Neuvic","24190"],["Nontron","24300"],["Parcoul-Chenaud","24410"],["Paunat","24510"],["Payzac","24270"],["Pazayac","24120"],["Pechs-de-l'Espérance","24370"],["Périgueux","24000"],["Piégut-Pluviers","24360"],["Plazac","24580"],["Port-Sainte-Foy-et-Ponchapt","33220"],["Prigonrieux","24130"],["Proissans","24200"],["Quinsac","24530"],["Razac-d'Eymet","24500"],["Razac-sur-l'Isle","24430"],["Ribérac","24600"],["Rouffignac-de-Sigoulès","24240"],["Rouffignac-Saint-Cernin-de-Reilhac","24580"],["Saint Privat en Périgord","24410"],["Saint-Agne","24520"],["Saint-Astier","24110"],["Saint-Aubin-de-Cadelech","24500"],["Saint-Capraise-de-Lalinde","24150"],["Saint-Crépin-et-Carlucet","24590"],["Saint-Cyprien","24220"],["Saint-Front-de-Pradoux","24400"],["Saint-Geniès","24590"],["Saint-Georges-de-Montclard","24140"],["Saint-Germain-du-Salembre","24190"],["Saint-Germain-et-Mons","24520"],["Saint-Julien-de-Lampon","24370"],["Saint-Laurent-des-Hommes","24400"],["Saint-Laurent-des-Vignes","24100"],["Saint-Martial-d'Artenset","24700"],["Saint-Martial-de-Nabirat","24250"],["Saint-Martial-de-Valette","24300"],["Saint-Méard-de-Gurçon","24610"],["Saint-Médard-de-Mussidan","24400"],["Saint-Michel-de-Montaigne","24230"],["Saint-Pardoux-la-Rivière","24470"],["Saint-Paul-Lizonne","24320"],["Saint-Pierre-de-Côle","24800"],["Saint-Priest-les-Fougères","24450"],["Saint-Sauveur","24520"],["Saint-Sauveur-Lalande","24700"],["Saint-Sulpice-d'Excideuil","24800"],["Sanilhac","24380 24660 24750"],["Sarlande","24270"],["Sarlat-la-Canéda","24200"],["Sarliac-sur-l'Isle","24420"],["Saussignac","24240"],["Savignac-les-Églises","24420"],["Sigoulès-et-Flaugeac","24240"],["Simeyrols","24370"],["Siorac-en-Périgord","24170"],["Sourzac","24400"],["Terrasson-Lavilledieu","24120"],["Thiviers","24800"],["Tocane-Saint-Apre","24350"],["Trélissac","24750"],["Tursac","24620"],["Valojoulx","24290"],["Vanxains","24600"],["Vélines","24230"],["Vergt","24380"],["Vézac","24220"],["Villamblard","24140"],["Villars","24530"],["Villetoureix","24600"],["Vitrac","24200"]];
+let variante='A',tout=false;const choix=new Set();
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const correspond=(c,q)=>{const n=norm(c[0]);return n.startsWith(q)||n.replace(/^(le|la|les|l) /,'').startsWith(q)||(/^\d+$/.test(q)&&c[1].split(' ').some(p=>p.startsWith(q)));};
+function dessiner(){
+ const q=norm(document.getElementById('q').value);
+ const trouvees=q?D.filter(c=>correspond(c,q)):[];
+ const montrees=D.filter(c=>choix.has(c[0])||(q?correspond(c,q):variante==='B'));
+ const z=document.getElementById('communes');z.innerHTML='';
+ montrees.forEach(c=>{const b=document.createElement('button');b.textContent=c[0]+' ('+c[1].split(' ').join(', ')+')';b.setAttribute('aria-pressed',choix.has(c[0]));b.onclick=()=>{tout=false;choix.has(c[0])?choix.delete(c[0]):choix.add(c[0]);dessiner();};z.appendChild(b);});
+ document.getElementById('info').textContent=!q?'':trouvees.length?trouvees.length+(trouvees.length>1?' communes trouvées':' commune trouvée'):'Aucune commune de ce secteur ne commence ainsi. Essayez une commune voisine, ou « Voir toute la liste ».';
+ document.getElementById('tout').setAttribute('aria-pressed',tout);
+}
+document.getElementById('q').oninput=dessiner;
+document.getElementById('tout').onclick=()=>{tout=!tout;choix.clear();dessiner();};
+for(const v of ['A','B'])document.getElementById('v'+v).onclick=()=>{variante=v;document.getElementById('vA').setAttribute('aria-pressed',v==='A');document.getElementById('vB').setAttribute('aria-pressed',v==='B');dessiner();};
+dessiner();
+</script></body></html>

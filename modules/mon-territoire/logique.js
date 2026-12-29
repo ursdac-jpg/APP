@@ -508,6 +508,14 @@ function mtTrouverCommune(communes, saisie) {
 }
 
 // Vrai si l'un des établissements de l'employeur est dans la même intercommunalité que la personne (information, jamais un classement).
+// Recherche d'une commune pendant la saisie : début du nom (l'article « Le, La, Les, L' » peut être omis) ou début du code postal. Saisie vide : rien.
+function mtCommuneCorrespond(nom, codesPostaux, saisie) {
+  var q = mtNormaliser(saisie), n = mtNormaliser(nom);
+  if (!q) { return false; }
+  if (/^\d+$/.test(q)) { return (codesPostaux || []).some(function (cp) { return cp.indexOf(q) === 0; }); }
+  return n.indexOf(q) === 0 || n.replace(/^(le|la|les|l) /, '').indexOf(q) === 0;
+}
+
 function mtDansMonIntercommunalite(employeur, communes, communePersonne) {
   if (!communePersonne || !communePersonne.epci) { return false; }
   return employeur.etablissementsListe.some(function (e) {
@@ -1192,7 +1200,7 @@ if (typeof module !== 'undefined') {
     mtParserAttente: mtParserAttente, mtAttenteParCle: mtAttenteParCle, mtJoursEntre: mtJoursEntre, mtAttenteARevoir: mtAttenteARevoir, mtAppliquerAttente: mtAppliquerAttente, mtVerifierAttente: mtVerifierAttente,
     MT_OUVERT: MT_OUVERT, mtOuvert: mtOuvert, mtEstEnLocal: mtEstEnLocal, MT_TYPES: MT_TYPES, MT_MODES: MT_MODES, MT_SECTEURS_AFFICHAGE: MT_SECTEURS_AFFICHAGE, MT_METIERS_BONNE_BOITE: MT_METIERS_BONNE_BOITE, mtUrlBonneBoite: mtUrlBonneBoite, MT_COLONNES_EMPLOYEURS: MT_COLONNES_EMPLOYEURS,
     MT_VALIDITE_MOIS: MT_VALIDITE_MOIS, MT_PAGE_TAILLE: MT_PAGE_TAILLE,
-    mtNormaliser: mtNormaliser, mtMoisEcoules: mtMoisEcoules, mtFraicheur: mtFraicheur, mtContactAffichable: mtContactAffichable,
+    mtNormaliser: mtNormaliser, mtCommuneCorrespond: mtCommuneCorrespond, mtMoisEcoules: mtMoisEcoules, mtFraicheur: mtFraicheur, mtContactAffichable: mtContactAffichable,
     mtParserRegistre: mtParserRegistre, mtParserEtablissements: mtParserEtablissements, mtEtablissementsEnTexte: mtEtablissementsEnTexte, mtParserModes: mtParserModes, mtParserEmployeurs: mtParserEmployeurs,
     mtMemeAdresse: mtMemeAdresse, mtParserMagasinsGeneres: mtParserMagasinsGeneres, mtFusionnerMagasins: mtFusionnerMagasins, mtDateReleveMagasins: mtDateReleveMagasins,
     mtParserPositions: mtParserPositions, mtDistanceKm: mtDistanceKm, mtEmployeursVoisins: mtEmployeursVoisins, mtDistanceAffichee: mtDistanceAffichee, MT_RAYON_VOISINS_KM: MT_RAYON_VOISINS_KM, mtParserCommunes: mtParserCommunes, mtTrouverCommune: mtTrouverCommune, mtDansMonIntercommunalite: mtDansMonIntercommunalite,

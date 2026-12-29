@@ -38,8 +38,8 @@ Règle : dès qu'une de ces lignes est faite, elle est barrée ici et notée clo
 ## 4. Plus tard
 
 - ~~Parcourir les communes du 24 et du 87 rue par rue~~ (consigne 988) : remplacé par la consigne 1187.
-- Des employeurs dans les communes du 24 et du 87 qui n’en ont aucun (consigne 1187, en cours : CHANTIER_EMPLOYEURS_COMMUNES.md).
-- Ensuite, les employeurs des départements voisins, près de la limite (consigne 1188).
+- ~~Des employeurs dans les communes du 24 et du 87 qui n’en ont aucun~~ (consigne 1187) : fait le 29/12, voir CHANTIER_EMPLOYEURS_COMMUNES.md.
+- ~~Les employeurs des départements voisins, près de la limite~~ (consigne 1188) : fait le 29/12, en ligne. Attend Denis : les moins de 10 salariés, les collèges, lycées et autres organismes publics.
 
 ## 5. En dernier : les vidéos
 

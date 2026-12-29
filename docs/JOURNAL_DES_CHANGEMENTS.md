@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-29 | Employeurs près de chez moi, Qui fait quoi | Recherche de commune en tapant ses premières lettres ou son code postal | à condenser
 2026-12-29 | Employeurs près de chez moi | 27 maisons de retraite et établissements publics des départements voisins ajoutés | à condenser
 2026-12-29 | Employeurs près de chez moi | 42 employeurs ajoutés, dont des maisons de retraite publiques | à condenser
 2026-12-29 | Employeurs près de chez moi | Intérim (52 agences) et insertion (39 structures) des départements voisins, à 20 km au plus, sur leurs pages | à condenser

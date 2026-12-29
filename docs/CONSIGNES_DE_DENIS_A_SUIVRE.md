@@ -2991,3 +2991,8 @@ STATUT : fait le 29/12/2026 (45 recherchées, 42 ajoutées ; 2 déjà au registr
 « Oui, les terminer ».
 
 STATUT : fait le 29/12/2026 (30 relevées, 27 ajoutées ; Monflanquin et Cancon écartées, numéro surtaxé ; Boulou-les-Roses écartée, fiche trouvée incertaine). Les adresses des fiches voisines étaient déjà ouvertes par « Les adresses de l’application » ; chaque fiche y est maintenant nommée. Mis en ligne le 29/12/2026.
+
+## Consigne 1199 (29/12/2026) : trouver sa commune en tapant
+Sur la page d’un secteur, toutes les communes en boutons : un champ qui filtre à chaque lettre. Façon A retenue (maquette MAQUETTE_RECHERCHE_COMMUNE_2026-12-29.html).
+
+STATUT : fait le 29/12/2026 (au-delà de 12 communes, sur les quatre listes à boutons de communes). Mis en ligne le 29/12/2026.

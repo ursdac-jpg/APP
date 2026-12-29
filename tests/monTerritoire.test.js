@@ -1334,3 +1334,15 @@ test('contenu/structures-voisins.txt : structures d’insertion, communes à 20 
     assert.ok(!/[—–]/.test(Object.values(l).join(' ')), l.id);
   });
 });
+
+test('recherche de commune pendant la saisie : début du nom, article omis, code postal', () => {
+  const { mtCommuneCorrespond } = require('../modules/mon-territoire/logique.js');
+  assert.ok(mtCommuneCorrespond('Bergerac', ['24100'], 'b'));
+  assert.ok(mtCommuneCorrespond('Le Bugue', ['24260'], 'bu'));
+  assert.ok(mtCommuneCorrespond('Le Bugue', ['24260'], 'le bu'));
+  assert.ok(mtCommuneCorrespond('Saint-Cyprien', ['24220'], 'saint cy'));
+  assert.ok(mtCommuneCorrespond('Périgueux', ['24000'], 'peri'));
+  assert.ok(mtCommuneCorrespond('Bergerac', ['24100'], '241'));
+  assert.ok(!mtCommuneCorrespond('Bergerac', ['24100'], 'gerac'));
+  assert.ok(!mtCommuneCorrespond('Bergerac', ['24100'], ''));
+});
