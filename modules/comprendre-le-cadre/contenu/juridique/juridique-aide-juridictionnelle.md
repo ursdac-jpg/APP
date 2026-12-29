@@ -7,7 +7,7 @@ tags: [aide juridictionnelle, frais d’avocat, frais de justice, bureau d’aid
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-15
+verifie_le: 2026-12-29
 lexique:
   - terme: "aide juridictionnelle"
     definition: "prise en charge par l’État de tout ou partie des frais d’avocat, d’huissier et de justice, quand les ressources et le patrimoine sont sous les plafonds fixés chaque année"
@@ -19,9 +19,11 @@ sources:
   - service-public-aide-juridictionnelle
   - aidejuridictionnelle-simulateur
   - code-travail-conseil-prudhommes
+  - legifrance-decret-2026-1271-avocat-victimes
 ce_qui_change_souvent:
   - "Les plafonds de ressources, fixés chaque année, et la contribution pour l’aide juridique."
 revisions:
+  - "2026-12-29 : ajout de l’avocat au dépôt de plainte à partir de 2027 (décret du 26/12/2026)."
   - "2026-10 : la demande peut se faire en ligne (système d'information de l'aide juridictionnelle, depuis le 1er janvier 2026) ; vérifié sur justice.gouv.fr et service-public.fr le 2026-10-05"
   - "2026-11 : 2026-11-27 : « timbre fiscal de 50 euros » corrigé en « contribution pour l'aide juridique de 50 euros », d'après le Code du travail numérique relu le 27/11/2026 (même correction que dans la fiche sur les litiges avec l'employeur le 2026-11-04) ; la page Service-Public de l'aide juridictionnelle n'en parle pas"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
@@ -50,6 +52,8 @@ Selon vos revenus, l’aide est **totale ou partielle**. Un simulateur en ligne,
 - le **sérieux de votre action** en justice.
 
 Il ne faut pas non plus avoir une assurance qui couvre déjà ces frais.
+
+> **Nouveau en 2027** : l’aide peut aussi payer l’avocat au moment de la plainte ou de l’audition, pour les victimes de violences de leur conjoint ou partenaire, et pour les enfants de moins de 15 ans victimes d’un parent ou d’une personne qui a autorité.
 
 > Depuis le 1er mars 2026, la personne qui saisit un tribunal en matière civile ou le conseil de prud’hommes doit payer une **contribution pour l’aide juridique de 50 euros**. Les personnes qui ont l’aide juridictionnelle en sont dispensées.
 

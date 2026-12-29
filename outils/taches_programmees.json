@@ -902,7 +902,7 @@
       "date": "2027-01-05",
       "estimee": false,
       "pourquoi": "Quatre fiches annoncent une aide ou une règle qui prend fin le 31 décembre 2026 : sans relecture, elles continueraient de la présenter comme ouverte.",
-      "quoi": "Pour chaque fiche, ouvrir la page officielle : prolongée, remplacée ou terminée ? Puis déposer au sas la mise à jour ou le retrait.",
+      "quoi": "Pour chaque fiche, ouvrir la page officielle : prolongée, remplacée ou terminée ? Puis déposer au sas la mise à jour ou le retrait. Vérifié le 29/12/2026 : aucune prolongation annoncée pour l’indemnité carburant, la prime carburant de l’employeur et les 100 € de Haute-Vienne.",
       "fichiers": [
         "modules/comprendre-le-cadre/contenu/mobilite/mobilite-aide-carburant-grands-rouleurs-2026.md",
         "modules/comprendre-le-cadre/contenu/mobilite/mobilite-prime-carburant-employeur-plafond-releve-2026.md",
@@ -2819,7 +2819,7 @@
       "date": "2027-01-02",
       "estimee": false,
       "pourquoi": "Deux aides ferment le 31/12/2026 : les commerces abîmés pendant les manifestations et les 100 euros de Haute-Vienne pour les jeunes nés en 2008.",
-      "quoi": "Chercher une prolongation sur les pages officielles. Sinon, écrire dans les deux cartes et dans la fiche jeunes-aide-haute-vienne-departement que la demande est fermée.",
+      "quoi": "Chercher une prolongation sur les pages officielles. Sinon, écrire dans les deux cartes et dans la fiche jeunes-aide-haute-vienne-departement que la demande est fermée. Vérifié le 29/12/2026 : aucune prolongation annoncée pour l’indemnité carburant, la prime carburant de l’employeur et les 100 € de Haute-Vienne.",
       "fichiers": [
         "à préciser avec Claude"
       ],
@@ -3330,6 +3330,58 @@
       ],
       "faite": null,
       "creee_le": "2026-12-28",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261229-123",
+      "titre": "À confirmer : arnaque à la voix imitée d’un proche",
+      "date": "2027-01-05",
+      "estimee": true,
+      "pourquoi": "La presse la décrit, aucune page officielle n’a été trouvée le 29/12",
+      "quoi": "Chercher une page officielle (Cybermalveillance ou Service-Public), puis préparer une alerte « a-valider ».",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Cybermalveillance",
+          "url": "https://www.cybermalveillance.gouv.fr/"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-29",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261229-124",
+      "titre": "À confirmer : pas de hausse en 2027 sur les trains Limoges-Paris",
+      "date": "2027-01-05",
+      "estimee": true,
+      "pourquoi": "Titre de presse relevé le 29/12, page de la SNCF fermée aux robots",
+      "quoi": "Trouver l’annonce officielle et ajouter une carte dans la rubrique mobilité.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "SNCF Voyageurs",
+          "url": "https://www.sncf-voyageurs.com/"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-29",
       "miseAJour": {
         "module": "à préciser avec Denis",
         "rubriques": [

@@ -7,7 +7,7 @@ tags: [violences conjugales, aide universelle d’urgence, femme battue, homme b
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-14
+verifie_le: 2026-12-29
 lexique:
   - terme: "ordonnance de protection"
     definition: "une décision rapide d’un juge pour protéger la victime"
@@ -16,11 +16,13 @@ lexique:
 voir_aussi_lexique: []
 sources:
   - service-public-violences-conjugales
+  - legifrance-decret-2026-1271-avocat-victimes
 ce_qui_change_souvent:
   - "Les plafonds de revenus et les montants."
 chiffres:
   - "Aide d’urgence : revenus mensuels maximum sans remboursement, personne seule | 2 252,92 € | seuil"
 revisions:
+  - "2026-12-29 : avocat au dépôt de plainte avec l’aide juridictionnelle à partir de 2027 (décret du 26/12/2026, Journal officiel du 29/12/2026)."
   - "2026-12 : fiche créée à partir de la page officielle, vérifiée le 01/12/2026."
 phrase_generale: "Une aide financière d’urgence existe pour les victimes de violences conjugales, sous conditions. En cas de danger, appelez les secours sans attendre ; une ligne gratuite écoute et oriente aussi les victimes."
 collecte: juridique.collecte.md
@@ -52,6 +54,8 @@ Une preuve des violences : dépôt de plainte, signalement au procureur ou ordon
 1. La demande se fait en ligne ou sur place, auprès de la Caf ou de la MSA.
 2. Elle peut aussi se faire au moment de la plainte ou du signalement.
 3. Une personne qui n’est pas allocataire peut aussi la demander.
+
+> **Un avocat dès la plainte** : à partir du 1er janvier 2027, si les violences viennent de votre conjoint, concubin ou partenaire de Pacs, l’aide juridictionnelle peut payer l’avocat qui vous accompagne pour porter plainte ou être entendu, selon vos revenus.
 
 ## Où s'adresser
 

@@ -7,7 +7,7 @@ tags: [APA, autonomie, personne âgée, aide à domicile, perte d’autonomie, d
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-21
+verifie_le: 2026-12-29
 lexique:
   - terme: "APA"
     definition: "allocation personnalisée d’autonomie"
@@ -17,6 +17,8 @@ voir_aussi_lexique: []
 sources:
   - service-public-apa
   - service-public-apa-participation-2027
+  - legifrance-arrete-2026-12-23-prix-etablissements
+  - legifrance-arrete-2026-12-23-prix-domicile
 ce_qui_change_souvent:
   - "Les montants maximum et la part qui reste à votre charge."
 chiffres:
@@ -24,6 +26,7 @@ chiffres:
   - "APA à domicile, maximum par mois en GIR 4 | 811,52 € | montant"
   - "Ressources mensuelles sans reste à charge | 933,89 € | seuil"
 revisions:
+  - "2026-12-29 : limites de hausse des prix en 2027 (arrêtés du 23/12/2026, Journal officiel du 29/12/2026)."
   - "2026-12 : fiche créée à partir de la page officielle, vérifiée le 01/12/2026."
   - "2026-12-21 : nouveau calcul de la participation au 1er janvier 2027 ajouté (décret n° 2026-1095), d’après Service-Public, actualité A17778 (09/12/2026), lue le 21/12/2026"
 phrase_generale: "L’allocation personnalisée d’autonomie aide les personnes âgées qui ont besoin d’aide au quotidien. Ses montants changent : ils se vérifient sur la page officielle ou auprès du département."
@@ -55,6 +58,8 @@ Selon vos ressources, une partie du coût reste à votre charge. Rien à payer j
 1. Vous faites la demande au département, en ligne ou avec un formulaire.
 2. Un professionnel évalue vos besoins chez vous.
 3. Un plan d’aide indique les services pris en charge.
+
+> **Prix en 2027** : l’hébergement en établissement pour personnes âgées ne peut pas augmenter de plus de 2,26 %, et certains services d’aide à domicile de plus de 4,67 %.
 
 ## Où s'adresser
 

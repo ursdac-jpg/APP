@@ -692,7 +692,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['compte personnel de formation', 'financer ma formation'],
     corps: "Le CPF (compte personnel de formation) permet de financer une formation à partir d'un compte associé à chaque personne active, alimenté au fil de sa vie professionnelle. Seule une formation reconnue par l'État peut être financée par ce moyen : inscrite au RNCP ou au RS (répertoire spécifique), ou un autre dispositif éligible comme la VAE, un bilan de compétences ou certains permis de conduire. Un plafond différent s'applique aussi selon ce qui est financé.",
     detailsAJour: {
-      verifieLe: '2026-12-15',
+      verifieLe: '2026-12-29',
       source: { nom: 'Service-public.gouv.fr (fiche F10705)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F10705' },
       lignes: [
         { libelle: 'Participation forfaitaire par formation', valeur: '150 euros', categorie: 'montant', peutChanger: true },
@@ -2374,7 +2374,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['allocation aux adultes handicapés', 'allocation handicap'],
     corps: "L'AAH (allocation aux adultes handicapés) est un revenu versé par la CAF ou la MSA aux personnes dont le handicap est reconnu par la maison départementale des personnes handicapées et qui ne peuvent pas, ou seulement en partie, tirer un revenu suffisant d'un emploi. Elle peut se cumuler, pour partie, avec un salaire. La reconnaissance passe par un dossier déposé à la maison départementale, distinct de la RQTH même si les deux se demandent souvent ensemble.",
     detailsAJour: {
-      verifieLe: '2026-12-15',
+      verifieLe: '2026-12-29',
       source: { nom: 'Service-Public.fr, « Allocation aux adultes handicapés (AAH) » (fiche vérifiée le 14 septembre 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F12242' },
       lignes: [
         { libelle: 'Montant maximal par mois', valeur: '1 041,59 €', categorie: 'montant', peutChanger: true },

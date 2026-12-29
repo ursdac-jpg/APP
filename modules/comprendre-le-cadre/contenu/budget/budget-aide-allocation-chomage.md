@@ -7,7 +7,7 @@ tags: [allocation chômage, ARE, chômage, j'ai perdu mon travail, licenciement,
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-14
+verifie_le: 2026-12-29
 lexique:
   - terme: "ARE"
     definition: "allocation d'aide au retour à l'emploi, l'allocation chômage"
@@ -21,12 +21,14 @@ sources:
   - service-public-inscription-france-travail
   - unedic-duree-indemnisation
   - unedic-montant-are
+  - legifrance-decret-2026-1264-suspension
 ce_qui_change_souvent:
   - "Le montant minimum, les durées et les conditions de travail demandées."
 chiffres:
   - "Allocation chômage minimale par jour | 32,13 € | montant"
   - "Allocation chômage : au plus, part du salaire de référence | 75 % | pourcent"
 revisions:
+  - "2026-12-29 : suspension en cas de soupçon de fraude : 14 jours pour répondre (décret du 26/12/2026)."
   - "2026-12 : fiche créée à partir de Service Public (pages vérifiées le 23/07/2026 et le 10/10/2025) et de l'Unédic (page mise à jour le 05/10/2026), pour les contrats terminés depuis le 01/04/2025."
   - "2026-12 : ajout du plafond de 75 % (article 16 du règlement d'assurance chômage, lu sur Légifrance, et page Unédic)."
   - "2026-12 : ajout d'une explication sur les chiffres 70 % et 75 %."
@@ -75,6 +77,8 @@ Le salaire de référence est votre ancien salaire ramené à la journée. Le mi
 2. Dans les 30 jours, vous avez un entretien avec un conseiller.
 3. Il y a au moins 7 jours d’attente avant le premier versement, parfois plus.
 4. La durée de l’allocation dépend de votre temps de travail et de votre âge.
+
+> **Paiement suspendu pour soupçon de fraude ?** France Travail doit vous donner les raisons et la durée. Vous avez 14 jours pour répondre par écrit et demander à être entendu, accompagné si vous le voulez. Le foyer doit garder au moins l’équivalent du RSA.
 
 ## Où s'adresser
 
