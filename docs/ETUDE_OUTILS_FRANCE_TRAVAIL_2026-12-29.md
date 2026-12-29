@@ -92,4 +92,28 @@ Fait sur le site public de La Bonne Boîte, **sans compte**. Métiers relevés :
 | « Mes évènements emploi » | Salons et rencontres de recrutement | Réel, mais à rafraîchir très souvent |
 | data·inclusion (structures d’insertion) | API en accès conditionné ; la page n’affiche pas de détail | **Intéressant pour la consigne 1194**, si les mêmes données sont ouvertes sur data.gouv.fr (à vérifier) |
 
-**En bref :** pour nos fiches d’employeurs, l’API n’apporte pas de renseignement de plus. Elle apporterait surtout des chiffres par métier. Aucun essai réel n’est possible sans un compte sur francetravail.io, que seul Denis peut créer.
+**En bref :** pour nos fiches d’employeurs, l’API n’apporte pas de renseignement de plus. Elle apporterait surtout des chiffres par métier. **Correction** : Denis a déjà un compte sur francetravail.io, utilisé par les programmes de `scripts/importFranceTravail/` (la clé est dans ses Documents, Claude ne la lit pas). Un essai réel est possible : Claude écrit le programme, Denis le lance, après avoir ajouté l’API voulue à son application sur le site.
+
+**Note** : toute mention plus haut d’un compte « à créer » est dépassée (voir la correction ci-dessus). Les chiffres par métier de « Marché du travail » sont déjà dans l’application (`data/chiffresMetiers.js`, `data/territoireMetiers.js`).
+
+## Essai de l'API La Bonne Boîte (29/12/2026, lancé par Denis)
+
+Programme : `scripts/importFranceTravail/essaiBonneBoite.js`, départements 24 et 87, métiers proposés dans « Employeurs près de chez moi ». L'accès a été accepté. Liste reçue : `Documents\FRANCETRAVAIL_donnees\bonne-boite.json` (hors du dépôt).
+
+Comparaison avec nos fiches **approximative** (par nom, commune, enseigne du registre officiel et adresse) :
+
+| Résultat | Nombre |
+|---|---|
+| Entreprises différentes reçues | 2 868 |
+| Reconnues tout de suite dans notre registre | 1 814 |
+| Activités que nous écartons (administration, holdings, location de biens...) | 106 |
+| Non reconnues | 948, dont 681 de moins de 10 salariés ou sans effectif utile |
+| 10 salariés et plus, non reconnues, repassées une à une au registre officiel | 267 |
+
+Sur ces 267 : 4 fermées, 14 retrouvées sous leur enseigne, 39 à la même adresse qu'une fiche, 35 grandes surfaces ou restaurants probablement déjà là sous leur enseigne, 103 déjà examinées pendant les relevés et non retenues, **20 jamais examinées**, et **52 employeurs publics**.
+
+**Constat principal** : mes relevés écartaient tous les organismes publics. Il manque donc des maisons de retraite et établissements d'hébergement publics, des collèges et des lycées. Décision à prendre par Denis. La liste n'est ni vérifiée ni publiée.
+
+**Avis sur l'API** : utile comme contrôle ponctuel (une fois par an), pas comme source directe : ni téléphone ni adresse de rue, et les noms sont souvent les raisons sociales.
+
+**Suite (consigne 1197)** : 42 fiches ajoutées le 29/12/2026. Collèges, lycées et autres organismes publics non ajoutés.

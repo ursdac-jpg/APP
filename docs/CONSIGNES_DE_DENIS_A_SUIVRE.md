@@ -2981,3 +2981,8 @@ STATUT : fait le 29/12 (règle 6 septies du passage B ; huit fiches d’aide com
 Après la maquette du bouton La Bonne Boîte : faire seul toutes les tâches restantes. Garder le bouton choisi ; reprendre aussi l’autre option (ajouter les trois fiches trouvées) si elle apporte quelque chose ; sinon passer à la suite (consigne 1194). Aucune mise en ligne.
 
 STATUT : fait le 29/12/2026 (bouton La Bonne Boîte, trois fiches, contrôle des oublis avec 95 fiches, consigne 1194, étude complétée). Mis en ligne le 29/12/2026.
+
+## Consigne 1197 (29/12/2026) : ajouter les maisons de retraite publiques et les entreprises jamais examinées
+Après l’essai de l’API La Bonne Boîte : « Oui, les ajouter ».
+
+STATUT : fait le 29/12/2026 (45 recherchées, 42 ajoutées ; 2 déjà au registre ; 1 écartée, portable seulement). Collèges et lycées laissés de côté. Mis en ligne le 29/12/2026.

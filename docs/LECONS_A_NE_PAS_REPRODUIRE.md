@@ -2696,3 +2696,9 @@ Règle : dire qui juge et comment ; ne jamais comparer deux notes de juges ou de
 - **Symptôme** : la prospection des 10 salariés et plus annoncée terminée ; une entreprise trouvée par hasard avec La Bonne Boîte a montré des oublis (158 établissements à revoir, 95 fiches ajoutées, surtout à Limoges et Brive).
 - **Cause** : les relevés écartaient d’avance tout nom déjà présent quelque part dans le registre (chaînes surtout), et la demande commune par commune, sans filtre de taille, peut sauter des résultats.
 - **Règle** : avant d’écrire « complet », repasser la source avec une demande différente (`controle-trous.js`) et recouper par commune, jamais sur le nom seul.
+
+### 9.367 Un relevé qui écarte toute une catégorie sans le dire (29/12/2026)
+
+- **Symptôme** : aucune maison de retraite publique ajoutée par les relevés ; vu seulement avec La Bonne Boîte (25 établissements).
+- **Cause** : les programmes de relevé écartaient tous les organismes publics, sans que Denis l’ait décidé ni su.
+- **Règle** : toute exclusion d’un relevé est annoncée à Denis avec ce qu’elle retire, avant d’écrire « complet ».
