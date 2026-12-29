@@ -14,6 +14,8 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-29 | Recherche de métiers | « femme de ménage » ne ramène plus tous les « Agent d’entretien de… » | à condenser
+2026-12-29 | Explorer les métiers | Choix dans plusieurs directions : plus de niveau « liste bien ciblée » à côté | à condenser
 2026-12-29 | Accueil, recherche | Les métiers proposés passent avant « Qui fait quoi » quand aucun métier ne porte le nom tapé | à condenser
 2026-12-29 | Votre profil | Jusqu’à trois métiers proches de France Travail qui demandent souvent une formation (aide-soignant après ASH) | à condenser
 2026-12-29 | Accueil, recherche | Une phrase (« conduire un camion ») propose les mêmes métiers que « Chercher un métier » | à condenser

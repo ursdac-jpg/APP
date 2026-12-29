@@ -324,7 +324,8 @@ function _pmZoneResultats(D, S) {
   }
   var h = '<section class="zone zone-res" id="zRes" aria-labelledby="zResT"><h2 id="zResT" class="zone-titre"><span class="num">2</span> Les métiers <span class="zone-sous">' + (trie ? 'Rangés selon vos réponses, puis selon le pourcentage.' : avec ? 'Classés selon le pourcentage de chaque métier.' : 'Faites des choix : ils apparaîtront ici, classés.') + '</span>' + (!avec && S.parcourir ? '<button type="button" class="btn btn-outline-secondary tout-decocher" data-pm="parcourir" data-v="0"><i class="bi bi-x-circle" aria-hidden="true"></i> Fermer la liste</button>' : '') + '</h2>';
   if (sansListe) { return h + cmvPasDePistes(nbP) + _pmBlocChoixLus(D, S, res) + '<p class="note mt-3">' + PM_NOTE_NIVEAU + '</p></section>'; }
-  if (avec) { var dir = pmcDirections(D, S); h += cmvBandeauNiveau(nbP) + _pmEntonnoir(S, res) + cmvMessageDirections(dir, dir.retirer ? _pmLibC(D, dir.retirer.comp) : ''); }
+  // Des choix dans plusieurs directions : le message le dit, et aucun niveau de précision n'est annoncé à côté (même règle que « Partir de vos envies »).
+  if (avec) { var dir = pmcDirections(D, S), msgDir = cmvMessageDirections(dir, dir.retirer ? _pmLibC(D, dir.retirer.comp) : ''); h += (msgDir ? '' : cmvBandeauNiveau(nbP)) + _pmEntonnoir(S, res) + msgDir; }
   if (sit) { h += sitBlocHTML(cmvEtat(), 'metier'); }
   h += '<div class="compteur" role="status">' + pmcPluriel(R.length, 'métier') + (avec ? ' à ' + pmcSeuilAffiche(S, S.seuil) + ' % ou plus' : ' au total') + '</div>';
   if (avec) { h += '<details class="comment"><summary>Comment est calculé le pourcentage ?</summary><p>Chaque métier reçoit un pourcentage. Il monte quand le métier demande ce que vous avez choisi : plus la fiche du métier retrouve de vos compétences, plus il monte. <b>Il dépend aussi du nombre de choix que vous avez faits : nous ne proposons pas de métiers avant trois choix, il ne dépasse pas 30 % avec trois choix, 60 % avec six, 90 % avec neuf, et jamais 95 %.</b> Il baisse un peu quand le niveau d’accès est plus haut que votre niveau, quand le secteur est différent, ou quand une condition de travail vous est difficile. Aucun choix ne décide tout seul. Ce n’est pas une note sur vous : c’est une façon de classer des pistes. À pourcentage égal, les métiers où l’on recrute souvent sont montrés en premier. <b>Passez la souris sur la barre d’un métier (ou appuyez dessus) pour voir ce qui compte dans son pourcentage.</b></p></details>'; }
@@ -360,7 +361,7 @@ function _pmZoneResultats(D, S) {
     var carte = function (o) { return _pmCarte(D, S, o); };
     h += cmvBlocAPart(CMV_TITRE_DIFFICILES, CMV_AIDE_DIFFICILES, sep.difficiles, cmvEtat(), 'metier-dif', carte, 'grille c3') + cmvBlocPeuOffres(sep.rares, cmvEtat(), 'metier-rares', carte, 'grille c3');
   }
-  if (avec && (R.length || sep.difficiles.length)) { h += cmvEncartQuestionnaire() + cmvLegendeNiveaux(nbP); }
+  if (avec && (R.length || sep.difficiles.length)) { h += cmvEncartQuestionnaire() + (msgDir ? '' : cmvLegendeNiveaux(nbP)); }
   h += (avec && (R.length || sep.difficiles.length) ? gmRencontrerHTML() : '') + gmBlocEcartesHTML();
   if (avec) { h += _pmBlocChoixLus(D, S, res); }
   // L'interprétation de ce chemin par l'assistant (consigne 543) : le bloc est vide tant qu'elle est fermée (interpretation.js, chargé plus tard : appelé seulement à l'affichage).

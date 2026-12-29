@@ -495,11 +495,12 @@ cmvEnregistrerVue('resultats2', {
     // Consigne 1116 : choix très variés = pas de « première proposition », la personne désigne ce qui compte le plus.
     var varies = cmlEntree2ChoixVaries(_cmaChoixPourMoteur(etat));
     var egalites = cmlEgalitesEnTete(pcts), vedette = principaux.length && !varies ? cmlVedetteAutorisee(N, egalites) : { oui: false, raison: '' };
+    var directions = varies ? '' : _cmaMessageDirections(etat);
     var h = intro + donnerAvis +
       _cmaBlocEvites(etat, tous) +
-      // Aucun métier trouvé : aucun niveau n'est annoncé (jamais « Piste précise » au-dessus d'une liste vide).
-      (liste.length ? cmvBandeauNiveau(N) : '') +
-      (varies ? _cmaBlocPriorites(etat, principaux, N) : _cmaMessageDirections(etat)) +
+      // Aucun métier trouvé, ou des choix dans plusieurs directions : aucun niveau n'est annoncé (jamais « liste étroite et bien ciblée » à côté de « plusieurs directions »).
+      (liste.length && !directions ? cmvBandeauNiveau(N) : '') +
+      (varies ? _cmaBlocPriorites(etat, principaux, N) : directions) +
       (principaux.length ? cmvEncart('bi-bar-chart', cmvPluriel(principaux.length, 'métier') + (principaux.length > 1 ? ' retrouvent' : ' retrouve') + (cmlChoixMinimum(N) < N ? ' au moins ' + cmlChoixMinimum(N) + ' de vos ' + N + ' choix' : ' vos choix') + (egalites > 1 ? ', dont <b>' + cmvPluriel(egalites, 'métier') + '</b> à égalité en tête à ' + pcts[0] + ' %' : '') + '. Ce sont des pistes à explorer, pas une réponse unique.') : '');
     if (!liste.length) {
       return h + gmBlocEcartesHTML() + cmvEncart('bi-info-circle', '<b>Avec ces choix, notre base ne reconnaît aucun métier.</b> Cela ne veut pas dire qu’il n’existe pas : seulement que nous ne le connaissons pas.' + ' Vous pouvez retirer un choix ou en changer pour voir ce qui ressort.', true);
@@ -525,7 +526,7 @@ cmvEnregistrerVue('resultats2', {
       h += (vedette.oui || trie || varies ? '' : cmvEncartSansVedette(N, vedette.raison, egalites)) + enveloppe + autres(rangee, 'Vos pistes (' + cmvNombre(principaux.length) + ')') + '</div>';
     }
     h += aPart() + gmRencontrerHTML() + gmBlocEcartesHTML();
-    h += cmvEncartQuestionnaire() + cmvLegendeNiveaux(N) +
+    h += cmvEncartQuestionnaire() + (directions ? '' : cmvLegendeNiveaux(N)) +
       _cmaBlocChoixLus(etat, liste) +
       (typeof intBloc === 'function' ? intBloc('actions') : '') +
       _cmaBlocGarder(etat);

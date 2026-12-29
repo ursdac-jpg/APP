@@ -838,3 +838,13 @@ test('consigne 1156 : la matière choisie passe devant ; sans matière précise,
   const vente = L.cmlMatiereEtrangere({ actions: ['vendre'], activites: ['clients', 'marchandises'] }, [{ activites: ['aliments'] }]);
   assert.equal(vente({ actions: ['vendre'], activites: ['materiaux'] }), false);
 });
+
+test('29/12/2026 : avec des choix dans plusieurs directions, aucun niveau « liste bien ciblée » n’est annoncé', () => {
+  const lire = (f) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'modules', 'comprendre-les-metiers', f), 'utf8');
+  assert.match(lire('parActions.js'), /liste\.length && !directions \? cmvBandeauNiveau\(N\)/);
+  assert.match(lire('parMetierEcran.js'), /msgDir \? '' : cmvBandeauNiveau\(nbP\)/);
+  // La légende des niveaux, en bas, disait la même chose avec « Vous êtes ici ».
+  assert.match(lire('parActions.js'), /directions \? '' : cmvLegendeNiveaux\(N\)/);
+  assert.match(lire('parMetierEcran.js'), /msgDir \? '' : cmvLegendeNiveaux\(nbP\)/);
+});
+

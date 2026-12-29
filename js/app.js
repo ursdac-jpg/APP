@@ -9681,9 +9681,14 @@ function rechercherDansRepertoireElargi(texte, nomsDejaProposes, limite) {
   var deja = {};
   (nomsDejaProposes || []).forEach(function (n) { deja[normaliserTexte(n)] = true; });
   var trouves = [];
+  // Le nom officiel ajouté pour un mot de tous les jours ne vaut que pour ce nom exact (29/12/2026) : « femme de ménage » ajoutait « agent d'entretien »,
+  // et ramenait tous les « Agent d'entretien d'ascenseurs », « de la voie ferrée »...
+  var courant = typeof intituleCourant === 'function' ? intituleCourant(q) : null;
+  var officiels = courant ? [courant.metier].concat(courant.aussi).filter(Boolean).map(function (n) { return normaliserTexte(n); }) : [];
   function rangDans(norm) {
     var meilleur = 9;
     variantes.forEach(function (v) {
+      if (v !== q && norm !== v && officiels.indexOf(v) !== -1) { return; }
       var mots = v.split(/\s+/).filter(Boolean);
       if (!mots.every(function (mot) { return norm.indexOf(mot) !== -1; })) { return; }
       var rang = norm.indexOf(v) === 0 ? 0 : (norm.indexOf(' ' + v) !== -1 || norm.indexOf('-' + v) !== -1 ? 1 : (norm.indexOf(v) !== -1 ? 2 : 3));

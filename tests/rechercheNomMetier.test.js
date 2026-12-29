@@ -64,3 +64,7 @@ test('chaque métier cité par les mots de tous les jours existe', () => {
     t.mots.forEach((m) => assert.match(m, /^[a-z ]+$/, m));
   });
 });
+
+test('29/12/2026 : le nom officiel ajouté pour un mot de tous les jours ne ramène pas tous les « Agent d’entretien de... »', () => {
+  assert.match(lire('js/app.js'), /if \(v !== q && norm !== v && officiels\.indexOf\(v\) !== -1\) \{ return; \}/);
+});

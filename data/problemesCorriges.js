@@ -9,6 +9,12 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-29', origine: 'nous', titre: 'Recherche : des métiers hors sujet pour « femme de ménage »',
+    signale: 'En cherchant « femme de ménage », des métiers comme agent d’entretien d’ascenseurs ou de la voie ferrée étaient proposés.',
+    corrige: 'La recherche montre maintenant les métiers du ménage.' },
+  { date: '2026-12-29', origine: 'nous', titre: 'Explorer les métiers : deux phrases qui se contredisaient',
+    signale: 'Avec des choix dans plusieurs directions, l’écran pouvait aussi dire que la liste était étroite et bien ciblée.',
+    corrige: 'Dans ce cas, aucun niveau de précision n’est plus annoncé.' },
   { date: '2026-12-29', origine: 'nous', titre: 'Recherche de l’accueil : les métiers proposés étaient tout en bas',
     signale: 'En écrivant une envie, comme « travailler dehors », il fallait descendre loin sous les adresses pour voir les métiers proposés.',
     corrige: 'Quand aucun métier ne porte ce nom, les métiers proposés apparaissent maintenant avant les adresses.' },

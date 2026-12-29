@@ -1,5 +1,10 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 29/12/2026 : deux défauts trouvés en rejouant les parcours (CORRIGÉS le 29/12/2026, en ligne)
+
+1. Recherche (accueil et « Chercher un métier ») : « femme de ménage » ramenait tous les « Agent d’entretien de… » (ascenseurs, voie ferrée), car le nom officiel ajouté pour ce mot était cherché comme un début de nom. Il ne vaut plus que pour le nom exact (`rechercherDansRepertoireElargi`). Mesuré sur les 61 intitulés de tous les jours. Effets moins bons, assumés : « ouvrier du bâtiment » ne montre plus les variantes de maçon ni « Coffreur » ; « ménagère » seul fait remonter « Soigneur de ménagerie ».
+2. « Explorer les métiers » : « Piste précise, la liste est étroite et bien ciblée » s’affichait avec « Vos choix vont dans plusieurs directions ». Dans ce cas, ni bandeau de niveau ni légende des niveaux.
+
 ## 29/12/2026 : « Votre profil », métiers à peu d'offres non filtrés quand on les teste un par un (constaté, sans effet gênant)
 
 `_cmMetiersRares([nom])` rend toujours vide : `cmlMettreAPart` ne met jamais à part le seul métier d'une liste. Les métiers proches **accessibles** à peu d'offres passent donc le filtre de `_cmProchesOfficiels` ; ils restent bien annoncés dans le groupe « Métiers avec peu d'offres ». Laissé tel quel (le corriger retirerait des métiers de la page). Les métiers proches **avec formation** utilisent `cmlPeuOffres` et sont bien filtrés.
