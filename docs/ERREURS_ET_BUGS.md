@@ -1,5 +1,9 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 29/12/2026 : « Votre profil », métiers à peu d'offres non filtrés quand on les teste un par un (constaté, sans effet gênant)
+
+`_cmMetiersRares([nom])` rend toujours vide : `cmlMettreAPart` ne met jamais à part le seul métier d'une liste. Les métiers proches **accessibles** à peu d'offres passent donc le filtre de `_cmProchesOfficiels` ; ils restent bien annoncés dans le groupe « Métiers avec peu d'offres ». Laissé tel quel (le corriger retirerait des métiers de la page). Les métiers proches **avec formation** utilisent `cmlPeuOffres` et sont bien filtrés.
+
 ## 29/12/2026 : recherche de l'accueil, métiers « par le sens » hors sujet (CORRIGÉ, en ligne)
 
 « Conduire un camion » proposait Grutier et Moniteur auto-école, « aider les gens » un médiateur judiciaire : l'accueil utilisait un ancien moteur (`rechercherMetiersDepuisTexte`), différent de celui de « Chercher un métier ». Correction : un seul moteur, `cmpMetiersParSens` (`modules/comprendre-les-metiers/parMetier.js`). Écartés sur l'accueil : les noms qui contiennent seulement le texte (« sport » dans « transport ») et, quand la recherche a d'autres résultats, les mots pris un par un (« lettre de motivation » donnait « Peintre en bâtiment »). Trois expressions ajoutées (relation client, travail manuel, les chiffres). Comparaison faite sur 50 recherches avant de toucher au code.

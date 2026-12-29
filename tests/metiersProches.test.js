@@ -30,3 +30,18 @@ test('consigne 1120 : au moins deux points communs, et le même secteur d’abor
   assert.ok(aide.length > 0 && !aide.includes('Assistant de service juridique'));
   assert.strictEqual(fiche(aide[0]).secteur, fiche('Aide-soignant').secteur);
 });
+
+test('29/12/2026 : à part, ceux qui demandent une formation courte (aide-soignant après agent hospitalier)', () => {
+  require('../data/rome/fiche_J.js');
+  const ash = fiche('Agent de service hospitalier (ASH)');
+  const libres = M.metiersProchesOfficiels([ash], codes, 5, null).map((x) => x.nom);
+  const l = M.metiersProchesOfficiels([ash], codes, 3, null, null, true);
+  assert.ok(!libres.includes('Aide-soignant'));
+  assert.ok(l.some((x) => x.nom === 'Aide-soignant'), l.map((x) => x.nom).join(', '));
+  assert.ok(l.length <= 3 && l.every((x) => x.formation && x.depuis === ash.nom));
+  const plafond = M.niveauAccesMetier(ash);
+  l.forEach((x) => { const n = M.niveauAccesMetier(fiche(x.nom)); assert.ok(n > plafond && n <= 4, x.nom + ' : niveau ' + n); });
+  // Une personne qui a déjà le bac : aide-soignant est à sa portée, il passe dans les métiers accessibles.
+  assert.ok(!M.metiersProchesOfficiels([ash], codes, 3, 4, null, true).some((x) => x.nom === 'Aide-soignant'));
+  assert.ok(M.metiersProchesOfficiels([ash], codes, 10, 4).some((x) => x.nom === 'Aide-soignant'));
+});

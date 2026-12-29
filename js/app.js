@@ -14322,14 +14322,23 @@ function _cmProchesOfficiels() {
       if (pageActuelle === 'revelation') { var y = window.scrollY; pageRevelation(true); window.scrollTo(0, y); }
     });
   });
-  return metiersProchesOfficiels(exercees, function (code) { var f = _cmFicheOfficielle(code); return f && f.p; }, 5, gmNiveauCourant(),
-    function (nom) { return !_cmRetireDuProjet(nom) && !_cmMetiersRares([nom]).length && !_cmRefusDe(nom).length; });
+  var codes = function (code) { var f = _cmFicheOfficielle(code); return f && f.p; };
+  var garder = function (nom) { return !_cmRetireDuProjet(nom) && !_cmMetiersRares([nom]).length && !_cmRefusDe(nom).length; };
+  var libres = metiersProchesOfficiels(exercees, codes, 5, gmNiveauCourant(), garder);
+  // En plus, trois au plus qui demandent une formation courte : sans eux, « aide-soignant » n'apparaissait pas à qui est agent hospitalier.
+  // Ni poste de chef (il demande surtout de l'expérience), ni métier à peu d'offres : se former pour lui serait un pari.
+  // (cmlPeuOffres directement : le classement d'une liste ne met jamais à part un métier seul.)
+  var peuDOffres = function (nom) { var f = metierParNom(nom); return typeof cmlPeuOffres === 'function' && cmlPeuOffres({ nom: nom, rome: f && f.rome, noteSansFiche: !f || f.noteSansFiche }, function () { return false; }); };
+  return libres.concat(metiersProchesOfficiels(exercees, codes, 3, gmNiveauCourant(), function (nom) {
+    return garder(nom) && !gmPosteDeChef(nom) && !peuDOffres(nom) && !libres.some(function (x) { return x.nom === nom; });
+  }, true));
 }
 // La mention écrite sur la carte d'un métier : déjà exercé, ou proche d'un métier exercé.
 function _cmMention(nom) {
   if (_cmNomsExerces().indexOf(nom) !== -1) { return 'Vous avez déjà exercé ce métier.'; }
   var proche = _cmProcheDe(nom);
-  return proche ? 'Proche de « ' + proche + ' », d’après France Travail.' : '';
+  if (!proche) { return ''; }
+  return 'Proche de « ' + proche + ' », d’après France Travail.' + (_cmProchesOfficiels().some(function (x) { return x.nom === nom && x.formation; }) ? ' Il demande souvent une formation.' : '');
 }
 function _cmProcheDe(nom) {
   var p = _cmProchesOfficiels().filter(function (x) { return x.nom === nom; })[0];
@@ -14373,7 +14382,8 @@ function _cmMoteur(max) {
   var r = metiersProposes(construireProfil(), max, vise && vise.rome ? vise.rome.slice(0, 3) : null, envies);
   _cmDegre = r.degre;
   // Consigne 1120 : quand des métiers proches officiels existent, aucun métier tiré au sort ne les accompagne.
-  if (_cmSansProximite() && _cmProchesOfficiels().length) { _cmDegre = 'solide'; return []; }
+  // (Ceux qui demandent une formation ne comptent pas ici : seuls, ils ne laisseraient rien d'accessible tout de suite.)
+  if (_cmSansProximite() && _cmProchesOfficiels().some(function (x) { return !x.formation; })) { _cmDegre = 'solide'; return []; }
   return r.liste;
 }
 function _cmSansProximite() { return _cmDegre === 'debutants' || _cmDegre === 'rien'; }

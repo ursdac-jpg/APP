@@ -660,3 +660,11 @@ Repères écrits pour tous les métiers (`outils/verification/reperes_essai.json
 27 profils inventés sur l’application en ligne : aucune liste vide, de 4 à 13 métiers à portée. Métiers ajoutés et métiers de la liste, mêlés et jugés ensemble (ChatGPT sans compte, 9 profils) : **17 ajouts retenus sur 29 (59 %)**, contre **19 sur 29 (66 %)** pour la liste. Les ajouts apportent du choix, pas des points.
 
 Encore raté : avec « des animaux de compagnie » et « Vendeur en animalerie », la liste propose des vendeurs de vêtements, de sport et de meubles ; les métiers d’animaux à peu d’offres (toiletteur, éleveur) sont dans le bloc replié. Listes faibles : journalisme, événementiel, communication.
+
+## 29/12/2026 : métiers proches officiels qui demandent une formation (codé)
+
+- **Constat** : la règle « pas plus d’études que le métier exercé » (consigne 1120) cachait « aide-soignant » à un agent de service hospitalier.
+- **Fait** : trois métiers proches officiels au plus qui demandent une formation courte (un niveau au-dessus, ou jusqu’au bac sans diplôme), sans poste de chef ni métier à peu d’offres.
+- **Mesuré** sur 19 parcours, avec et sans niveau indiqué : aucun métier disparu. Gains nets : aide-soignant (agent hospitalier), auxiliaire de puériculture (petite enfance), plaquiste et poseur de sols (manœuvre). Peu de changement pour l’employée de ménage (déjà montrés par le même domaine).
+- **Limites** : « secrétaire médicale » apparaît pour l’agent hospitalier (lien officiel) ; « accompagnant éducatif » reste absent pour lui (aucun lien officiel).
+

@@ -2814,7 +2814,9 @@ function metiersProposes(profil, nombreMax, domaineVise, envies) {
 // Trois garde-fous : pas plus d'études que le métier exercé ET que la personne ; au moins deux points communs (la liste officielle
 // va parfois loin : aide-soignant vers service juridique) ; le même secteur d'abord, les autres ensuite selon le nombre d'offres.
 // Tour à tour entre les métiers exercés.
-function metiersProchesOfficiels(exercees, codesProches, max, niveauPersonne, garder) {
+// avecFormation (29/12/2026) : au lieu des métiers déjà à portée, ceux qui demandent une formation courte (un niveau au-dessus,
+// ou jusqu'au bac sans diplôme : la même limite que le groupe « Avec une formation »), comme aide-soignant après agent hospitalier.
+function metiersProchesOfficiels(exercees, codesProches, max, niveauPersonne, garder, avecFormation) {
   var liste = Array.isArray(exercees) ? exercees : [];
   var vus = {};
   liste.forEach(function (f) { if (f.rome) { vus[f.rome] = true; } });
@@ -2832,7 +2834,8 @@ function metiersProchesOfficiels(exercees, codesProches, max, niveauPersonne, ga
     }).filter(function (m) {
       if (!m || vus[m.rome]) { return false; }
       var niveau = niveauAccesMetier(m);
-      if (niveau !== null && plafond !== null && niveau > plafond) { return false; }
+      var audessus = niveau !== null && plafond !== null && niveau > plafond;
+      if (avecFormation ? !(audessus && (niveau - plafond === 1 || (plafond === 2 && niveau <= 4))) : audessus) { return false; }
       return points(m).filter(function (x) { return siens.indexOf(x) !== -1; }).length >= 2 && (!garder || garder(m.nom));
     });
     var voisins = candidats.filter(function (m) { return m.secteur === f.secteur; });
@@ -2849,7 +2852,7 @@ function metiersProchesOfficiels(exercees, codesProches, max, niveauPersonne, ga
         avance = true;
         if (vus[fiche.rome]) { continue; }
         vus[fiche.rome] = true;
-        choisis.push({ nom: fiche.nom, depuis: file.depuis });
+        choisis.push(avecFormation ? { nom: fiche.nom, depuis: file.depuis, formation: true } : { nom: fiche.nom, depuis: file.depuis });
         break;
       }
     }
