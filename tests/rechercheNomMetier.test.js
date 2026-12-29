@@ -48,6 +48,16 @@ test('accueil : les métiers proposés par le sens sont ceux de « Chercher un m
   assert.match(lire('js/app.js'), /metiersSuggeres = cmpMetiersParSens\(texte, groupes\.length > 0\)/);
 });
 
+test('accueil : sans métier trouvé par son nom, les métiers proposés passent avant « Qui fait quoi »', () => {
+  const placer = (liste) => vm.runInContext('cmpPlacerParSens(' + JSON.stringify(liste) + ', { type: "metier_suggere" })', bac).map((g) => g.categorie || g.type);
+  const frein = { type: 'frein', categorie: 'Freins' }, qfq = { type: 'module', categorie: 'Qui fait quoi' }, lex = { type: 'lexique', categorie: 'Lexique' };
+  assert.deepEqual([...placer([frein, qfq, lex])], ['Freins', 'metier_suggere', 'Qui fait quoi', 'Lexique']);
+  assert.deepEqual([...placer([lex])], ['metier_suggere', 'Lexique']);
+  assert.deepEqual([...placer([{ type: 'metier', categorie: 'Métiers' }, qfq])], ['Métiers', 'Qui fait quoi', 'metier_suggere']);
+  assert.deepEqual([...placer([qfq, { type: 'urgence', categorie: 'Urgence' }])], ['Qui fait quoi', 'Urgence', 'metier_suggere']);
+  assert.match(lire('js/app.js'), /cmpPlacerParSens\(groupes, \{/);
+});
+
 test('chaque métier cité par les mots de tous les jours existe', () => {
   vm.runInContext('MOTS_DE_TOUS_LES_JOURS', bac).forEach((t) => {
     t.fiches.forEach((nom) => assert.ok(M.metierParNom(nom), nom));

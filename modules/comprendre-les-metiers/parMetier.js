@@ -186,6 +186,20 @@ function cmpMetiersParSens(texte, autreChoseTrouvee) {
   return cmpRechercher(texte).filter(function (x) { return x.parMot ? !autreChoseTrouvee : (x.rang < 1 || x.rang >= 3.5); }).map(function (x) { return x.fiche; });
 }
 
+// Où mettre ce groupe (29/12/2026) : quand aucun métier n'est trouvé par son nom, avant les adresses et les pages à lire (sinon il se trouvait
+// plusieurs écrans plus bas). L'aide sur ce qui freine reste devant ; avec une aide d'urgence, ou des métiers trouvés par leur nom, il reste en bas.
+function cmpPlacerParSens(groupes, sens) {
+  var place = groupes.length;
+  if (!groupes.some(function (g) { return g.type === 'metier' || g.type === 'urgence'; })) {
+    for (var i = 0; i < groupes.length; i++) {
+      var g = groupes[i];
+      if (['cadre', 'lexique', 'annuaire'].indexOf(g.type) !== -1 || ['Comprendre le cadre', 'Comprendre les chiffres', 'Qui fait quoi'].indexOf(g.categorie) !== -1) { place = i; break; }
+    }
+  }
+  groupes.splice(place, 0, sens);
+  return groupes;
+}
+
 // Une ligne de métier (nom, précision, secteur) avec « Voir la fiche » : page « Pourquoi ils recrutent ».
 function _cmpLigneMetier(nom, sous, secteur) {
   return '<div class="cml-ligne"><div><b>' + cmvE(nom) + '</b>' +

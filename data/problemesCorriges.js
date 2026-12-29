@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-29', origine: 'nous', titre: 'Recherche de l’accueil : les métiers proposés étaient tout en bas',
+    signale: 'En écrivant une envie, comme « travailler dehors », il fallait descendre loin sous les adresses pour voir les métiers proposés.',
+    corrige: 'Quand aucun métier ne porte ce nom, les métiers proposés apparaissent maintenant avant les adresses.' },
   { date: '2026-12-29', origine: 'nous', titre: 'Recherche de l’accueil : des métiers qui ne répondaient pas à la phrase',
     signale: 'En écrivant « conduire un camion » ou « aider les gens » sur l’accueil, les métiers proposés en bas des résultats correspondaient mal.',
     corrige: 'L’accueil propose maintenant les mêmes métiers que « Chercher un métier » : chauffeur pour conduire, aide à la personne pour aider.' },

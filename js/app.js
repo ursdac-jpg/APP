@@ -1322,7 +1322,7 @@ function _rechercheGroupesERIP(texte) {
   groupes.forEach(function (g) { if (g.type === 'metier') { g.resultats.forEach(function (m) { idsMetiersExacts[m.id] = true; metiersDejaEnCarte[pmcCleMetier(m, ficheParCodeRome)] = true; }); } });
   var metiersSuggeres = cmpMetiersParSens(texte, groupes.length > 0).filter(function (m) { return !idsMetiersExacts[m.id] && !metiersDejaEnCarte[pmcCleMetier(m, ficheParCodeRome)]; }).slice(0, 5);
   if (metiersSuggeres.length) {
-    groupes.push({ categorie: 'Métiers qui pourraient vous correspondre', icone: '🎯', resultats: metiersSuggeres, type: 'metier_suggere' });
+    cmpPlacerParSens(groupes, { categorie: 'Métiers qui pourraient vous correspondre', icone: '🎯', resultats: metiersSuggeres, type: 'metier_suggere' });
   }
   return groupes;
 }
