@@ -497,11 +497,12 @@ cmvEnregistrerVue('resultats2', {
     var egalites = cmlEgalitesEnTete(pcts), vedette = principaux.length && !varies ? cmlVedetteAutorisee(N, egalites) : { oui: false, raison: '' };
     var h = intro + donnerAvis +
       _cmaBlocEvites(etat, tous) +
-      cmvBandeauNiveau(N) +
+      // Aucun métier trouvé : aucun niveau n'est annoncé (jamais « Piste précise » au-dessus d'une liste vide).
+      (liste.length ? cmvBandeauNiveau(N) : '') +
       (varies ? _cmaBlocPriorites(etat, principaux, N) : _cmaMessageDirections(etat)) +
       (principaux.length ? cmvEncart('bi-bar-chart', cmvPluriel(principaux.length, 'métier') + (principaux.length > 1 ? ' retrouvent' : ' retrouve') + (cmlChoixMinimum(N) < N ? ' au moins ' + cmlChoixMinimum(N) + ' de vos ' + N + ' choix' : ' vos choix') + (egalites > 1 ? ', dont <b>' + cmvPluriel(egalites, 'métier') + '</b> à égalité en tête à ' + pcts[0] + ' %' : '') + '. Ce sont des pistes à explorer, pas une réponse unique.') : '');
     if (!liste.length) {
-      return h + gmBlocEcartesHTML() + cmvEncart('bi-info-circle', '<b>Avec ces choix, notre base ne reconnaît aucun métier.</b> Cela ne veut pas dire qu’il n’existe pas : seulement que nous ne le connaissons pas.' + ' Vous pouvez retirer un choix ou en changer pour voir ce qui ressort.', true) + cmvLegendeNiveaux(N);
+      return h + gmBlocEcartesHTML() + cmvEncart('bi-info-circle', '<b>Avec ces choix, notre base ne reconnaît aucun métier.</b> Cela ne veut pas dire qu’il n’existe pas : seulement que nous ne le connaissons pas.' + ' Vous pouvez retirer un choix ou en changer pour voir ce qui ressort.', true);
     }
     // « Des situations concrètes » (consigne 1104) : une liste rangée selon les réponses n'a plus de « première proposition ».
     sitPreparer(etat, 'envies', 'envies:' + JSON.stringify(_cmaChoixPourMoteur(etat)), principaux.slice(0, 60).map(function (m) { return m.rome; }));

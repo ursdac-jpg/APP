@@ -176,9 +176,10 @@ function cmrNoteur(choix, aimes, refus) {
 }
 
 // ---------------- La liste refaite, en tête des résultats ('' tant que rien ne « parle ») ----------------
-function cmrBlocResultats(etat) {
+// Le calcul de la liste refaite, sans rien afficher : lu par l’écran ci-dessous ET par « Ma synthèse » (null tant que rien ne « parle »).
+function _cmrCalculRefait(etat) {
   var oui = cmrMesAvis(etat, 'oui');
-  if (!oui.length) { return ''; }
+  if (!oui.length) { return null; }
   _cmrChargerMobilites();
   var options = _cmrOptions(etat, oui);
   options.max = Infinity;            // au complet : d'autres métiers prennent la place de ceux qui passent plus bas
@@ -216,11 +217,31 @@ function cmrBlocResultats(etat) {
   // pas). Il est retiré sans être remplacé par un métier plus faible ; s’il ne resterait presque rien, la liste est gardée telle quelle.
   var justes = d.devant.filter(function (x) { return !cmrSansAucunChoix(x.m, etat.choix); });
   if (justes.length >= 3) { d.devant = justes; }
-  var mention = function (x) { return 'Proche de « ' + cmvE(x.de.nom) + ' », qui vous parle.'; };
   // Consigne 1181 : la liste est complétée jusqu’à CMR_VISES métiers par des pistes à regarder, dans un groupe à part.
   var montres = aPortee ? d.devant.filter(aPortee) : d.devant;
   var aussi = (r.aussi || []).filter(function (x) { return (!aPortee || aPortee(x)) && !cmrGestes(x.m).some(function (a) { return (_cmrEtat(etat).depart || []).indexOf(a) !== -1; }); })
     .slice(0, Math.max(0, CMR_VISES - montres.length));
+  return { oui: oui, options: options, animaux: animaux, enTete: enTete, r: r, d: d, niveau: niveau, aussi: aussi, aPortee: aPortee };
+}
+
+// Les fiches de la liste que la personne voit, dans son ordre : animaux, métiers à portée, pistes à regarder, puis les autres métiers proches.
+function cmrMetiersMontres(etat) {
+  var c = _cmrCalculRefait(etat);
+  if (!c) { return []; }
+  var aPortee = c.aPortee || function () { return true; };
+  // Comme à l’écran : parmi les métiers à portée, ceux accessibles avec le niveau de la personne d’abord.
+  var maintenant = function (x) { return c.niveau !== null && gmGroupe({ nom: x.m.nom, code: x.m.rome, niveau: cmlNiveauDeMetier(x.m) }, c.niveau, gmParcours()).cle === 'maintenant'; };
+  var devant = c.d.devant.filter(aPortee);
+  devant = devant.filter(maintenant).concat(devant.filter(function (x) { return !maintenant(x); }));
+  var liste = c.animaux.concat(devant, c.aussi, c.d.devant.filter(function (x) { return !aPortee(x); })), vus = {};
+  return liste.map(function (x) { return x.m; }).filter(function (m) { if (vus[m.nom]) { return false; } vus[m.nom] = true; return true; });
+}
+
+function cmrBlocResultats(etat) {
+  var c = _cmrCalculRefait(etat);
+  if (!c) { return ''; }
+  var oui = c.oui, options = c.options, animaux = c.animaux, enTete = c.enTete, r = c.r, d = c.d, niveau = c.niveau, aussi = c.aussi;
+  var mention = function (x) { return 'Proche de « ' + cmvE(x.de.nom) + ' », qui vous parle.'; };
   var proches = niveau === null ? _cmrGrille(gmChefsEnDernier(d.devant, function (x) { return { nom: x.m.nom, code: x.m.rome }; }, gmParcours()).map(function (x) { return _cmrCarte(x.m, etat, { mention: mention(x) }); }))
     : gmGroupesHTML('avis', d.devant.map(function (x) { return { nom: x.m.nom, x: x }; }), function (e) { return { nom: e.nom, code: e.x.m.rome, niveau: cmlNiveauDeMetier(e.x.m) }; }, niveau,
       function (e) { return _cmrCarte(e.x.m, etat, { mention: mention(e.x) }); });

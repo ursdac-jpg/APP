@@ -12,6 +12,13 @@ var SYN_NB_METIERS_AFFICHES = { 2: 5, 3: 6 };
 function _synPastilleEtat(fait, texteFait) {
   return '<span class="cml-etat ' + (fait ? 'fait' : 'afaire') + '">' + (fait ? (texteFait || 'Fait') : 'Pas encore fait') + '</span>';
 }
+// Les métiers du passage 2 : ceux que la personne a sous les yeux. Dès qu'un métier « parle », c'est la liste faite autour de ses réponses (avec les métiers
+// qui parlent en tête) ; sinon celle des seuls choix. Une seule source pour la page, le recoupement, la feuille et la demande à l'assistant.
+function synMetiersEnvies(etat) {
+  var oui = typeof cmrMesAvis === 'function' && etat.reactions ? cmrMesAvis(etat, 'oui') : [];
+  if (!oui.length) { return { suivis: false, liste: _cmaListeMetiers(etat) }; }
+  return { suivis: true, oui: oui, liste: cmrMetiersMontres(etat) };
+}
 // Consigne 1123 : les métiers marqués « Ça me parle », à retenir d'ici aussi.
 function _synCeuxQuiParlent(etat) {
   var oui = typeof cmrMesAvis === 'function' && etat.reactions ? cmrMesAvis(etat, 'oui') : [];
@@ -86,14 +93,15 @@ function _synBlocPassage2(etat) {
     return h + _synInvite('Ce passage n’est pas encore fait. Le faire rend votre synthèse plus précise : vos envies donnent le lieu, ce qui serait facile ou difficile, et des métiers très proches de vos choix. Rien n’est obligatoire.', 'Choisir mes envies', 'actions') + '</div>';
   }
   // Filtre de formation (A4b) : les métiers cachés ne sont jamais retirés de l'ordre, seulement non montrés.
-  var ap2 = synAppliquerFormation(_cmaListeMetiers(etat).slice(0, 300).map(function (m) { return { nom: m.nom, niveau: cmlNiveauDeMetier(m), m: m }; }), synEtat().formation, SYN_NB_METIERS_AFFICHES[2], (synRetenu(2) || {}).nom);
+  var envies = synMetiersEnvies(etat);
+  var ap2 = synAppliquerFormation(envies.liste.slice(0, 300).map(function (m) { return { nom: m.nom, niveau: cmlNiveauDeMetier(m), m: m }; }), synEtat().formation, SYN_NB_METIERS_AFFICHES[2], (synRetenu(2) || {}).nom);
   var liste = ap2.visibles.map(function (x) { return x.m; });
   h += _cmaBlocChoix(etat) + _synLigneRetenu(2) + _synBlocFiltreFormation(2, ap2.caches) +
     _synCeuxQuiParlent(etat) +
-    '<p class="cml-note mb-1 mt-2">Les métiers qui retrouvent le plus de vos choix. Retenez celui qui vous attire le plus (un seul) :</p>' +
+    '<p class="cml-note mb-1 mt-2">' + (envies.suivis ? 'Les métiers proches de ceux qui vous parlent.' : 'Les métiers qui retrouvent le plus de vos choix.') + ' Retenez celui qui vous attire le plus (un seul) :</p>' +
     liste.map(function (m) {
       var pct = Math.max(0, Math.min(100, Math.round(m.score || 0)));
-      return _synLigneMetier(2, m.nom, m.rome, '<span class="cml-pill">Retrouve ' + pct + ' % de mes choix</span> ', '<span class="cml-pill">Niveau d’accès : ' + cmlLibelleNiveauAcces(cmlNiveauDeMetier(m), m.rome) + '</span>');
+      return _synLigneMetier(2, m.nom, m.rome, envies.suivis ? '' : '<span class="cml-pill">Retrouve ' + pct + ' % de mes choix</span> ', '<span class="cml-pill">Niveau d’accès : ' + cmlLibelleNiveauAcces(cmlNiveauDeMetier(m), m.rome) + '</span>');
     }).join('') +
     '<div style="margin-top:.6rem"><button type="button" class="btn btn-outline-primary" data-cml="synChemin" data-chemin="actions"><i class="bi bi-list-ul" aria-hidden="true"></i> Voir tous les métiers proposés</button></div>';
   return h + '</div>';
@@ -217,7 +225,8 @@ function _synListesPassages(etat, misDeCote) {
   var cote = Array.isArray(misDeCote) ? misDeCote : [];
   var r1 = cote.indexOf(1) === -1 ? synRetenu(1) : null, r2 = cote.indexOf(2) === -1 ? synRetenu(2) : null, r3 = cote.indexOf(3) === -1 ? synRetenu(3) : null;
   var N = (cote.indexOf(2) === -1 && typeof _cmaNombreChoix === 'function') ? _cmaNombreChoix(etat) : 0;
-  var l2 = N > 0 ? _cmaListeMetiers(etat).slice(0, SYN_TOP.p2).map(function (m) { return { nom: m.nom, score: Math.round(m.score || 0) }; }) : [];
+  var envies = N > 0 ? synMetiersEnvies(etat) : null;
+  var l2 = envies ? (envies.suivis ? envies.oui.concat(envies.liste) : envies.liste).slice(0, SYN_TOP.p2).map(function (m) { return { nom: m.nom, score: envies.suivis ? null : Math.round(m.score || 0) }; }) : [];
   var q = cote.indexOf(3) === -1 ? (etat.q && etat.q.resultat) : null;
   var l3 = (q && q.calcul.etat !== 'peu_reponses') ? _synCourantsDAbord(gmSansEcartes(cmlMetiersPourLettres(q.calcul.lettresPourMetiers), function (x) { return x.metier.nom; })).slice(0, SYN_TOP.p3).map(function (x) { return { nom: x.metier.nom }; }) : [];
   var dans = function (liste, r) { return liste.some(function (x) { return synNormaliser(x.nom) === synNormaliser(r.nom); }); };

@@ -2099,6 +2099,10 @@ var _AESH = "Accompagnant d'élèves en situation de handicap (AESH)";
 var INTITULES_COURANTS = {
   'femme de menage': _MENAGE, 'homme de menage': _MENAGE, 'agent de menage': _MENAGE, 'menagere': _MENAGE,
   'aide menagere': 'Employé de ménage à domicile',
+  // Consigne du 29/12/2026 : « Garde d'enfants » seul, « ASH en EHPAD » et « AVS » (auxiliaire de vie sociale ou scolaire : les deux domaines, sans choisir).
+  "garde d'enfants": "Garde d'enfants à domicile", 'garde d enfants': "Garde d'enfants à domicile", 'garde enfants': "Garde d'enfants à domicile",
+  'ash en': 'Agent de service hospitalier (ASH)', 'ash a': 'Agent de service hospitalier (ASH)',
+  'avs': ['Assistant de vie aux familles (ADVF)', _AESH],
   'nounou': "Garde d'enfants à domicile", "gardienne d'enfants": "Garde d'enfants à domicile", 'gardienne d enfants': "Garde d'enfants à domicile",
   'auxiliaire de vie': 'Assistant de vie aux familles (ADVF)', 'auxiliaire de vie scolaire': _AESH,
   "auxiliaire de vie aupres d'enfants": "Auxiliaire de vie sociale auprès d'enfants",
@@ -2777,11 +2781,20 @@ function _voisinsDuDomaine(profil, domaineVise) {
     .filter(function (m) { return m.score === 0; })
     .sort(function (a, b) { return rang(a) - rang(b) || offresDuMetier(b) - offresDuMetier(a); });
 }
+// Un métier qui travaille D’ABORD avec des animaux (« Négociant en bétail ») n’est pas proposé à partir du seul domaine officiel à une personne qui
+// n’a jamais montré d’animaux et ne partage aucune autre matière avec lui (vendeur en alimentation : 29/12/2026).
+var _ACTIVITES_ANIMAUX = ["animaux_compagnie", "chevaux", "elevage_ferme", "abeilles", "soins_veterinaires"];
+function animauxJamaisMontres(metier, profil) {
+  var siennes = (metier && metier.activites) || [], montrees = (profil && profil.activites) || [];
+  var animal = function (a) { return _ACTIVITES_ANIMAUX.indexOf(a) !== -1; };
+  if (!animal(siennes[0]) || montrees.some(animal)) { return false; }
+  return !matieresPrecises(siennes).some(function (a) { return !animal(a) && montrees.indexOf(a) !== -1; });
+}
 // Rend { degre: 'solide' | 'un-point' | 'debutants', liste }. Jamais une liste vide : sans point concret, les métiers ouverts aux débutants.
 function metiersProposes(profil, nombreMax, domaineVise, envies) {
   var domaines = ((profil && profil.experience && profil.experience.domaines) || []).concat(domaineVise ? [domaineVise] : []);
   var montre = _profilAvecMatieresExercees(profil);
-  var avecMatiere = function (m) { return !matiereAbsente(m, montre); };
+  var avecMatiere = function (m) { return !matiereAbsente(m, montre) && !animauxJamaisMontres(m, montre); };
   var tous = rechercherMetiers(profil, baseMetiers.length).filter(avecMatiere);
   var secteurs = domaineVise === 'D12' ? [] : ((profil && profil.experience && profil.experience.secteurs) || []);
   var parDegre = function (d) { return tous.filter(function (m) { return degreDeProposition(m, domaines, secteurs) === d; }).slice(0, nombreMax); };
@@ -13192,6 +13205,7 @@ if (typeof module !== "undefined" && module.exports) {
     comparerMetiersParScore: comparerMetiersParScore,
     rechercherMetiers: rechercherMetiers,
     matiereAbsente: matiereAbsente,
+    animauxJamaisMontres: animauxJamaisMontres,
     matieresPrecises: matieresPrecises,
     metiersProposes: metiersProposes, rechercherMetiersDebutants: rechercherMetiersDebutants,
     metiersProchesOfficiels: metiersProchesOfficiels,

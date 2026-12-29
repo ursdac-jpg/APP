@@ -1,5 +1,19 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 29/12/2026 : métiers proposés, six défauts constatés en jouant des profils inventés (CORRIGÉS le 29/12/2026)
+
+1. « Ma synthèse » : la demande à l’assistant ne contient pas les « Ça me parle / Pas pour moi » ; elle envoie le classement des seuls choix, différent de la liste vue (« Socio-coiffeur » en tête au lieu d’« Agent d’accueil touristique »). `syntheseLecture.js` ne lit que `_cmaListeMetiers`.
+2. « Ma synthèse » : « ces choix ne se retrouvent pas dans le métier » ignore la seconde description de la fiche (`signatureRome`) : « Accueillir » et « Informer » sont dits absents d’« Agent d’accueil ». `synChoixNonRetrouves`.
+3. « Partir de vos envies » : avec des choix dans plusieurs directions (bureau, plantes, animaux), la liste des seuls choix est vide mais annoncée « Piste précise, niveau 4 sur 4, liste étroite et bien ciblée ».
+4. Parcours CV : « Garde d’enfants », saisi tel quel, n’est pas compté comme métier exercé (« Baby-sitter » et « Garde d’enfants à domicile » le sont). `fichesExercees`.
+5. Parcours CV : « ASH en EHPAD » et « AVS » ne sont pas reconnus.
+6. Parcours CV : « Négociant en bétail » proposé en troisième à une vendeuse en boulangerie.
+
+Règle : un parcours se vérifie jusqu’à la synthèse et jusqu’à la demande copiée, pas seulement jusqu’à la liste.
+
+Corrections (tests : `tests/defautsMetiersProposes.test.js`) : liste unique `synMetiersEnvies` pour la page, la feuille et la demande ; les deux descriptions de la fiche comparées ; ni bandeau ni légende de niveau sur une liste vide ; intitulés ajoutés à `INTITULES_COURANTS` ; `animauxJamaisMontres` (le « Négociant en bétail » venait des métiers du même domaine officiel).
+
+
 ## 28/12/2026 : « Qui fait quoi » : des structures « à vérifier » restent montrées au public (CORRIGÉ le 28/12/2026)
 Symptôme : 278 lignes de `a-verifier.txt` désignent une structure avec son adresse, et l’application la montre quand même (exemple : `aformac-bellac-87`).
 Cause : `mtAppliquerVerification` (`modules/mon-territoire/logique.js`) ne cache une structure que si la ligne a une adresse vide ; pour « lieux » l’adresse n’est jamais comparée (depuis le 16/12/2026). Le test ne couvre que le cas sans adresse.

@@ -174,7 +174,8 @@ function synChoixNonRetrouves(choix, fiche) {
   var sortie = [];
   if (!choix || !fiche) { return sortie; }
   ['activites', 'actions', 'environnement'].forEach(function (cle) {
-    var chez = Array.isArray(fiche[cle]) ? fiche[cle] : [];
+    // Une fiche a deux descriptions (la sienne et celle du ROME, signatureRome) : le classement lit les deux, la comparaison aussi.
+    var chez = (Array.isArray(fiche[cle]) ? fiche[cle] : []).concat((fiche.signatureRome && Array.isArray(fiche.signatureRome[cle])) ? fiche.signatureRome[cle] : []);
     (Array.isArray(choix[cle]) ? choix[cle] : []).forEach(function (id) {
       if (chez.indexOf(id) === -1) { sortie.push({ cle: cle, id: id }); }
     });

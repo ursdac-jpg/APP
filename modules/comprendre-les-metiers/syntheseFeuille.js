@@ -40,7 +40,8 @@ function synHtmlFeuille(etat) {
       (d.p2.faciles.length ? '<li><b>Je ferais facilement :</b> ' + d.p2.faciles.map(_synF).join(', ') + '</li>' : '') +
       (d.p2.difficiles.length ? '<li><b>Ce qui serait difficile :</b> ' + d.p2.difficiles.map(_synF).join(', ') + '</li>' : '') +
       (d.p2.eviter && d.p2.eviter.length ? '<li><b>Ce que j’évite :</b> ' + d.p2.eviter.map(_synF).join(', ') + '</li>' : '') + '</ul>' +
-      (d.p2.metiers.length ? '<p>Métiers qui retrouvent le plus de mes choix : ' + d.p2.metiers.map(function (m) { return _synF(m.nom) + (m.pct !== null && m.pct !== undefined ? ' (' + Math.round(m.pct) + ' %)' : ''); }).join(' ; ') + '.</p>' : '') +
+      (d.p2.parlent && d.p2.parlent.length ? '<p>Métiers qui me parlent : ' + d.p2.parlent.map(_synF).join(' ; ') + '.</p>' : '') +
+      (d.p2.metiers.length ? '<p>' + (d.p2.suivis ? 'Métiers proches de ceux qui me parlent : ' : 'Métiers qui retrouvent le plus de mes choix : ') + d.p2.metiers.map(function (m) { return _synF(m.nom) + (m.pct !== null && m.pct !== undefined ? ' (' + Math.round(m.pct) + ' %)' : ''); }).join(' ; ') + '.</p>' : '') +
       (d.p2.retenu ? '<p>Métier retenu : <b>' + _synF(d.p2.retenu.nom) + '</b>.</p>' : '');
   } else { h += '<p>Pas encore fait.</p>'; }
 

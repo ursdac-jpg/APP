@@ -107,12 +107,15 @@ function _synlSections(d, portee) {
     if (!f.length && !di.length) { lignes2.push('Conditions de travail : rien d’indiqué.'); }
     if (ev.length) { lignes2.push('Ce que la personne veut ÉVITER dans son travail : ' + ev.join(' ; ') + '. À respecter : un métier qui demande l’un de ces éléments est signalé « à vérifier » ci-dessous (ce n’est ni un interdit ni un défaut du métier).'); }
     if (typeof p2.nbChoix === 'number' && p2.nbChoix > 0) {
-      lignes2.push('Choix faits à ce passage : ' + p2.nbChoix + ' (niveau de la liste : ' + (p2.niveauListe || 'inconnu') + '). Le pourcentage ne dépasse jamais ' + _synlPct(p2.plafond) + ' avec ce nombre de choix' +
-        (p2.minimum ? ', et chaque métier cité retrouve au moins ' + p2.minimum + ' choix sur ' + p2.nbChoix : '') + '. Ce n’est pas une note.');
+      lignes2.push('Choix faits à ce passage : ' + p2.nbChoix + ' (niveau de la liste : ' + (p2.niveauListe || 'inconnu') + ').' + (p2.suivis ? '' : ' Le pourcentage ne dépasse jamais ' + _synlPct(p2.plafond) + ' avec ce nombre de choix' +
+        (p2.minimum ? ', et chaque métier cité retrouve au moins ' + p2.minimum + ' choix sur ' + p2.nbChoix : '') + '.') + ' Ce n’est pas une note.');
     }
+    var parlent = _synlListe(p2.parlent, 8), pasPourElle = _synlListe(p2.neParlentPas, 8);
+    if (parlent.length) { lignes2.push('Métiers qu’elle a marqués « Ça me parle » : ' + parlent.join(' ; ') + '.'); }
+    if (pasPourElle.length) { lignes2.push('Métiers qu’elle a marqués « Pas pour moi » (ne les proposez pas comme pistes) : ' + pasPourElle.join(' ; ') + '.'); }
     ajouter('p2', lignes2);
     var m2 = (Array.isArray(p2.metiers) ? p2.metiers : []).slice(0, _synlBase.plafonds.metiersParPassage);
-    ajouter('p2m', [m2.length ? 'Métiers qui retrouvent le plus de ses choix : ' + m2.map(function (m) {
+    ajouter('p2m', [m2.length ? (p2.suivis ? 'Liste qu’elle voit, faite autour des métiers qui lui parlent : ' : 'Métiers qui retrouvent le plus de ses choix : ') + m2.map(function (m) {
       var aVerifier = _synlListe(m.evites, 4), retrouves = _synlListe(m.retrouves, 8);
       return m.nom + (_synlPct(m.pct) ? ' (' + _synlPct(m.pct) + ')' : '') + (m.niveau ? ', niveau d’accès : ' + m.niveau : '') + (retrouves.length ? ', retrouve : ' + retrouves.join(', ') : '') + (aVerifier.length ? ', à vérifier car il peut demander ce qu’elle veut éviter : ' + aVerifier.join(', ') : '');
     }).join(' ; ') + '.' : '']);

@@ -9,6 +9,15 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-29', origine: 'nous', titre: 'Métiers : « Ma synthèse » ne suivait pas vos réponses',
+    signale: 'Après « Ça me parle », la synthèse et la demande à l’assistant montraient l’ancienne liste, et disaient parfois qu’un choix manquait à un métier qui le demande.',
+    corrige: 'La synthèse suit la liste que vous voyez, transmet vos « Ça me parle » et « Pas pour moi », et compare avec toute la fiche.' },
+  { date: '2026-12-29', origine: 'nous', titre: 'Métiers : « Piste précise » au-dessus d’une liste vide',
+    signale: 'Avec des choix dans des directions très différentes, la page annonçait une liste bien ciblée alors qu’elle ne montrait aucun métier.',
+    corrige: 'Aucun niveau n’est annoncé quand la liste est vide. Donner votre avis sur quelques métiers permet d’avancer.' },
+  { date: '2026-12-29', origine: 'nous', titre: 'CV : des métiers exercés mal reconnus',
+    signale: '« Garde d’enfants », « ASH en EHPAD » ou « AVS » n’étaient pas bien pris en compte, et « Négociant en bétail » pouvait être proposé après un travail de vente en boulangerie.',
+    corrige: 'Ces intitulés sont reconnus, et un métier avec des animaux n’est plus proposé à partir du seul secteur.' },
   { date: '2026-12-28', origine: 'nous', titre: 'Qui fait quoi : une même structure affichée deux fois',
     signale: 'En Dordogne et en Haute-Vienne, certaines structures apparaissaient en double, et une association injoignable restait affichée.',
     corrige: 'Les doubles et cette fiche sont retirés. Plusieurs adresses et communes ont aussi été mises à jour.' },

@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-29 | Explorer les métiers | « Ma synthèse » suit les « Ça me parle » ; plus de niveau de précision sur une liste vide ; « Garde d’enfants », « ASH en EHPAD » et « AVS » reconnus dans le parcours | à condenser
 2026-12-28 | Alertes arnaques | Deux nouvelles alertes : appel manqué ou faux opérateur, dépannage en urgence à prix très élevé. | interne
 2026-12-28 | Employeurs près de chez moi | Des employeurs ajoutés dans des communes de Dordogne et de Haute-Vienne qui n’en avaient aucun (plus de 650 en tout) | fait le 2026-12-28
 2026-12-28 | comprendre-le-cadre | Passage de toutes les sources de nouveautés : deux cartes ajoutées (droits sociaux du foyer, stationnement avant les passages piétons), année des revenus corrigée sur la prime à la naissance, deux alertes en attente (faux appel, serrurier). | interne

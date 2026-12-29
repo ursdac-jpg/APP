@@ -110,12 +110,14 @@ function synDonneesPourLecture(etat, tout) {
   var N = (cote.indexOf(2) === -1 && typeof _cmaNombreChoix === 'function') ? _cmaNombreChoix(etat) : 0;
   if (N > 0) {
     var r2 = synRetenu(2), f2 = r2 && typeof metierParNom === 'function' ? metierParNom(r2.nom) : null;
-    var inf2 = cmlInfoNiveauPistes(N);
-    d.p2 = { fait: true, nbChoix: N, niveauListe: inf2.nom, plafond: cmlPlafondChoix(N), minimum: cmlChoixMinimum(N),
+    var inf2 = cmlInfoNiveauPistes(N), envies = synMetiersEnvies(etat);
+    var non = envies.suivis ? cmrMesAvis(etat, 'non') : [];
+    d.p2 = { fait: true, nbChoix: N, niveauListe: envies.liste.length ? inf2.nom : 'aucun métier trouvé avec les seuls choix',
+      suivis: envies.suivis, parlent: envies.suivis ? envies.oui.map(function (m) { return m.nom; }) : [], neParlentPas: non.map(function (m) { return m.nom; }), plafond: cmlPlafondChoix(N), minimum: cmlChoixMinimum(N),
       eviter: (etat.choix.eviter || []).map(function (id) { return _cmaLibelle(_cmaCatDeId(id), id); }),
       choix:['actions1', 'actions2', 'actions3'].map(function (v) { var P = CMA_PAGES[v]; return { titre: CMA_RESUME_LIBELLES[P.n - 1], valeurs: etat.choix[P.cle].map(function (id) { return _cmaLibelle(P.cle, id); }) }; }),
       faciles: etat.choix.faciles.map(_cmaLibelleCondition), difficiles: etat.choix.conditions.map(_cmaLibelleCondition),
-      metiers: _cmaListeMetiers(etat).slice(0, SYN_NB_DEMANDE).map(function (m) { return { nom: m.nom, pct: m.score, niveau: _synLibNiveau(cmlNiveauDeMetier(m)), retrouves: _synChoixRetrouves(m), evites: (m.evitesPortes || []).map(function (x) { return _cmaLibelle(x.cat, x.item); }) }; }),
+      metiers: envies.liste.slice(0, SYN_NB_DEMANDE).map(function (m) { return { nom: m.nom, pct: envies.suivis ? null : m.score, niveau: _synLibNiveau(cmlNiveauDeMetier(m)), retrouves: envies.suivis ? [] : _synChoixRetrouves(m), evites: (m.evitesPortes || []).map(function (x) { return _cmaLibelle(x.cat, x.item); }) }; }),
       retenu: r2 ? { nom: r2.nom, niveau: f2 ? _synLibNiveau(cmlNiveauDeMetier(f2)) : '' } : null,
       nonRetrouves: f2 ? synChoixNonRetrouves(_cmaChoixPourMoteur(etat), f2).map(function (a) { return _cmaLibelle(a.cle, a.id); }) : [] };
   }
