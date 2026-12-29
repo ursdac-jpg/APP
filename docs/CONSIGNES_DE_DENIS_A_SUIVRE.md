@@ -2986,3 +2986,8 @@ STATUT : fait le 29/12/2026 (bouton La Bonne Boîte, trois fiches, contrôle des
 Après l’essai de l’API La Bonne Boîte : « Oui, les ajouter ».
 
 STATUT : fait le 29/12/2026 (45 recherchées, 42 ajoutées ; 2 déjà au registre ; 1 écartée, portable seulement). Collèges et lycées laissés de côté. Mis en ligne le 29/12/2026.
+
+## Consigne 1198 (29/12/2026) : terminer les maisons de retraite voisines et le contrôle des fiches voisines
+« Oui, les terminer ».
+
+STATUT : fait le 29/12/2026 (30 relevées, 27 ajoutées ; Monflanquin et Cancon écartées, numéro surtaxé ; Boulou-les-Roses écartée, fiche trouvée incertaine). Les adresses des fiches voisines étaient déjà ouvertes par « Les adresses de l’application » ; chaque fiche y est maintenant nommée. Mis en ligne le 29/12/2026.

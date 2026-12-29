@@ -36,13 +36,13 @@ Seuil de l’essai : au moins 30 fiches utiles. Résultat : 66. On continue.
 ## Départements voisins : où reprendre (29/12/2026)
 
 - Fait : lots `lots/voisins-001.json` à `voisins-060.json` dans `modules/mon-territoire/contenu/employeurs-voisins.txt` (lu par l’application, pas en ligne).
-- **Terminé : les 20 salariés et plus, de 0 à 10 km puis de 10 à 20 km** (460 et 453 entreprises passées en revue). **Terminé aussi : les 10 à 19 salariés, de 0 à 10 km. Reste : les 10 à 19 salariés, de 10 à 20 km** (177 entreprises à voir au 29/12/2026).
+- **Terminé : les 20 salariés et plus, de 0 à 10 km puis de 10 à 20 km** (460 et 453 entreprises passées en revue). **Terminé aussi : les 10 à 19 salariés, de 0 à 20 km.** Maisons de retraite et hébergements publics voisins ajoutés le 29/12/2026 (lot voisins-063). Restent : les autres organismes publics (collèges, lycées...) et les moins de 10 salariés (décision de Denis).
 - Les entreprises non confirmées (introuvables, fermées, portable seul) sont notées comme vues dans `reste-vus.txt` : elles ne reviennent pas dans les listes.
 - Ordre : ajouter `20` en dernier pour ne voir que les 20 salariés et plus : `tri-reste.js voisins 10 20 0 36 20`.
 - Liste suivante : `node outils/verification/communes-sans-employeur/tri-reste.js voisins 10 20 0 36`.
 - Enregistrer un lot : `node .../ajout.js .../lots/voisins-NNN.json AAAA-MM-JJ voisins`, ajouter les SIRET vus à `reste-vus.txt`, `npm test`, commit.
 - **Affichage validé par Denis le 29/12/2026 et branché** (pas en ligne) : rubrique à part sous la liste d’un secteur et dans les deux recherches. Maquette : `MAQUETTE_EMPLOYEURS_VOISINS_2026-12-29.html`. Positions des communes : `node scripts/genererPositionsCommunes.js`.
-- Les fiches de `employeurs-voisins.txt` ne passent pas encore par la vérification régulière des liens et de l’outil de veille (qui lisent `employeurs.txt`) : à prévoir.
+- Les adresses des fiches voisines sont ouvertes par « Les adresses de l’application » (outil de veille, famille « Tous les autres liens »), chaque fiche nommée. Elles n’ont pas le test mensuel fiche par fiche de « Qui fait quoi » (mise de côté automatique) : une fiche voisine au site mort se corrige à la main.
 - **29/12/2026, contrôle des oublis** (`controle-trous.js`, résultat `trous.json`) : 158 établissements de 10 salariés et plus à revoir, 95 fiches ajoutées (`lot-066`, `voisins-062`). Le recoupement avec le registre se fait par nom et commune : il reste approximatif.
 - **29/12/2026, consigne 1194 faite** : 52 agences d’intérim (dans `employeurs-voisins.txt`) et 39 structures d’insertion (`structures-voisins.txt`, script `siae-voisins.js`, source « Les emplois de l’inclusion »).
 - Liens des fiches voisines contrôlés une fois le 29/12/2026 (1 157 adresses, aucun site mort ; les pages Facebook refusent le contrôle).

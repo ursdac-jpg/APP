@@ -194,3 +194,12 @@ test('le module n\'écrit que dans outils/controles et ne contient aucun tiret l
   const ecritures = src.match(/write\w*Sync\(/g) || [];
   assert.ok(ecritures.length === 1, 'une seule écriture (le fichier temporaire), jamais ailleurs');
 });
+
+test('les fiches des départements voisins sont ouvertes par le filet, chacune nommée', () => {
+  const tout = rassembler(path.join(__dirname, '..'), ['autres']);
+  for (const libelle of ['Employeurs des départements voisins', 'Structures d’insertion des départements voisins']) {
+    const usages = [].concat(...Object.values(tout)).filter((x) => x.ou.startsWith(libelle));
+    assert.ok(usages.length, libelle);
+    assert.ok(usages.every((x) => /, « .+ »$/.test(x.ou)), libelle);
+  }
+});

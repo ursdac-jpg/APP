@@ -92,7 +92,9 @@ const NOM_FICHIER = {
   'modules/comprendre-le-cadre/donnees/arnaques.txt': 'Comprendre le cadre, arnaques',
   'modules/regard-exterieur/index.js': 'Regard extérieur',
   'modules/lexique/index.js': 'Lexique (module)',
-  'modules/mon-territoire/logique.js': 'Mon territoire'
+  'modules/mon-territoire/logique.js': 'Mon territoire',
+  'modules/mon-territoire/contenu/employeurs-voisins.txt': 'Employeurs des départements voisins',
+  'modules/mon-territoire/contenu/structures-voisins.txt': 'Structures d’insertion des départements voisins'
 };
 
 function nettoyer(u) { return String(u).replace(/[.,;:!?]+$/, ''); }
@@ -135,6 +137,9 @@ function nomPresDe(lignes, i, rel) {
   return '';
 }
 
+// Les registres des départements voisins (une fiche par ligne, champs séparés par « | ») : la colonne du nom de la fiche, pour dire laquelle corriger.
+const NOM_EN_COLONNE = { 'modules/mon-territoire/contenu/employeurs-voisins.txt': 2, 'modules/mon-territoire/contenu/structures-voisins.txt': 2 };
+
 // Toutes les adresses citées : { url: [{ famille, ou }] } (un même lien utilisé à plusieurs endroits garde chaque endroit).
 function rassembler(racine, ids) {
   const voulues = Array.isArray(ids) && ids.length ? ids : FAMILLES.map(function (f) { return f.id; });
@@ -147,7 +152,7 @@ function rassembler(racine, ids) {
       if (!/\.md$/.test(rel) && /^\s*(\/\/|\*|\/\*)/.test(l)) { return; }   // les commentaires du code ne sont vus de personne
       if (/\.txt$/.test(rel) && /^\s*#/.test(l)) { return; }
       const m = l.match(RE_URL); if (!m) { return; }
-      const nom = nomPresDe(lignes, i, rel), lib = NOM_FICHIER[rel] || rel;
+      const nom = NOM_EN_COLONNE[rel] !== undefined ? String(l.split('|')[NOM_EN_COLONNE[rel]] || '').trim() : nomPresDe(lignes, i, rel), lib = NOM_FICHIER[rel] || rel;
       m.forEach(function (u) { if (!dejaVues || !dejaVues[nettoyer(u)]) { ajouter(u, famille, lib + (nom ? ', « ' + nom + ' »' : '')); } });
     });
   }
