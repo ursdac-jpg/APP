@@ -324,4 +324,8 @@ const CATEGORIES_SAVOIRS = [
   ['Certifications et habilitations', 'Diplômes, permis et habilitations souvent demandés']
 ];
 
-module.exports = { OBJECTIFS, MACROS, CATEGORIES_SAVOIRS };
+// Un mot juste ailleurs mais faux pour ce code : « Composer des arômes » se traduit par « Cuisine », et la chimie industrielle (H3303, « Cuisinier en
+// industrie chimique ») était alors proposée à un cuisinier (29/12/2026).
+const SAVOIR_FAIRE_REFUSES = { H3303: ['Cuisine'] };
+
+module.exports = { SAVOIR_FAIRE_REFUSES, OBJECTIFS, MACROS, CATEGORIES_SAVOIRS };

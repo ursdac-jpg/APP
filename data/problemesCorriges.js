@@ -9,6 +9,12 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-29', origine: 'nous', titre: 'CV : quelques métiers courants non reconnus',
+    signale: '« Agent de crèche », « Surveillant de collège », « Mise en rayon » ou « Saisonnier vendanges » n’étaient pas pris en compte dans les métiers proposés.',
+    corrige: 'Ces quatre intitulés sont maintenant reconnus.' },
+  { date: '2026-12-29', origine: 'nous', titre: 'Métiers : de la chimie proposée à un cuisinier',
+    signale: 'Après une expérience en cuisine, la liste pouvait proposer « Cuisinier en industrie chimique », qui n’est pas un métier de cuisine.',
+    corrige: 'Ce métier n’est plus rapproché de la cuisine.' },
   { date: '2026-12-29', origine: 'nous', titre: 'Métiers : « Ma synthèse » ne suivait pas vos réponses',
     signale: 'Après « Ça me parle », la synthèse et la demande à l’assistant montraient l’ancienne liste, et disaient parfois qu’un choix manquait à un métier qui le demande.',
     corrige: 'La synthèse suit la liste que vous voyez, transmet vos « Ça me parle » et « Pas pour moi », et compare avec toute la fiche.' },

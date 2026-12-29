@@ -1,5 +1,12 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 29/12/2026 : cuisinier qui refuse le week-end et la nuit, pistes étranges (cause trouvée)
+
+- Les refus marchent : 15 métiers de cuisine sont mis à part, car leur fiche officielle dit « week-end possible ». Les places libérées sont prises par des métiers qui ne partagent que des tâches courantes (stocks, hygiène).
+- Corrigé : « Cuisinier en industrie chimique » (H3303) recevait « Cuisine » à cause de « composer des arômes » (`SAVOIR_FAIRE_REFUSES`, `scripts/importRome/tablesCompetences.js`).
+- Mesuré, non codé : écarter les rapprochements faits seulement sur les stocks ou l’hygiène ne change que ce profil (2 métiers sur 8 profils essayés), tous deux rangés plus bas à l’écran. Gain trop faible.
+- À savoir : relancer `genererMetiersRome.js` ne redonne pas exactement les fiches enregistrées (six autres fiches changent un savoir-faire, des retouches du 26/12 ne sont pas dans les tables). Seule la ligne H3303 a été reprise.
+
 ## 29/12/2026 : métiers proposés, six défauts constatés en jouant des profils inventés (CORRIGÉS le 29/12/2026)
 
 1. « Ma synthèse » : la demande à l’assistant ne contient pas les « Ça me parle / Pas pour moi » ; elle envoie le classement des seuls choix, différent de la liste vue (« Socio-coiffeur » en tête au lieu d’« Agent d’accueil touristique »). `syntheseLecture.js` ne lit que `_cmaListeMetiers`.

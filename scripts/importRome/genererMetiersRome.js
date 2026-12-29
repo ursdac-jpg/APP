@@ -192,10 +192,11 @@ function deduire(f, secteur) {
   // Savoir-faire : ceux des choix retenus (actions et matières), les plus partagés d'abord
   const ps = {}, ordreS = [];
   actions.map((id) => items['actions:' + id]).concat(activitesFinales.map(itemPml)).filter(Boolean).forEach((it) => (it.savoirFaire || []).forEach((t) => { if (!(t in ps)) { ps[t] = 0; ordreS.push(t); } ps[t]++; }));
-  const sfActions = classer(ps, ordreS).filter((t) => motsSavoirFaire[t]);
+  const refuses = TC.SAVOIR_FAIRE_REFUSES[f.code] || [];
+  const sfActions = classer(ps, ordreS).filter((t) => motsSavoirFaire[t] && refuses.indexOf(t) === -1);
   // PHASE 4 : savoir-faire traduits des compétences du ROME (les plus pesantes d'abord) ; ceux des actions ne servent qu'à compléter jusqu'au minimum
   const sfTous = motsDuCode(f, 'sf'), nbMax = sfTous.length ? Math.max.apply(null, sfTous.map((x) => x.nb)) : 0;
-  const sfRome = sfTous.filter((x) => x.nb >= Math.max(2, T.PLAFONDS.partMiniMot * nbMax)).map((x) => x.mot); // un mot qui ne pèse presque rien face au premier n'est pas retenu
+  const sfRome = sfTous.filter((x) => x.nb >= Math.max(2, T.PLAFONDS.partMiniMot * nbMax) && refuses.indexOf(x.mot) === -1).map((x) => x.mot); // un mot qui ne pèse presque rien face au premier n'est pas retenu
   const savoirFaire = sfRome.slice(0, T.PLAFONDS.savoirFaire);
   sfActions.forEach((t) => { if (savoirFaire.length < MINIMUM_COMPETENCES && savoirFaire.indexOf(t) === -1) { savoirFaire.push(t); } });
 

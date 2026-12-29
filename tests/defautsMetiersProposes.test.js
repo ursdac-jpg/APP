@@ -26,3 +26,16 @@ test('la synthèse compare les choix aux deux descriptions de la fiche', () => {
   const absents = S.synChoixNonRetrouves({ actions: ['accueillir', 'informer'], activites: [], environnement: [] }, M.baseMetiers.find((m) => m.nom === 'Agent d\'accueil'));
   assert.deepEqual(absents, []);
 });
+
+test('la chimie industrielle n’est pas proposée pour avoir préparé des repas', () => {
+  const fiche = M.baseMetiers.find((m) => m.rome === 'H3303');
+  assert.ok(!fiche.savoirFaire.includes('Cuisine'), '« Composer des arômes » ne vaut pas « Cuisine » ici');
+});
+
+test('quatre intitulés courants sont reconnus', () => {
+  const nom = (poste) => M.fichesExercees([{ poste }]).map((f) => f.nom)[0];
+  assert.equal(nom('Agent de crèche'), 'Auxiliaire petite enfance');
+  assert.equal(nom('Surveillant de collège'), 'Surveillant en milieu scolaire');
+  assert.equal(nom('Mise en rayon'), 'Employé libre-service');
+  assert.equal(nom('Saisonnier vendanges'), 'Cueilleur de fruits');
+});
