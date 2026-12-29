@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : les employeurs du département voisin</title>
+<style>
+  body { font-family: system-ui, "Segoe UI", sans-serif; max-width: 780px; margin: 0 auto; padding: 20px; color: #1f2933; background: #fff; line-height: 1.45; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+  .note { background: #fff8e1; border: 1px solid #e0b84c; border-radius: 6px; padding: 10px 14px; font-size: .92rem; }
+  .ecran { border: 2px solid #b8c2cc; border-radius: 10px; padding: 16px; margin-top: 10px; }
+  .titre { font-size: 1.2rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
+  .carte { border: 1px solid #c9d3dd; border-radius: 8px; padding: 12px; background: #f7f9fb; }
+  .carte b { display: block; } .carte small { display: block; }
+  .pastille { display: inline-block; margin-top: 6px; background: #e7ecf2; border-radius: 6px; padding: 1px 8px; font-size: .78rem; }
+  .bouton { display: inline-block; margin-top: 8px; background: #0d6efd; color: #fff; border-radius: 6px; padding: 4px 12px; font-size: .88rem; }
+  .rubrique { margin-top: 22px; border-top: 3px solid #0d6efd; padding-top: 12px; }
+  .rubrique h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .vide { border: 1px dashed #b8c2cc; border-radius: 8px; padding: 14px; text-align: center; color: #6b7785; }
+</style>
+</head>
+<body>
+<h1>Maquette : les employeurs du département voisin</h1>
+<p class="note">Rien n’est branché dans l’application. Les trois employeurs montrés existent dans notre fichier ; les distances affichées ici sont des exemples.</p>
+
+<h2>Proposition : une rubrique à part, sous la liste habituelle</h2>
+<p>Exemple d’une personne qui a saisi <strong>Port-Sainte-Foy-et-Ponchapt (33220)</strong>, en Dordogne, et qui ouvre le secteur Commerce et vente.</p>
+
+<div class="ecran">
+  <p class="titre">Commerce et vente, autour de Port-Sainte-Foy-et-Ponchapt</p>
+  <div class="vide">La liste habituelle des employeurs de Dordogne, sans aucun changement.</div>
+
+  <div class="rubrique">
+    <h3>Aussi près de chez vous, dans un département voisin</h3>
+    <p style="margin:0 0 10px">Ces employeurs sont à 20 km au plus de votre commune, à vol d’oiseau. Par la route, le trajet peut être plus long.</p>
+    <div class="grille">
+      <div class="carte"><b>E.Leclerc Pineuilh</b><small>Employeur local · Pineuilh (33220)</small><small>Gironde, à 3 km environ</small><span class="bouton">Voir la fiche</span></div>
+      <div class="carte"><b>Bricomarché Pineuilh</b><small>Employeur local · Pineuilh (33220)</small><small>Gironde, à 3 km environ</small><span class="bouton">Voir la fiche</span></div>
+      <div class="carte"><b>Batiland Matériaux Lacombe</b><small>Employeur local · Pineuilh (33220)</small><small>Gironde, à 3 km environ</small><span class="bouton">Voir la fiche</span></div>
+    </div>
+  </div>
+</div>
+
+<h2>Les règles proposées</h2>
+<ul>
+  <li>La rubrique n’apparaît que si la personne a saisi sa commune, et s’il y a au moins un employeur voisin à 20 km dans ce secteur.</li>
+  <li>Les plus proches en premier.</li>
+  <li>Dix cartes au plus, puis un bouton « Afficher les suivants ».</li>
+  <li>Sans commune saisie : rien ne change.</li>
+</ul>
+</body>
+</html>

@@ -2916,4 +2916,68 @@ STATUT (27/12/2026) : fait et mis en ligne. Chantier clos.
 
 Deux ou trois boutons visibles, le reste rangé sous « En savoir plus », aucune fonction supprimée. Ce qui est ouvert doit se voir fort, pas seulement par la flèche : bouton en bleu plein et contenu encadré. Maquette validée (« Oui, coder ») : MAQUETTE_CARTES_METIERS_MOINS_DE_BOUTONS_2026-12-27.html.
 
-STATUT (27/12/2026) : codé sur les trois fabricants de cartes (source unique gmBasCarteHTML), testé (npm test et navigateur, clair et sombre, ordinateur et téléphone). Pas encore mis en ligne. Restent : les vidéos qui montrent les anciennes cartes (à vérifier avec les autres vidéos, en dernier).
+STATUT (27/12/2026) : codé sur les trois fabricants de cartes (source unique gmBasCarteHTML), testé (npm test et navigateur, clair et sombre, ordinateur et téléphone). Mis en ligne le 27/12/2026 (envoi 8dd0c5f1). Restent : les vidéos qui montrent les anciennes cartes (à vérifier avec les autres vidéos, en dernier).
+
+## Consigne 1186 (28/12/2026) : vérifier avant de cacher une structure
+
+« Je veux que tu vérifies toutes ces structures » : ne cacher que celles qui ne sont pas disponibles ou pas en activité, après avoir bien regardé. Puis, pour les deux fiches douteuses (information jeunesse de Terrasson, CCAS de Hautefort) : « Les laisser ».
+
+STATUT (28/12/2026) : fait et mis en ligne (envoi fefffc8e, site vérifié identique ; VERIFICATION_STRUCTURES_2026-12-28.md). Fermée.
+
+## Consigne 1187 (28/12/2026) : des employeurs dans les communes qui n’en ont aucun
+
+« Oui, l’essai », puis : « puisque le résultat était nettement meilleur que ce que on avait anticipé initialement. Je pense qu’on peut continuer pour le reste des communes avec la même rigueur, même méthode. » Et : « 24 et 87 seulement, pas de 33 ». Suivi : CHANTIER_EMPLOYEURS_COMMUNES.md.
+
+STATUT (28/12/2026) : essai fait (20 communes, 66 fiches), suite en cours. Pas de mise en ligne sans la demande de Denis. Remplace le parcours rue par rue (consigne 988).
+
+## Consigne 1188 (28/12/2026) : les départements limitrophes, plus tard
+
+En deuxième temps, pour les employeurs seulement (pas les structures, qui ont chacune leur territoire) : prendre les employeurs proches des départements voisins, par exemple pour une personne de Dordogne qui habite près de la Gironde ou de Marmande. Regarder quels départements touchent le 24 et le 87, jusqu’où aller, et créer ce registre.
+
+STATUT (28/12/2026) : à faire après la consigne 1187. Départements voisins à étudier : 16, 17, 19, 23, 33, 36, 46, 47, 86.
+
+## Consigne 1189 (28/12/2026) : tenir le suivi, écarter les fermés, noter les employeurs aperçus
+
+Tenir par écrit la liste des tâches (en cours, faites, à faire) pour ne rien perdre au compactage. Ne jamais faire apparaître une entreprise marquée « définitivement fermé ». Les autres employeurs aperçus sur la carte pendant une vérification sont notés et vérifiés dans un lot à part, après le lot principal, y compris ceux des premiers lots si la méthode donne des résultats.
+
+STATUT (28/12/2026) : suivi dans `CHANTIER_EMPLOYEURS_COMMUNES.md` ; liste des aperçus créée (`outils/verification/communes-sans-employeur/apercus.txt`, tout l’historique depuis l’essai) ; contrôle des fermés : aucun dans le registre.
+
+## Consigne 1190 (28/12/2026) : ne pas se restreindre, élargir
+
+Profiter du bonus d’usage : après les communes sans employeur, élargir à l’ensemble du 24 et du 87, puis aux départements limitrophes, à 20 km au maximum de la limite.
+
+STATUT (28/12/2026) : inscrit au suivi (`CHANTIER_EMPLOYEURS_COMMUNES.md`), à faire dans cet ordre, un lot et un commit à la fois.
+
+## Consigne 1191 (28/12/2026) : toutes les entreprises d’au moins 10 salariés, puis les voisins, en autonomie
+
+Même méthode et même rigueur que pour les 671 employeurs, pour toutes les entreprises d’au moins 10 salariés des communes restantes du 24 et du 87, puis pour les départements limitrophes. Selon la commune saisie par la personne, pouvoir lui montrer aussi les employeurs des départements voisins (idée : une rubrique à part ; la forme reste à trouver). Tout faire en autonomie.
+
+STATUT (28/12/2026) : en cours (lot 24 fait). Affichage des voisins : à montrer à Denis avant toute mise en ligne.
+
+## Consigne 1192 (29/12/2026) : départements voisins, 20 salariés d’abord
+
+Vérifier d’abord les entreprises voisines d’au moins 20 salariés (0 à 10 km, puis 10 à 20 km), puis celles de 10 à 19 salariés ensuite.
+
+## Consigne 1193 (29/12/2026) : après la prospection, regarder les outils de France Travail
+
+Une fois la prospection terminée (entreprises de plus de 10 salariés, 24, 87 et départements limitrophes jusqu’à 20 km, existence et coordonnées confirmées), dire à Denis si les API de francetravail.io (dont ce qui concerne les employeurs), La Bonne Boîte, les métiers en tension ou des bases comparables peuvent rendre les rubriques d’employeurs plus pertinentes, précises et concrètes. Étude à vérifier dans leur documentation, rien à coder avant son accord.
+
+STATUT : étude remise le 29/12/2026 (`ETUDE_OUTILS_FRANCE_TRAVAIL_2026-12-29.md`), décision de Denis attendue.
+
+## Consigne 1194 (29/12/2026) : intérim et insertion par l’activité des départements voisins
+
+Après les employeurs voisins puis l’étude des outils de France Travail (consigne 1193), et en dernier : regarder pour ajouter les agences d’intérim et les structures d’insertion des départements voisins, à côté des employeurs voisins. Les autres types de structures, rattachés à une zone géographique, ne sont sans doute pas utiles.
+
+STATUT : fait le 29/12/2026 (52 agences d’intérim et 39 structures d’insertion, rubrique à part sur leurs pages). Mis en ligne le 29/12/2026.
+
+## Consigne 1195 (29/12/2026) : chaque nouveauté se répercute aussi dans le module des aides
+
+Demande de Denis : quand on cherche les nouveautés (fiches, « En discussion », arnaques, chiffres et autres données), regarder aussi le module des aides. Toute information trouvée pour une fiche sert à nourrir et à corriger le module des aides dans le même passage.
+
+STATUT : fait le 29/12 (règle 6 septies du passage B ; huit fiches d’aide complétées).
+
+## Consigne 1196 (29/12/2026) : continuer en autonomie sur le bouton, les fiches et les voisins
+
+Après la maquette du bouton La Bonne Boîte : faire seul toutes les tâches restantes. Garder le bouton choisi ; reprendre aussi l’autre option (ajouter les trois fiches trouvées) si elle apporte quelque chose ; sinon passer à la suite (consigne 1194). Aucune mise en ligne.
+
+STATUT : fait le 29/12/2026 (bouton La Bonne Boîte, trois fiches, contrôle des oublis avec 95 fiches, consigne 1194, étude complétée). Mis en ligne le 29/12/2026.

@@ -1,6 +1,6 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
-## 29/12/2026 : deux défauts trouvés en rejouant les parcours (CORRIGÉS le 29/12/2026, en ligne)
+## 29/12/2026 : deux défauts trouvés en rejouant les parcours (CORRIGÉS, en ligne)
 
 1. Recherche (accueil et « Chercher un métier ») : « femme de ménage » ramenait tous les « Agent d’entretien de… » (ascenseurs, voie ferrée), car le nom officiel ajouté pour ce mot était cherché comme un début de nom. Il ne vaut plus que pour le nom exact (`rechercherDansRepertoireElargi`). Mesuré sur les 61 intitulés de tous les jours. Effets moins bons, assumés : « ouvrier du bâtiment » ne montre plus les variantes de maçon ni « Coffreur » ; « ménagère » seul fait remonter « Soigneur de ménagerie ».
 2. « Explorer les métiers » : « Piste précise, la liste est étroite et bien ciblée » s’affichait avec « Vos choix vont dans plusieurs directions ». Dans ce cas, ni bandeau de niveau ni légende des niveaux.
@@ -24,7 +24,7 @@ La tolérance d'une lettre transformait « femme » en « ferme » (concept « a
 - Mesuré, non codé : écarter les rapprochements faits seulement sur les stocks ou l’hygiène ne change que ce profil (2 métiers sur 8 profils essayés), tous deux rangés plus bas à l’écran. Gain trop faible.
 - À savoir : relancer `genererMetiersRome.js` ne redonne pas exactement les fiches enregistrées (six autres fiches changent un savoir-faire, des retouches du 26/12 ne sont pas dans les tables). Seule la ligne H3303 a été reprise.
 
-## 29/12/2026 : métiers proposés, six défauts constatés en jouant des profils inventés (CORRIGÉS le 29/12/2026)
+## 29/12/2026 : métiers proposés, six défauts constatés en jouant des profils inventés (CORRIGÉS le 29/12/2026, en ligne)
 
 1. « Ma synthèse » : la demande à l’assistant ne contient pas les « Ça me parle / Pas pour moi » ; elle envoie le classement des seuls choix, différent de la liste vue (« Socio-coiffeur » en tête au lieu d’« Agent d’accueil touristique »). `syntheseLecture.js` ne lit que `_cmaListeMetiers`.
 2. « Ma synthèse » : « ces choix ne se retrouvent pas dans le métier » ignore la seconde description de la fiche (`signatureRome`) : « Accueillir » et « Informer » sont dits absents d’« Agent d’accueil ». `synChoixNonRetrouves`.
@@ -36,7 +36,6 @@ La tolérance d'une lettre transformait « femme » en « ferme » (concept « a
 Règle : un parcours se vérifie jusqu’à la synthèse et jusqu’à la demande copiée, pas seulement jusqu’à la liste.
 
 Corrections (tests : `tests/defautsMetiersProposes.test.js`) : liste unique `synMetiersEnvies` pour la page, la feuille et la demande ; les deux descriptions de la fiche comparées ; ni bandeau ni légende de niveau sur une liste vide ; intitulés ajoutés à `INTITULES_COURANTS` ; `animauxJamaisMontres` (le « Négociant en bétail » venait des métiers du même domaine officiel).
-
 
 ## 28/12/2026 : « Qui fait quoi » : des structures « à vérifier » restent montrées au public (CORRIGÉ le 28/12/2026)
 Symptôme : 278 lignes de `a-verifier.txt` désignent une structure avec son adresse, et l’application la montre quand même (exemple : `aformac-bellac-87`).

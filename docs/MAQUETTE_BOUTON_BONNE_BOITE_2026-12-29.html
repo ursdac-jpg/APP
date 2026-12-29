@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : le bouton La Bonne Boîte</title>
+<style>
+  body { font-family: system-ui, "Segoe UI", sans-serif; max-width: 780px; margin: 0 auto; padding: 20px; color: #1f2933; background: #fff; line-height: 1.45; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+  .note { background: #fff8e1; border: 1px solid #e0b84c; border-radius: 6px; padding: 10px 14px; font-size: .92rem; }
+  .ecran { border: 2px solid #b8c2cc; border-radius: 10px; padding: 16px; margin-top: 10px; text-align: center; }
+  .vide { border: 1px dashed #b8c2cc; border-radius: 8px; padding: 14px; color: #6b7785; margin-bottom: 18px; }
+  .encart { border: 2px solid #0d6efd; border-radius: 10px; padding: 14px; }
+  .encart h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .encart p { margin: 0 0 10px; }
+  .bouton { display: inline-block; margin: 4px; border: 1px solid #0d6efd; color: #0d6efd; background: #fff; border-radius: 6px; padding: 8px 16px; }
+  .petit { font-size: .85rem; color: #6b7785; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<h1>Maquette : le bouton La Bonne Boîte</h1>
+<p class="note">Rien n’est branché dans l’application. Seul le bas de la liste d’un secteur change.</p>
+
+<h2>Aujourd’hui</h2>
+<div class="ecran">
+  <div class="vide">La liste des employeurs du secteur, sans aucun changement.</div>
+  <span class="bouton">↗ Autres employeurs du même secteur (La Bonne Boîte)</span>
+  <p class="petit">Vous quittez l’application</p>
+  <p class="petit">Le bouton ouvre la page d’accueil du site : il faut saisir le métier et la commune.</p>
+</div>
+
+<h2>Proposition : la personne a indiqué sa commune</h2>
+<p>Exemple : Bergerac, secteur Bâtiment et travaux publics.</p>
+<div class="ecran">
+  <div class="vide">La liste des employeurs du secteur, sans aucun changement.</div>
+  <div class="encart">
+    <h3>Chercher d’autres employeurs autour de Bergerac</h3>
+    <p>Choisissez un métier : le site La Bonne Boîte s’ouvre directement sur les résultats.</p>
+    <span class="bouton">↗ Maçon</span><span class="bouton">↗ Électricien</span><span class="bouton">↗ Plombier</span>
+    <br><span class="bouton">↗ Un autre métier</span>
+    <p class="petit">Vous quittez l’application. La recherche porte sur 10 km : vous pouvez l’élargir sur le site.</p>
+  </div>
+</div>
+
+<h2>Sans commune indiquée</h2>
+<p>Rien ne change : le bouton actuel reste, car le site a besoin d’une commune pour afficher des résultats.</p>
+
+<h2>Ce qui se passe au clic</h2>
+<ul>
+  <li><strong>Maçon, Électricien, Plombier</strong> : le site s’ouvre avec le métier et la commune déjà remplis.</li>
+  <li><strong>Un autre métier</strong> : la page d’accueil du site, comme aujourd’hui.</li>
+  <li>Les trois métiers proposés sont ceux déjà affichés sous le nom du secteur, pour les 21 secteurs.</li>
+</ul>
+</body>
+</html>

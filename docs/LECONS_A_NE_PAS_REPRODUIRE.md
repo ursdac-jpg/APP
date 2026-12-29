@@ -319,6 +319,8 @@ Inversement, du code marqué "orphelin / mort" par une session précédente l'é
    - `[EN COURS - avancé, PAS fini]` : du code livré mais le chantier n'est pas bouclé - décrire ce qui reste, précisément.
    - `[CLOS]` : corrigé, validé, testé (navigateur inclus si `app.js`/DOM), commité. **Dès qu'un chantier passe à `[CLOS]`, aller chercher son entrée là où elle est listée** (`TACHES_VALIDEES.md` ET toute « photo » qui la mentionne encore ouverte) et la mettre à jour - ne jamais laisser deux documents se contredire.
 
+**Nouvelle occurrence (27/12/2026)** : la suppression du film « Mise en page » a été présentée à Denis comme une décision à prendre alors qu’il était supprimé depuis le 24/12 (case jamais cochée dans CHANTIER_VERIFICATION_TOTALE.md). Avant de ressortir une liste de décisions en attente, vérifier chaque point dans le dépôt, et cocher la case dans le même enregistrement que la suppression.
+
 ### 9.24 Un `sed`/`perl` de masse pour remplacer du texte dans le code : 3 pièges qui cassent des fichiers
 
 **Rencontré le 2026-08-28, chantier « vocabulaire IA neutre » (remplacer « IA » par « assistant » dans ~30 fichiers).**
@@ -2213,6 +2215,7 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 ### 9.294 « La tournée les consulte toutes » sans aucune preuve (15/12/2026)
 
 **Symptôme** : 41 sites suivis sur 55 sans aucune trace de lecture ; des liens testés (ils s’ouvrent) pris pour des sites lus. **Cause** : un point unique pour toute la liste. **Règle** : une liste à parcourir se vérifie élément par élément, avec un relevé écrit ; « ouvrir » un lien n’est pas « lire » une page.
+- **Récidive (27/12/2026)** : « toutes les sources vérifiées » annoncé alors que le journal ne portait que 4 contrôles et aucun passage fait ; Denis a dû reposer la question le 28/12, et le tour complet a encore trouvé deux cartes et une correction. **Règle** : avant de dire « j’ai tout regardé », lancer « node scripts/tournee.js points B » ; tant qu’un point reste « à faire », dire ce qui a été lu et ce qui ne l’a pas été.
 
 ### 9.295 Date de retour écrite, mais aucun rappel (15/12/2026)
 
@@ -2681,3 +2684,15 @@ Règle : dire qui juge et comment ; ne jamais comparer deux notes de juges ou de
 - **Symptôme** : « 16 sur 20 » annoncé, puis 13 pour les mêmes métiers et les mêmes personnes, jugés une autre fois ; Denis a cru à une perte de 2 points.
 - **Cause** : un seul jugement d’un assistant pris comme mesure ; les comparaisons étaient faites à juge égal (9.361), mais la note elle-même n’avait jamais été rejugée.
 - **Règle** : avant d’annoncer une note ou un gain, faire juger deux fois la même liste et donner l’écart avec la note. Un gain plus petit que cet écart n’en est pas un.
+
+### 9.364 Annoncer un défaut ou un gain mesuré sur le calcul, pas sur l’écran (29/12/2026)
+
+- **Symptôme** : « le préparateur de bateau est proposé au cuisinier » (il était replié), puis « l’accompagnant éducatif n’apparaît pas après le ménage à domicile » (il apparaissait déjà) : deux annonces à corriger.
+- **Cause** : lecture de la liste rendue par le moteur, ou de la liste officielle de France Travail, au lieu des groupes réellement affichés ; une mesure en plus faite sans le répertoire des intitulés chargé.
+- **Règle** : avant d’annoncer un défaut ou un gain de propositions, lire l’écran (groupes, métiers repliés, niveau indiqué ou non), répertoire chargé.
+
+### 9.365 Annoncer « toutes les entreprises faites » sans repasser la source (29/12/2026)
+
+- **Symptôme** : la prospection des 10 salariés et plus annoncée terminée ; une entreprise trouvée par hasard avec La Bonne Boîte a montré des oublis (158 établissements à revoir, 95 fiches ajoutées, surtout à Limoges et Brive).
+- **Cause** : les relevés écartaient d’avance tout nom déjà présent quelque part dans le registre (chaînes surtout), et la demande commune par commune, sans filtre de taille, peut sauter des résultats.
+- **Règle** : avant d’écrire « complet », repasser la source avec une demande différente (`controle-trous.js`) et recouper par commune, jamais sur le nom seul.

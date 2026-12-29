@@ -78,6 +78,24 @@ function _mtTousLesEmployeurs() { return mtEmployeursDuDepartement(_mtDonnees.em
 function _mtEmployeurs() { return mtSeparerProspection(_mtTousLesEmployeurs()).normaux; }
 function _mtEmployeursProspection() { return mtSeparerProspection(_mtTousLesEmployeurs()).prospection; }
 
+// Employeurs des départements voisins, à 20 km au plus de la commune saisie (consigne 1191). Sans commune : liste vide. Ceux déjà dans la liste du département ne sont pas répétés.
+function _mtVoisins() {
+  var c = _mtCommuneMemorisee();
+  if (!c) { return []; }
+  var dejaLa = {};
+  _mtTousLesEmployeurs().forEach(function (e) { dejaLa[e.id] = true; });
+  var tous = mtSeparerProspection(_mtDonnees.employeurs.concat(_mtDonnees.voisins || [])).normaux.filter(function (e) { return !dejaLa[e.id]; });
+  return mtEmployeursVoisins(tous, _mtDonnees.positions || [], c.code, _mtDepInfo().code);
+}
+
+// Structures d'insertion des départements voisins (consigne 1194) : même calcul de distance que pour les employeurs.
+function _mtStructuresVoisines() {
+  var c = _mtCommuneMemorisee();
+  if (!c) { return []; }
+  var fiches = (_mtDonnees.structuresVoisines || []).map(function (l) { return { id: l.id, nom: l.nom, lieu: l, etablissementsListe: [{ commune: l.commune, adresse: l.adresse }] }; });
+  return mtEmployeursVoisins(fiches, _mtDonnees.positions || [], c.code, _mtDepInfo().code);
+}
+
 function _mtCommuneMemorisee() {
   var code = null;
   try { code = localStorage.getItem(MT_CLE_COMMUNE); } catch (e) { code = null; }
@@ -127,14 +145,20 @@ function _mtCharger(onOk, onErreur) {
     fetch(MT_BASE + 'magasins-generes.txt').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }),
     // Fiches à vérifier (non montrées) et points exacts de la carte : s'ils manquent, rien ne change.
     fetch(MT_BASE + 'a-verifier.txt').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }),
-    fetch(MT_BASE + 'points-carte.txt').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; })
+    fetch(MT_BASE + 'points-carte.txt').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }),
+    // Employeurs des départements voisins et position des communes : s'ils manquent, la rubrique « département voisin » n'apparaît pas.
+    fetch(MT_BASE + 'employeurs-voisins.txt').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }),
+    fetch(MT_BASE + 'positions-communes.txt').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }),
+    fetch(MT_BASE + 'structures-voisins.txt').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; })
   ].concat(communes)).then(function (t) {
     var toutes = [];
-    for (var i = 8; i < t.length; i++) { toutes = toutes.concat(mtParserCommunes(t[i]).lignes); }
+    for (var i = 11; i < t.length; i++) { toutes = toutes.concat(mtParserCommunes(t[i]).lignes); }
     var attente = mtAttenteParCle(mtParserAttente(t[4]).lignes);
     var fiches = mtParserEmployeurs(t[0]).lignes;
     mtFusionnerMagasins(fiches, mtParserMagasinsGeneres(t[5]));
-    _mtDonnees = { releveMagasins: mtDateReleveMagasins(t[5]), employeurs: mtAppliquerVerification('employeurs', mtAppliquerAttente('employeurs', fiches, attente), t[6], t[7]), communes: toutes, lieux: mtAppliquerVerification('lieux', mtAppliquerAttente('lieux', mtParserLieux(t[1]).lignes, attente), t[6], t[7]), offres: mtAppliquerAttente('offres', mtParserOffres(t[2]).lignes, attente), liens: mtLiensDepuisRegistre(t[3]) };
+    _mtDonnees = { releveMagasins: mtDateReleveMagasins(t[5]), employeurs: mtAppliquerVerification('employeurs', mtAppliquerAttente('employeurs', fiches, attente), t[6], t[7]), communes: toutes, lieux: mtAppliquerVerification('lieux', mtAppliquerAttente('lieux', mtParserLieux(t[1]).lignes, attente), t[6], t[7]), offres: mtAppliquerAttente('offres', mtParserOffres(t[2]).lignes, attente), liens: mtLiensDepuisRegistre(t[3]), positions: mtParserPositions(t[9]) };
+    _mtDonnees.voisins = mtAppliquerVerification('employeurs', mtAppliquerAttente('employeurs', mtParserEmployeurs(t[8]).lignes, attente), t[6], t[7]);
+    _mtDonnees.structuresVoisines = mtAppliquerVerification('lieux', mtAppliquerAttente('lieux', mtParserLieux(t[10]).lignes, attente), t[6], t[7]);
     _mtChargement = 'ok';
     _mtAttentes.splice(0).forEach(function (a) { a.ok(); });
   }).catch(function () { _mtChargement = 'erreur'; _mtAttentes.splice(0).forEach(function (a) { a.erreur(); }); });
@@ -157,6 +181,11 @@ function monTerritoireResultatsRecherche(requete) {
     return { titre: MT_MARQUE_PROSPECTION + ' : ' + e.nom, desc: 'Repéré lors d’une prospection · ' + _mtLibelleSecteur(e.secteur) + ' · ' + e.etablissementsListe.map(function (x) { return _mtCommuneCp(x.commune); }).join(', '),
       cible: 'fn:mon-territoire:' + e.id };
   });
+  var proches = _mtVoisins();
+  var trouvesProches = mtRechercherEmployeurs(proches.map(function (v) { return v.employeur; }), _mtSecteurs(), requete).map(function (e) { return e.id; });
+  emp = emp.concat(proches.filter(function (v) { return trouvesProches.indexOf(v.employeur.id) !== -1; }).slice(0, 3).map(function (v) {
+    return { titre: 'Qui fait quoi : ' + v.employeur.nom, desc: 'Département voisin : ' + v.commune + ', ' + mtDistanceAffichee(v.km), cible: 'fn:mon-territoire:' + v.employeur.id };
+  }));
   var vus = {};
   var trouves = mtRechercherLieux(_mtLieux(), requete, (typeof FREINS_REPERTOIRE !== 'undefined') ? FREINS_REPERTOIRE : null);
   // Les mots que la personne tape vraiment (« pas de voiture ») renvoient aux structures du frein correspondant (jamais pour un frein sensible).
@@ -651,6 +680,33 @@ function _mtLigneEmployeur(e, communePersonne, communeVue) {
     '<button type="button" class="btn btn-sm btn-primary mt-2" data-mt-fiche="' + _mtEsc(e.id) + '">Voir la fiche</button></div>';
 }
 
+// La rubrique des voisins (maquette validée le 29/12/2026) : à part, sous la liste habituelle, dix cartes à la fois.
+function _mtCarteVoisin(v) {
+  var e = v.employeur;
+  return '<div class="comprendre-le-cadre-encart mt-carte-employeur">' +
+    '<span class="d-block fw-semibold">' + _mtEsc(e.nom) + '</span>' +
+    '<span class="d-block small">' + _mtNatureLibelle(e) + ' · ' + _mtEsc(v.commune + (v.cp ? ' (' + v.cp + ')' : '')) + '</span>' +
+    '<span class="d-block small">' + _mtEsc(MT_NOMS_DEPARTEMENTS_VOISINS[v.dep] || v.dep) + ', ' + mtDistanceAffichee(v.km) + '</span>' +
+    (mtPetitEmployeur(e) ? _mtPastillePetitEmployeur() : '') +
+    '<button type="button" class="btn btn-sm btn-primary mt-2" data-mt-fiche="' + _mtEsc(e.id) + '">Voir la fiche</button></div>';
+}
+function _mtCarteStructureVoisine(v) {
+  var l = v.employeur.lieu;
+  return mtCarteStructureHtml(mtLieuEnStructure(l, _mtAujourdhui(), mtCommuneInfoMemorisee()), { dateFr: _mtDateFr,
+    communeAffichee: v.commune + (v.cp ? ' (' + v.cp + ')' : '') + ', ' + (MT_NOMS_DEPARTEMENTS_VOISINS[v.dep] || v.dep) + ', ' + mtDistanceAffichee(v.km) });
+}
+function _mtRubriqueVoisins(liste, cleListe, quoi, carte) {
+  quoi = quoi || 'Ces employeurs';
+  if (!liste.length) { return ''; }
+  if (_mtEtat.voisinsDe !== cleListe) { _mtEtat.voisinsDe = cleListe; _mtEtat.nbVoisins = 0; }
+  var p = mtPaginer(liste, _mtEtat.nbVoisins);
+  return '<div class="mt-4 pt-3 border-top border-primary border-3"><h2 class="h5 fw-bold">Aussi près de chez vous, dans un département voisin</h2>' +
+    '<p class="small text-muted">' + quoi + ' sont à ' + MT_RAYON_VOISINS_KM + ' km au plus de votre commune, à vol d’oiseau. Par la route, le trajet peut être plus long.</p>' +
+    '<div class="mt-grille-employeurs">' + p.page.map(carte || _mtCarteVoisin).join('') + '</div>' +
+    (p.restants > 0 ? '<div class="text-center my-2"><button type="button" class="btn btn-outline-secondary" data-mt-voisins-suivants>' + (p.restants === 1 ? 'Afficher le dernier' : 'Afficher les ' + Math.min(MT_PAGE_TAILLE, p.restants) + ' suivants (' + p.restants + ' restants)') + '</button></div>' : '') +
+    '</div>';
+}
+
 // ------------------------------------------------------------
 // Choix de la commune en bandeau (demande de Denis, 2026-10-18) : le MÊME sur toutes les listes (agences d'intérim, employeurs d'un secteur, structures d'un domaine,
 // structures d'insertion). On ne montre pas Bergerac à quelqu'un qui cherche à Périgueux. Si la personne a déjà indiqué sa commune et qu'elle figure dans le bandeau,
@@ -714,7 +770,8 @@ function _mtRenduListe() {
         '<div class="mt-grille-employeurs">' + p.page.map(function (e) { return _mtLigneEmployeur(e, c, choix); }).join('') + '</div>' + suite
         : '<p class="small text-muted text-center border rounded p-3">Aucun employeur saisi pour ce choix. Essayez une autre commune, ou « Voir toute la liste ».</p>')
       : _mtAucuneCommune()) +
-    '<div class="text-center mt-3">' + _mtBoutonRegistre('bonne-boite', 'Autres employeurs du même secteur (La Bonne Boîte)') + '</div>';
+    _mtRubriqueVoisins(_mtVoisins().filter(function (v) { return v.employeur.secteur === cle && (!_mtEtat.nature || v.employeur.nature === _mtEtat.nature); }), 'secteur:' + cle + ':' + _mtEtat.nature) +
+    _mtPiedBonneBoite(cle, c);
 }
 
 // ------------------------------------------------------------
@@ -838,8 +895,24 @@ function _mtRenduInterim() {
   }).join('') : (choix.length ? '<p class="small text-muted text-center border rounded p-3">Aucune agence saisie pour ce choix. Essayez une autre commune, ou « Voir toute la liste ».</p>' : _mtAucuneCommune());
   return _mtTitre('bi-arrow-repeat', 'Agences d’intérim ' + _mtDepInfo().en, 'Une agence d’intérim vous propose des missions temporaires dans tous les secteurs. Vous vous inscrivez auprès d’elle ; elle vous contacte quand une mission correspond à votre profil.') +
     _mtBandeauCommunes('interim', noms, choix) + (montrees.length ? '<p class="small text-muted text-center">Rangées par commune puis par ordre alphabétique : ce n’est pas un classement. Chaque fiche donne le numéro de l’agence et sa page.</p>' : '') + corps +
+    _mtRubriqueVoisins(_mtVoisins().filter(function (v) { return v.employeur.nature === 'interim'; }), 'interim', 'Ces agences') +
     '<div class="comprendre-le-cadre-encart mt-4"><i class="bi bi-search"></i> Une agence ne figure pas dans la liste ? Chercher par vous-même. ' + _mtBoutonRegistre('bonne-boite', 'La Bonne Boîte') + '</div>' +
     '<p class="small text-muted mt-3">Liste non exhaustive. Aucun partenariat, aucune rémunération.</p>';
+}
+
+// Bas de la liste d'un secteur : avec une commune, un bouton par métier qui ouvre directement les résultats ; sans commune, le bouton général.
+function _mtPiedBonneBoite(cle, commune) {
+  var base = mtLienAffichable(_mtDonnees.liens, 'bonne-boite', _mtAujourdhui());
+  if (!base) { return ''; }
+  var boutons = !commune ? '' : (MT_METIERS_BONNE_BOITE[cle] || []).map(function (m) {
+    var url = mtUrlBonneBoite(base, m[1], commune.code);
+    return url ? boutonExterneHtml(url, m[0], { note: false }) : '';
+  }).join('');
+  if (!boutons) { return '<div class="text-center mt-3">' + _mtBoutonLienExterne(base, 'Autres employeurs du même secteur (La Bonne Boîte)') + '</div>'; }
+  return '<div class="comprendre-le-cadre-encart text-center mt-4"><h2 class="h6 fw-bold">Chercher d’autres employeurs autour de ' + _mtEsc(commune.nom) + '</h2>' +
+    '<p class="small mb-2">Choisissez un métier : le site La Bonne Boîte s’ouvre directement sur les résultats.</p>' +
+    '<div class="d-flex flex-wrap gap-2 justify-content-center">' + boutons + boutonExterneHtml(base, 'Un autre métier', { note: false }) + '</div>' +
+    '<p class="small text-muted mt-2 mb-0">Vous quittez l’application. La recherche porte sur 10 km : vous pouvez l’élargir sur le site.</p></div>';
 }
 
 // Un bouton vers une adresse du registre, seulement si elle est datée de moins de 12 mois (sinon rien : jamais un lien non vérifié).
@@ -872,6 +945,7 @@ function _mtRenduSiae() {
       '<p class="mb-1">C’est le document qui vous permet de travailler dans les structures d’insertion. Il est valable <strong>2 ans au plus</strong>. Votre conseiller peut vous aider à faire cette démarche.</p>' +
       '<p class="small text-muted mb-0">Les règles peuvent évoluer : votre conseiller vous confirme la démarche à suivre.</p></div></details>' +
     liste +
+    _mtRubriqueVoisins(_mtStructuresVoisines(), 'siae', 'Ces structures', _mtCarteStructureVoisine) +
     '<h2 class="h5 fw-bold text-uppercase text-muted mt-4">Pour aller plus loin</h2>' +
     '<div class="d-flex flex-wrap gap-2">' + _mtBoutonRegistre('siae-annuaire-inae', 'Annuaire INAÉ : toutes les structures de Nouvelle-Aquitaine, avec filtres') + _mtBoutonRegistre('siae-plateforme-inclusion', 'Les offres des structures d’insertion (plateforme de l’inclusion)') + _mtBoutonRegistre('siae-aide-pass-iae', 'Le pass IAE : comment ça marche') + _mtBoutonRegistre('siae-francetravail-iae', 'Comprendre l’insertion par l’activité économique (France Travail)') + '</div>' +
     '<p class="small text-muted mt-3">Liste non exhaustive. Aucun partenariat, aucune rémunération.</p>';
@@ -949,7 +1023,17 @@ function _mtRenduRecherche() {
     html += '<h2 class="h5 fw-bold text-uppercase text-muted mt-3">Structures</h2>' + str.map(function (l) {
       return (pourFrein[l.id] ? '<p class="small text-muted mb-1 mt-2">Pour : ' + _mtEsc(pourFrein[l.id]) + '</p>' : '') + _mtCarteLieu(l) + '<div class="mb-3"><button type="button" class="btn btn-sm btn-outline-primary" data-mt-lieux-rayon="' + _mtEsc(l.rayonsListe[0]) + '">Voir toute la liste du domaine</button></div>'; }).join('');
   }
-  if (!sec.length && !emp.length && !pros.length && !str.length) {
+  var deja = {};
+  emp.forEach(function (e) { deja[e.id] = true; });
+  var proches = _mtVoisins();
+  var trouvesProches = mtRechercherEmployeurs(proches.map(function (v) { return v.employeur; }), _mtSecteurs(), q).map(function (e) { return e.id; });
+  proches = proches.filter(function (v) { return trouvesProches.indexOf(v.employeur.id) !== -1 && !deja[v.employeur.id]; });
+  html += _mtRubriqueVoisins(proches, 'recherche:' + q);
+  var voisinesStr = _mtStructuresVoisines();
+  var idsStr = mtRechercherLieux(voisinesStr.map(function (v) { return v.employeur.lieu; }), q, null).map(function (l) { return l.id; });
+  voisinesStr = voisinesStr.filter(function (v) { return idsStr.indexOf(v.employeur.id) !== -1; });
+  if (voisinesStr.length) { html += '<h2 class="h5 fw-bold mt-3">Structures d’insertion d’un département voisin</h2><div class="mt-grille-employeurs">' + voisinesStr.slice(0, 10).map(_mtCarteStructureVoisine).join('') + '</div>'; }
+  if (!sec.length && !emp.length && !pros.length && !str.length && !proches.length && !voisinesStr.length) {
     html += _mtEncart('bi-info-circle', 'Aucun résultat pour « ' + _mtEsc(q) + ' ». Essayez un métier (caissier), un secteur (commerce) ou le nom d’un employeur.') +
       '<div class="text-center">' + _mtBoutonRegistre('bonne-boite', 'Chercher par moi-même (La Bonne Boîte)') + '</div>';
   }
@@ -1073,7 +1157,7 @@ function _mtRenduCriteres() {
 // Adresse (lien vers la carte) et numéro (qui compose sur téléphone seulement) : fonctions partagées de logique.js (mtUrlCarte, mtTelephoneAffiche), les mêmes que la carte d'une structure.
 
 function _mtRenduFiche() {
-  var e = _mtTousLesEmployeurs().filter(function (x) { return x.id === _mtEtat.id; })[0];
+  var e = _mtTousLesEmployeurs().concat(_mtDonnees.employeurs, _mtDonnees.voisins || []).filter(function (x) { return x.id === _mtEtat.id; })[0];
   if (!e) { return _mtEncart('bi-exclamation-circle', 'Cette fiche n’existe plus.') + '<div class="text-center"><button type="button" class="btn btn-outline-primary" data-mt-retour-accueil>Retour au début de cette partie</button></div>'; }
   var aujourdhui = _mtAujourdhui();
   var fraicheur = mtFraicheur(e.date, aujourdhui);
@@ -1187,7 +1271,7 @@ function _mtBrancherPage() {
   document.querySelectorAll('[data-mt-secteur]').forEach(function (b) {
     b.addEventListener('click', function () {
       var cle = b.dataset.mtSecteur;
-      if (mtCompterParSecteur(_mtEmployeurs())[cle]) { _mtAller('liste', { secteur: cle, nature: '', nbAffiches: 0 }); }
+      if (mtCompterParSecteur(_mtEmployeurs())[cle] || _mtVoisins().some(function (v) { return v.employeur.secteur === cle; })) { _mtAller('liste', { secteur: cle, nature: '', nbAffiches: 0 }); }
       else { _mtAller('vide', { vide: _mtLibelleSecteur(cle) }); }
     });
   });
@@ -1208,6 +1292,8 @@ function _mtBrancherPage() {
   document.querySelectorAll('[data-mt-vide]').forEach(function (b) { b.addEventListener('click', function () { _mtAller('vide', { vide: b.dataset.mtVide }); }); });
   document.querySelectorAll('[data-mt-fiche]').forEach(function (b) { b.addEventListener('click', function () { _mtAller('fiche', { id: b.dataset.mtFiche }); }); });
   document.querySelectorAll('[data-mt-nature]').forEach(function (b) { b.addEventListener('click', function () { _mtEtat.nature = b.dataset.mtNature; _mtEtat.nbAffiches = 0; pageMonTerritoire(); }); });
+  var voisinsSuivants = document.querySelector('[data-mt-voisins-suivants]');
+  if (voisinsSuivants) { voisinsSuivants.addEventListener('click', function () { _mtEtat.nbVoisins = (_mtEtat.nbVoisins || MT_PAGE_TAILLE) + MT_PAGE_TAILLE; pageMonTerritoire(); }); }
   var suivants = document.querySelector('[data-mt-suivants]');
   if (suivants) { suivants.addEventListener('click', function () { _mtEtat.nbAffiches = (_mtEtat.nbAffiches || MT_PAGE_TAILLE) + MT_PAGE_TAILLE; pageMonTerritoire(); }); }
   document.querySelectorAll('[data-mt-criteres]').forEach(function (b) { b.addEventListener('click', function () { _mtAller('criteres'); }); });

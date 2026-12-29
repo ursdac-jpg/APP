@@ -37,7 +37,9 @@ Règle : dès qu'une de ces lignes est faite, elle est barrée ici et notée clo
 
 ## 4. Plus tard
 
-- Parcourir les communes du 24 et du 87 rue par rue pour ajouter les activités manquantes (consigne 988).
+- ~~Parcourir les communes du 24 et du 87 rue par rue~~ (consigne 988) : remplacé par la consigne 1187.
+- Des employeurs dans les communes du 24 et du 87 qui n’en ont aucun (consigne 1187, en cours : CHANTIER_EMPLOYEURS_COMMUNES.md).
+- Ensuite, les employeurs des départements voisins, près de la limite (consigne 1188).
 
 ## 5. En dernier : les vidéos
 

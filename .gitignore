@@ -25,3 +25,7 @@ scripts/parcours/protocole/sorties/
 
 # Complements d information deposes dans la fenetre « Lire et valider » (poste de Denis) : jamais envoyes sur GitHub
 outils/complements/
+
+# Releve du registre pour les communes sans employeur (se refait avec releve.js)
+outils/verification/communes-sans-employeur/releve.json
+outils/verification/communes-sans-employeur/releve-reste.json

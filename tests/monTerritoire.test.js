@@ -1291,3 +1291,46 @@ test('adresses du registre : « code postal Commune » correspond à la commune 
   E.forEach((e) => e.etablissementsListe.forEach((x) => { if (L.mtAdresseAutreCommune(x.adresse, x.commune)) { fautes.push(e.id + ' | ' + x.commune + ' | ' + x.adresse); } }));
   assert.deepStrictEqual(fautes, []);
 });
+
+test('contenu/employeurs-voisins.txt : aucune erreur, communes toutes à 20 km au plus (départements voisins)', () => {
+  const voisines = JSON.parse(lire('outils/verification/communes-sans-employeur/voisins-communes.json'));
+  assert.ok(voisines.every((c) => c.km <= 20));
+  const contexte = Object.assign({}, ctxReel, { communes: voisines.map((c) => L.mtNormaliser(c.commune)) });
+  assert.deepEqual(L.mtVerifierEmployeurs(lire('modules/mon-territoire/contenu/employeurs-voisins.txt'), contexte), []);
+});
+
+test('employeurs voisins : à 20 km au plus de la commune, hors de son département, les plus proches d’abord', () => {
+  const positions = L.mtParserPositions(lire('modules/mon-territoire/contenu/positions-communes.txt'));
+  const employeurs = L.mtParserEmployeurs(lire('modules/mon-territoire/contenu/employeurs-voisins.txt')).lignes;
+  const depuis = positions.filter((c) => c.nom === 'Port-Sainte-Foy-et-Ponchapt')[0];
+  const voisins = L.mtEmployeursVoisins(employeurs, positions, depuis.code, '24');
+  assert.ok(voisins.length > 10);
+  assert.ok(voisins.every((v) => v.km <= 20 && v.dep !== '24'));
+  assert.ok(voisins.every((v, i) => i === 0 || voisins[i - 1].km <= v.km));
+  assert.equal(voisins[0].dep, '33');
+  assert.deepEqual(L.mtEmployeursVoisins(employeurs, positions, '', '24'), []);
+});
+
+test('chaque établissement d’un employeur voisin a une position connue', () => {
+  const positions = L.mtParserPositions(lire('modules/mon-territoire/contenu/positions-communes.txt'));
+  const noms = new Set(positions.map((c) => c.cle));
+  const manquantes = L.mtParserEmployeurs(lire('modules/mon-territoire/contenu/employeurs-voisins.txt')).lignes
+    .flatMap((e) => e.etablissementsListe.map((x) => x.commune)).filter((c) => !noms.has(L.mtNormaliser(c)));
+  assert.deepEqual([...new Set(manquantes)], []);
+});
+
+test('contenu/structures-voisins.txt : structures d’insertion, communes à 20 km au plus, numéro fixe et lien https', () => {
+  const voisines = new Set(JSON.parse(lire('outils/verification/communes-sans-employeur/voisins-communes.json')).map((c) => L.mtNormaliser(c.commune)));
+  const r = L.mtParserLieux(lire('modules/mon-territoire/contenu/structures-voisins.txt'));
+  assert.deepEqual(r.erreurs, []);
+  assert.ok(r.lignes.length > 0);
+  assert.equal(new Set(r.lignes.map((l) => l.id)).size, r.lignes.length);
+  r.lignes.forEach((l) => {
+    assert.equal(l.type, 'siae', l.id);
+    assert.ok(voisines.has(L.mtNormaliser(l.commune)), l.id + ' : commune hors zone');
+    assert.ok(l.telephone || l.site, l.id);
+    assert.ok(!l.telephone || /^0[1-59]( \d\d){4}$/.test(l.telephone), l.id + ' : numéro');
+    assert.ok(!l.site || /^https:\/\//.test(l.site), l.id + ' : site');
+    assert.ok(!/[—–]/.test(Object.values(l).join(' ')), l.id);
+  });
+});

@@ -145,7 +145,7 @@ Déjà notées à 18 ou plus entre le 16 et le 24/12 (`docs/SUIVI_VERIFICATION_P
 - [ ] Maquette « Ce que fait ce métier » (consigne 822) : valider ou abandonner
 - [ ] Maquette de l'historique des chiffres (consigne 859) : valider ou abandonner
 - [ ] Consigne 1031 (CV court qui remplit sa page) : fermer si le résultat convient
-- [ ] Supprimer le film `videos/gestes/mise-en-page.mp4`, qui n'est plus lu
+- [x] Supprimer le film `videos/gestes/mise-en-page.mp4`, qui n'est plus lu (fait le 24/12/2026, commit bea6cd04 ; absent aussi en ligne)
 - [ ] Mini CV (A5) : choisir les expériences gardées (consigne 1098, 25/12) : maquette montrée (`docs/MAQUETTE_MINI_CV_CHOIX_EMPLOIS_2026-12-25.html`), code après accord
 - [ ] « Comprendre les chiffres » annonce « Prochaine mise à jour prévue : décembre 2026 » (`modules/comprendre-les-chiffres/contenu/2026-06.md`), alors que la tâche « Taux de chômage localisés du 3e trimestre » est fixée au 08/01/2027 : écrire « janvier 2027 » à la prochaine veille ? (avis de Claude : oui)
 - [ ] « Décrire ma situation » : l’écran demande de ne pas écrire son nom ni son adresse, mais un numéro de téléphone ou un courriel tapés partent tels quels dans le message. Les masquer automatiquement, comme dans « Bien utiliser l’IA » (avis de Claude : oui, numéros et courriels seulement ; petit travail)

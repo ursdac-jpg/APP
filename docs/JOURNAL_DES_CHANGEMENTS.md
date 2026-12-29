@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-29 | Employeurs près de chez moi | Intérim (52 agences) et insertion (39 structures) des départements voisins, à 20 km au plus, sur leurs pages | à condenser
 2026-12-29 | comprendre-le-cadre | Huit cartes ajoutées (suspension des allocations, titres de séjour, surendettement, avocat à la plainte, référent handicap, bilan de compétences, prix pour les personnes âgées, permis B) et huit fiches d’aide complétées. | interne
 2026-12-29 | Recherche de métiers | « femme de ménage » ne ramène plus tous les « Agent d’entretien de… » | à condenser
 2026-12-29 | Explorer les métiers | Choix dans plusieurs directions : plus de niveau « liste bien ciblée » à côté | à condenser
@@ -24,6 +25,7 @@
 2026-12-29 | Créer un CV | « Agent de crèche », « Surveillant de collège », « Mise en rayon » et « Saisonnier vendanges » sont reconnus | à condenser
 2026-12-29 | Explorer les métiers | Un métier de la chimie industrielle n’est plus proposé à un cuisinier | à condenser
 2026-12-29 | Explorer les métiers | « Ma synthèse » suit les « Ça me parle » ; plus de niveau de précision sur une liste vide ; « Garde d’enfants », « ASH en EHPAD » et « AVS » reconnus dans le parcours | à condenser
+2026-12-29 | Employeurs près de chez moi | 542 employeurs d’au moins 10 salariés ajoutés en Dordogne et en Haute-Vienne | à condenser
 2026-12-28 | Alertes arnaques | Deux nouvelles alertes : appel manqué ou faux opérateur, dépannage en urgence à prix très élevé. | interne
 2026-12-28 | Employeurs près de chez moi | Des employeurs ajoutés dans des communes de Dordogne et de Haute-Vienne qui n’en avaient aucun (plus de 650 en tout) | fait le 2026-12-28
 2026-12-28 | comprendre-le-cadre | Passage de toutes les sources de nouveautés : deux cartes ajoutées (droits sociaux du foyer, stationnement avant les passages piétons), année des revenus corrigée sur la prime à la naissance, deux alertes en attente (faux appel, serrurier). | interne
@@ -1202,3 +1204,5 @@
 2026-12-27 | Explorer les métiers | La liste ne coupe plus net : un groupe « D’autres pistes à regarder » la complète, le métier le plus proche n’est plus repoussé par le métier écarté, deux métiers d’hôtel sont rangés à l’hôtel | à condenser
 2026-12-27 | Lettre rapide | La lettre répond maintenant aux demandes de l’offre, une par une, avec ce que la personne a fait, sans envie ni qualité inventée. | à condenser
 2026-12-27 | Explorer les métiers | Qui choisit des animaux voit ces métiers en tête, même avec peu d’offres (c’est écrit sur la carte) | à condenser
+2026-12-29 | Employeurs près de chez moi | Nouvelle rubrique « Aussi près de chez vous, dans un département voisin » (selon la commune saisie, 20 km au plus), aussi dans la recherche | à condenser
+2026-12-29 | Employeurs près de chez moi | Bouton La Bonne Boîte : avec une commune, un bouton par métier ouvre directement les résultats

@@ -92,6 +92,36 @@ var MT_SECTEURS_AFFICHAGE = {
   'coiffure-esthetique': { icone: 'bi-scissors', exemples: 'coiffeur, esthéticien' }
 };
 
+// La Bonne Boîte (maquette du 29/12/2026) : le site cherche par métier et par commune, pas par secteur. Trois métiers au plus par secteur, [libellé du bouton, code ROME].
+var MT_METIERS_BONNE_BOITE = {
+  'commerce-vente': [['Caissier', 'D1505'], ['Employé de libre-service', 'D1507'], ['Vendeur en alimentation', 'D1106']],
+  'btp': [['Maçon', 'F1703'], ['Électricien', 'F1602'], ['Plombier', 'F1603']],
+  'industrie': [['Opérateur de fabrication', 'H2906'], ['Soudeur', 'H2913'], ['Cariste', 'N1101']],
+  'hotellerie-restauration': [['Serveur', 'G1803'], ['Cuisinier', 'G1609'], ['Employé d’étage', 'G1501']],
+  'agriculture-nature': [['Ouvrier agricole', 'A1419'], ['Jardinier paysagiste', 'A1208']],
+  'transport-logistique': [['Chauffeur poids lourd', 'N4101'], ['Préparateur de commandes', 'N1103'], ['Conducteur-livreur', 'N4105']],
+  'sante': [['Aide-soignant', 'J1501'], ['Infirmier', 'J1506'], ['Ambulancier', 'J1305']],
+  'social-personne': [['Aide à domicile', 'K1304'], ['Auxiliaire de vie', 'K1311'], ['Garde d’enfant', 'K1303']],
+  'administration': [['Secrétaire', 'M1607'], ['Agent d’accueil', 'M1601'], ['Comptable', 'M1203']],
+  'communication-culture': [['Chargé de communication', 'E1112'], ['Graphiste', 'E1205']],
+  'animalier': [['Soigneur animalier', 'A1506'], ['Toiletteur', 'A1503']],
+  'proprete': [['Agent d’entretien', 'K2205'], ['Agent de propreté urbaine', 'K2307'], ['Agent de collecte', 'K2303']],
+  'sport-animation': [['Animateur de loisirs', 'G1202'], ['Éducateur sportif', 'G1204']],
+  'numerique': [['Développeur web', 'M1855'], ['Technicien informatique', 'M1810']],
+  'banque-assurance-immobilier': [['Conseiller en assurance', 'C1102'], ['Conseiller immobilier', 'C1504']],
+  'artisanat': [['Menuisier', 'H2206'], ['Couturier', 'B1803']],
+  'artisanat-bouche': [['Boulanger', 'D1102'], ['Boucher', 'D1101'], ['Pâtissier', 'D1104']],
+  'education-formation': [['Formateur', 'K2111'], ['Surveillant', 'K2104']],
+  'automobile': [['Mécanicien', 'I1604'], ['Carrossier', 'I1606']],
+  'securite': [['Agent de sécurité', 'K2503']],
+  'coiffure-esthetique': [['Coiffeur', 'D1202'], ['Esthéticien', 'D1208']]
+};
+// Adresse des résultats pour un métier autour d'une commune (code INSEE). `base` vient du registre des liens vérifiés ; chaîne vide si un renseignement manque.
+function mtUrlBonneBoite(base, rome, codeCommune) {
+  if (!base || !/^[A-N]\d{4}$/.test(String(rome || '')) || !/^\d[0-9AB]\d{3}$/.test(String(codeCommune || ''))) { return ''; }
+  return String(base).replace(/\/+$/, '') + '/public/recherche?rome=' + rome + '&citycode=' + codeCommune;
+}
+
 // Colonnes des fichiers de données.
 var MT_COLONNES_EMPLOYEURS = ['id', 'nature', 'nom', 'secteur', 'etablissements', 'telephone', 'site', 'recrutement', 'modes', 'source', 'date'];
 var MT_COLONNES_ZONES = ['zone', 'libelle', 'contenu', 'source', 'date'];
@@ -161,6 +191,56 @@ function mtEmployeursDuDepartement(employeurs, communes, dep) {
   });
   return sortie;
 }
+
+// ---------- Employeurs des départements voisins (consigne 1191) ----------
+var MT_RAYON_VOISINS_KM = 20;
+var MT_NOMS_DEPARTEMENTS_VOISINS = { '16': 'Charente', '17': 'Charente-Maritime', '19': 'Corrèze', '23': 'Creuse', '24': 'Dordogne', '33': 'Gironde', '36': 'Indre', '46': 'Lot', '47': 'Lot-et-Garonne', '86': 'Vienne', '87': 'Haute-Vienne' };
+
+// Fichier des positions : « code INSEE | commune | codes postaux | latitude | longitude ».
+function mtParserPositions(texte) {
+  var lignes = mtParserRegistre(texte, ['code', 'nom', 'cp', 'lat', 'lon']).lignes;
+  lignes.forEach(function (c) { c.codesPostaux = c.cp.split(/\s+/).filter(Boolean); c.cle = mtNormaliser(c.nom); c.lat = parseFloat(c.lat); c.lon = parseFloat(c.lon); });
+  return lignes;
+}
+// Distance à vol d'oiseau entre deux positions, en kilomètres.
+function mtDistanceKm(a, b) {
+  var r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+  var h = Math.pow(Math.sin(dLat / 2), 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.pow(Math.sin(dLon / 2), 2);
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+// La commune d'un établissement. Deux communes voisines peuvent porter le même nom : le code postal de l'adresse tranche, sinon la plus proche est gardée.
+function mtPositionDe(parCle, etablissement, depuis) {
+  var candidates = parCle[mtNormaliser(etablissement.commune)] || [];
+  var cp = /\b\d{5}\b/.exec(etablissement.adresse || '');
+  if (cp) {
+    var exactes = candidates.filter(function (c) { return c.codesPostaux.indexOf(cp[0]) !== -1; });
+    if (exactes.length) { candidates = exactes; }
+  }
+  return candidates.slice().sort(function (a, b) { return mtDistanceKm(depuis, a) - mtDistanceKm(depuis, b); })[0] || null;
+}
+// Les employeurs à 20 km au plus de la commune de la personne, hors de son département. Rend des copies (établissements proches seulement, avec km, département et code postal), les plus proches d'abord.
+function mtEmployeursVoisins(employeurs, positions, codeCommune, dep, rayonKm) {
+  var parCle = {}, depuis = null;
+  (positions || []).forEach(function (c) { (parCle[c.cle] = parCle[c.cle] || []).push(c); if (c.code === codeCommune) { depuis = c; } });
+  if (!depuis) { return []; }
+  var rayon = rayonKm || MT_RAYON_VOISINS_KM, vus = {}, sortie = [];
+  (employeurs || []).forEach(function (e) {
+    if (vus[e.id]) { return; }
+    var proches = [];
+    e.etablissementsListe.forEach(function (x) {
+      var c = mtPositionDe(parCle, x, depuis);
+      if (!c || c.code.indexOf(String(dep)) === 0) { return; }
+      var km = mtDistanceKm(depuis, c);
+      if (km <= rayon) { proches.push({ commune: c.nom, km: km, dep: c.code.slice(0, 2), cp: c.codesPostaux[0] || '' }); }
+    });
+    if (!proches.length) { return; }
+    proches.sort(function (a, b) { return a.km - b.km; });
+    vus[e.id] = true;
+    sortie.push({ employeur: e, km: proches[0].km, commune: proches[0].commune, dep: proches[0].dep, cp: proches[0].cp });
+  });
+  return sortie.sort(function (a, b) { return a.km - b.km || a.employeur.nom.localeCompare(b.employeur.nom, 'fr', { sensitivity: 'base' }); });
+}
+function mtDistanceAffichee(km) { return km < 1.5 ? 'à 1 km environ ou moins' : 'à ' + Math.round(km) + ' km environ'; }
 
 // Sous-branches de « Social » dans le module (chacune lit les structures d'un rayon de « Comprendre le cadre »).
 var MT_SOUS_BRANCHES = {
@@ -1110,12 +1190,12 @@ if (typeof module !== 'undefined') {
   module.exports = {
     MT_ATTENTE_REGISTRES: MT_ATTENTE_REGISTRES, MT_ATTENTE_MOTIFS: MT_ATTENTE_MOTIFS, MT_ATTENTE_JOURS_RAPPEL: MT_ATTENTE_JOURS_RAPPEL, MT_MESSAGE_ATTENTE: MT_MESSAGE_ATTENTE, MT_MESSAGE_ATTENTE_TELEPHONE: MT_MESSAGE_ATTENTE_TELEPHONE, MT_COLONNES_ATTENTE: MT_COLONNES_ATTENTE,
     mtParserAttente: mtParserAttente, mtAttenteParCle: mtAttenteParCle, mtJoursEntre: mtJoursEntre, mtAttenteARevoir: mtAttenteARevoir, mtAppliquerAttente: mtAppliquerAttente, mtVerifierAttente: mtVerifierAttente,
-    MT_OUVERT: MT_OUVERT, mtOuvert: mtOuvert, mtEstEnLocal: mtEstEnLocal, MT_TYPES: MT_TYPES, MT_MODES: MT_MODES, MT_SECTEURS_AFFICHAGE: MT_SECTEURS_AFFICHAGE, MT_COLONNES_EMPLOYEURS: MT_COLONNES_EMPLOYEURS,
+    MT_OUVERT: MT_OUVERT, mtOuvert: mtOuvert, mtEstEnLocal: mtEstEnLocal, MT_TYPES: MT_TYPES, MT_MODES: MT_MODES, MT_SECTEURS_AFFICHAGE: MT_SECTEURS_AFFICHAGE, MT_METIERS_BONNE_BOITE: MT_METIERS_BONNE_BOITE, mtUrlBonneBoite: mtUrlBonneBoite, MT_COLONNES_EMPLOYEURS: MT_COLONNES_EMPLOYEURS,
     MT_VALIDITE_MOIS: MT_VALIDITE_MOIS, MT_PAGE_TAILLE: MT_PAGE_TAILLE,
     mtNormaliser: mtNormaliser, mtMoisEcoules: mtMoisEcoules, mtFraicheur: mtFraicheur, mtContactAffichable: mtContactAffichable,
     mtParserRegistre: mtParserRegistre, mtParserEtablissements: mtParserEtablissements, mtEtablissementsEnTexte: mtEtablissementsEnTexte, mtParserModes: mtParserModes, mtParserEmployeurs: mtParserEmployeurs,
     mtMemeAdresse: mtMemeAdresse, mtParserMagasinsGeneres: mtParserMagasinsGeneres, mtFusionnerMagasins: mtFusionnerMagasins, mtDateReleveMagasins: mtDateReleveMagasins,
-    mtParserCommunes: mtParserCommunes, mtTrouverCommune: mtTrouverCommune, mtDansMonIntercommunalite: mtDansMonIntercommunalite,
+    mtParserPositions: mtParserPositions, mtDistanceKm: mtDistanceKm, mtEmployeursVoisins: mtEmployeursVoisins, mtDistanceAffichee: mtDistanceAffichee, MT_RAYON_VOISINS_KM: MT_RAYON_VOISINS_KM, mtParserCommunes: mtParserCommunes, mtTrouverCommune: mtTrouverCommune, mtDansMonIntercommunalite: mtDansMonIntercommunalite,
     mtTrierAlphabetique: mtTrierAlphabetique, mtEmployeursDuSecteur: mtEmployeursDuSecteur, mtCompterParSecteur: mtCompterParSecteur, mtPaginer: mtPaginer,
     MT_RAYONS: MT_RAYONS, MT_PORTEES: MT_PORTEES, MT_RAYONS_MIGRES: MT_RAYONS_MIGRES, MT_SOUS_BRANCHES: MT_SOUS_BRANCHES, MT_COLONNES_LIEUX: MT_COLONNES_LIEUX,
     mtDomaineDuRayon: mtDomaineDuRayon, MT_TYPES_SELON_COMMUNE: MT_TYPES_SELON_COMMUNE, MT_CLE_COMMUNE_INFO: MT_CLE_COMMUNE_INFO, mtParserZone: mtParserZone, mtZoneCouvre: mtZoneCouvre, mtOrdonnerParCommune: mtOrdonnerParCommune, mtNotesSelonCommune: mtNotesSelonCommune, mtCommuneInfoMemorisee: mtCommuneInfoMemorisee,
