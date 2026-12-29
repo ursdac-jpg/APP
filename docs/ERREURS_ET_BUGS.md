@@ -1,5 +1,13 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 29/12/2026 : recherche de l'accueil, métiers « par le sens » hors sujet (CORRIGÉ, en ligne)
+
+« Conduire un camion » proposait Grutier et Moniteur auto-école, « aider les gens » un médiateur judiciaire : l'accueil utilisait un ancien moteur (`rechercherMetiersDepuisTexte`), différent de celui de « Chercher un métier ». Correction : un seul moteur, `cmpMetiersParSens` (`modules/comprendre-les-metiers/parMetier.js`). Écartés sur l'accueil : les noms qui contiennent seulement le texte (« sport » dans « transport ») et, quand la recherche a d'autres résultats, les mots pris un par un (« lettre de motivation » donnait « Peintre en bâtiment »). Trois expressions ajoutées (relation client, travail manuel, les chiffres). Comparaison faite sur 50 recherches avant de toucher au code.
+
+## 29/12/2026 : recherche de l'accueil, « femme de ménage » proposait des métiers d'élevage (CORRIGÉ, en ligne)
+
+La tolérance d'une lettre transformait « femme » en « ferme » (concept « animaux d'élevage »). Même chose pour collège/collègue, bâtiment/patient, production/protection, toute/route (mesuré sur 74 recherches courantes). Correction : `MOTS_A_NE_PAS_CONFONDRE_ERIP` (`data/toleranceOrthographiqueERIP.js`). Trouvé en rejouant les essais : un essai des recherches doit passer par la barre de l'accueil, pas seulement par « Chercher un métier ».
+
 ## 29/12/2026 : cuisinier qui refuse le week-end et la nuit, pistes étranges (cause trouvée)
 
 - Les refus marchent : 15 métiers de cuisine sont mis à part, car leur fiche officielle dit « week-end possible ». Les places libérées sont prises par des métiers qui ne partagent que des tâches courantes (stocks, hygiène).

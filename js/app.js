@@ -1312,16 +1312,15 @@ function _rechercheGroupesERIP(texte) {
     }
   }
 
-  // TACHE (moteur de pertinence, etape D) : en complement de la recherche
-  // exacte ci-dessus, le moteur de pertinence (concepts + score, etapes
-  // A a C) propose des metiers selon le SENS de la recherche, meme si le
-  // nom du metier n'apparait pas litteralement dans le texte saisi.
+  // En complement de la recherche exacte ci-dessus : des metiers selon le SENS
+  // de ce qui est tape (« conduire un camion »), avec le meme moteur que
+  // « Chercher un metier » (cmpMetiersParSens, 29/12/2026).
   // Les metiers deja trouves par correspondance exacte de leur nom ne sont
   // pas repetes ici (evite les doublons a l'affichage).
   var idsMetiersExacts = {};
   var metiersDejaEnCarte = {};
   groupes.forEach(function (g) { if (g.type === 'metier') { g.resultats.forEach(function (m) { idsMetiersExacts[m.id] = true; metiersDejaEnCarte[pmcCleMetier(m, ficheParCodeRome)] = true; }); } });
-  var metiersSuggeres = rechercherMetiersDepuisTexte(texte, 5).filter(function (m) { return !idsMetiersExacts[m.id] && !metiersDejaEnCarte[pmcCleMetier(m, ficheParCodeRome)]; });
+  var metiersSuggeres = cmpMetiersParSens(texte, groupes.length > 0).filter(function (m) { return !idsMetiersExacts[m.id] && !metiersDejaEnCarte[pmcCleMetier(m, ficheParCodeRome)]; }).slice(0, 5);
   if (metiersSuggeres.length) {
     groupes.push({ categorie: 'Métiers qui pourraient vous correspondre', icone: '🎯', resultats: metiersSuggeres, type: 'metier_suggere' });
   }

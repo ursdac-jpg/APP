@@ -60,11 +60,15 @@ function seuilToleranceOrthographeERIP(longueur) {
   return 2;
 }
 
+// Deux vrais mots a une lettre pres, qui ne sont jamais la faute de l'autre : « femme de ménage » proposait aviculteur et éleveur de porcs (« ferme »).
+var MOTS_A_NE_PAS_CONFONDRE_ERIP = ['femme ferme', 'college collegue', 'college collecte', 'batiment patient', 'production protection', 'toute route'];
+
 // Deux mots sont consideres "proches" s'ils sont identiques, ou si leur
 // distance de Levenshtein reste dans le seuil de tolerance (le plus petit
 // des deux seuils est retenu, par prudence).
 function motsProchesERIP(a, b) {
   if (a === b) { return true; }
+  if (MOTS_A_NE_PAS_CONFONDRE_ERIP.indexOf(a + ' ' + b) !== -1 || MOTS_A_NE_PAS_CONFONDRE_ERIP.indexOf(b + ' ' + a) !== -1) { return false; }
   var seuil = Math.min(seuilToleranceOrthographeERIP(a.length), seuilToleranceOrthographeERIP(b.length));
   if (seuil === 0) { return false; }
   if (Math.abs(a.length - b.length) > seuil) { return false; } // evite un calcul inutile

@@ -14,6 +14,11 @@
 
 ## A. Briques réellement uniques - à réutiliser telles quelles
 
+### Recherche d'un métier à partir de ce que la personne écrit (29/12/2026)
+- **Source** : `cmpRechercher` (`modules/comprendre-les-metiers/parMetier.js`), avec les mots de tous les jours de `data/comprendreMetiersTextes.js`.
+- **Utilisé par** : « Chercher un métier » (`parMetierEcran.js`) et le groupe « Métiers qui pourraient vous correspondre » de l'accueil (`cmpMetiersParSens`, appelé par `_rechercheGroupesERIP`, `js/app.js`).
+- **Dette** : l'ancien moteur `rechercherMetiersDepuisTexte` (`data/moteurPertinenceRechercheERIP.js`) n'est plus montré nulle part (seule une branche inutilisée de `rechercherMetiersPourAjout` l'appelle) : à retirer avec ses fichiers propres après vérification.
+
 | Brique | Source unique | Consommateurs connus |
 |---|---|---|
 | **Date du dernier travail gardé, par module** (2026-12-04, ampoule d'aide « Où j'en suis ») | `modules/session-dates/datesModules.js` (logique pure testée : `dmCalculer`, `dmRestaurer`, `dmDateFrancaise`) ; branchement unique dans `js/app.js` : `majDatesModules()` (appelée au début de `naviguerVers` et par `sauvegarderSession()`), `restaurerDatesModulesDepuisSauvegarde()` (restauration locale et importation de la disquette). La date part dans la disquette sous `datesModules` (jamais dans `modulesEtat`), au format AAAA-MM-JJ, affichée jj/mm/aaaa. Aucun module n'écrit sa date lui-même : la brique compare l'empreinte de l'état gardé à celle du passage d'avant. Une ancienne disquette n'a pas de date (« date non connue »). | Rien à l'écran pour l'instant ; la future porte « Où j'en suis » de la fenêtre d'aide (maquette `docs/MAQUETTE_AIDE_AMPOULE_FENETRE_UNIQUE_2026-12-04.html`) lira ces dates. Le dossier de « Vos documents » a sa date sous la clé `vosDocuments` (posée seulement si `_dossierAUnTravail()`, règle commune avec `peutExporterSession()`). **Étapes « x sur y »** (lot 3, 2026-12-04) : `modules/aide-fenetre/avancement.js` (`avEtapeDepuisEtat(cle, etat)`, logique pure testée dans `tests/avancement.test.js`) lit l'écran gardé par Les mots de votre CV, Un regard sur mon CV, Découvrir mes compétences, Un CV plusieurs métiers et Comparer mes pistes, et une phrase vraie pour les autres ; si un de ces modules change ses écrans, le test des suites d'étapes le dit. |

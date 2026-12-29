@@ -9,6 +9,12 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-29', origine: 'nous', titre: 'Recherche de l’accueil : des métiers qui ne répondaient pas à la phrase',
+    signale: 'En écrivant « conduire un camion » ou « aider les gens » sur l’accueil, les métiers proposés en bas des résultats correspondaient mal.',
+    corrige: 'L’accueil propose maintenant les mêmes métiers que « Chercher un métier » : chauffeur pour conduire, aide à la personne pour aider.' },
+  { date: '2026-12-29', origine: 'nous', titre: 'Recherche : des métiers d’élevage pour « femme de ménage »',
+    signale: 'Sur l’accueil, en cherchant « femme de ménage » ou « femme de chambre », des métiers d’élevage étaient proposés plus bas.',
+    corrige: 'La recherche ne confond plus « femme » avec « ferme », ni quelques autres mots proches.' },
   { date: '2026-12-29', origine: 'nous', titre: 'CV : quelques métiers courants non reconnus',
     signale: '« Agent de crèche », « Surveillant de collège », « Mise en rayon » ou « Saisonnier vendanges » n’étaient pas pris en compte dans les métiers proposés.',
     corrige: 'Ces quatre intitulés sont maintenant reconnus.' },

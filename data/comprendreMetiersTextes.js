@@ -128,7 +128,10 @@ var MOTS_DE_TOUS_LES_JOURS = [
   { mots: ['securite', 'surveiller', 'surveillance'], fiches: ['Agent de sécurité', 'Gardien d\'immeuble', 'Surveillant en milieu scolaire'] },
   { mots: ['sport', 'sports'], fiches: ['Éducateur sportif', 'Animateur de loisirs sportifs', 'Vendeur d\'articles de sport et loisirs'] },
   { mots: ['musique', 'chanter', 'chant', 'guitare', 'piano'], fiches: ['Professeur de musique'] },
-  { mots: ['dessin', 'dessiner'], fiches: ['Graphiste', 'Dessinateur-illustrateur', 'Dessinateur-projeteur en électricité-électronique'] }
+  { mots: ['dessin', 'dessiner'], fiches: ['Graphiste', 'Dessinateur-illustrateur', 'Dessinateur-projeteur en électricité-électronique'] },
+  { mots: ['relation client', 'clients', 'clientele', 'le public'], fiches: ['Agent d\'accueil', 'Hôte de caisse', 'Vendeur en prêt-à-porter', 'Serveur en restauration', 'Réceptionniste en hôtellerie'] },
+  { mots: ['travail manuel', 'manuel', 'mes mains'], fiches: ['Manœuvre / Aide de chantier', 'Ouvrier paysagiste / Jardinier', 'Agent de conditionnement', 'Maçon', 'Peintre en bâtiment', 'Cuisinier'] },
+  { mots: ['chiffres', 'compter', 'calcul'], fiches: ['Aide-comptable', 'Comptable', 'Hôte de caisse', 'Opérateur de saisie'] }
 ];
 
 // Une phrase par famille de choix de l'entrée « Par actions ». Clé = libellé de la catégorie dans les catalogues.

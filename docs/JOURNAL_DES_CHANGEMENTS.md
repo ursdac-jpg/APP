@@ -14,6 +14,8 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-29 | Accueil, recherche | Une phrase (« conduire un camion ») propose les mêmes métiers que « Chercher un métier » | à condenser
+2026-12-29 | Accueil, recherche | « Femme de ménage » ne propose plus de métiers d’élevage | à condenser
 2026-12-29 | Créer un CV | « Agent de crèche », « Surveillant de collège », « Mise en rayon » et « Saisonnier vendanges » sont reconnus | à condenser
 2026-12-29 | Explorer les métiers | Un métier de la chimie industrielle n’est plus proposé à un cuisinier | à condenser
 2026-12-29 | Explorer les métiers | « Ma synthèse » suit les « Ça me parle » ; plus de niveau de précision sur une liste vide ; « Garde d’enfants », « ASH en EHPAD » et « AVS » reconnus dans le parcours | à condenser

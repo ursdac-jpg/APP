@@ -39,3 +39,11 @@ test('quatre intitulés courants sont reconnus', () => {
   assert.equal(nom('Mise en rayon'), 'Employé libre-service');
   assert.equal(nom('Saisonnier vendanges'), 'Cueilleur de fruits');
 });
+
+test('la recherche ne confond pas « femme » avec « ferme »', () => {
+  const code = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'data', 'toleranceOrthographiqueERIP.js'), 'utf8');
+  const proches = new Function(code + '; return motsProchesERIP;')();
+  assert.equal(proches('femme', 'ferme'), false);
+  assert.equal(proches('ferme', 'femme'), false);
+  assert.equal(proches('boulanjer', 'boulanger'), true, 'les vraies fautes restent tolérées');
+});

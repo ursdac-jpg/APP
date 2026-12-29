@@ -162,7 +162,10 @@ function cmpRechercher(texte, repli) {
   // 6. Toujours rien : les mots utiles un par un (« je veux être boulanger »), puis les fautes de frappe (« boulanjer »).
   if (!ordre.length && !repli && utiles.length) {
     var essai = function (mots, raison) {
-      mots.forEach(function (m) { cmpRechercher(m, true).forEach(function (x) { poser(x.fiche, x.rang < 1 ? 1 : x.rang, raison ? raison(m) : x.raison); }); });
+      mots.forEach(function (m) { cmpRechercher(m, true).forEach(function (x) {
+        poser(x.fiche, x.rang < 1 ? 1 : x.rang, raison ? raison(m) : x.raison);
+        res[x.fiche.rome || x.fiche.nom].parMot = true;
+      }); });
     };
     if (utiles.join(' ') !== q) { essai(utiles.filter(function (m) { return m.length >= 4; })); }
     if (!ordre.length) {
@@ -174,6 +177,13 @@ function cmpRechercher(texte, repli) {
   var offres = typeof offresDuMetier === 'function' ? offresDuMetier : function () { return 0; };
   return ordre.map(function (c) { return res[c]; })
     .sort(function (a, b) { return a.rang - b.rang || offres(b.fiche) - offres(a.fiche) || a.fiche.nom.localeCompare(b.fiche.nom, 'fr'); });
+}
+
+// Les métiers trouvés par le sens (phrase de tous les jours, sigle, autre nom courant, mots un par un, faute rattrapée), pour le groupe « Métiers qui pourraient
+// vous correspondre » de l'accueil : le même moteur que « Chercher un métier ». Sans les noms qui contiennent seulement le texte (déjà montrés, ou sans rapport : « sport » dans « transport »).
+// `autreChoseTrouvee` : quand la recherche a déjà d'autres résultats (aide, module, mot du Lexique), les mots pris un par un sont écartés (« je cherche un logement » ne propose pas de métier).
+function cmpMetiersParSens(texte, autreChoseTrouvee) {
+  return cmpRechercher(texte).filter(function (x) { return x.parMot ? !autreChoseTrouvee : (x.rang < 1 || x.rang >= 3.5); }).map(function (x) { return x.fiche; });
 }
 
 // Une ligne de métier (nom, précision, secteur) avec « Voir la fiche » : page « Pourquoi ils recrutent ».
