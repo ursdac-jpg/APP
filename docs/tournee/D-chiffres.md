@@ -8,6 +8,7 @@
 1. **Trimestre** : les 5 chiffres clés et la lecture du territoire, zones d'emploi, demandeurs d'emploi, offres, emploi salarié.
 2. **Année** : portrait du territoire, France dans l'Union européenne, profil des découpes, professions de santé, métiers qui recrutent, niveau de vie, pouvoir d'achat, salaires, secteurs, Europe (salaire minimum), et les repères voiture, RSA, prime d’activité et loyers des villes (`voiture-insee.md`, `rsa-drees.md`, `prime-activite-drees.md`, `loyers-anil.md`).
 3. Méthode : `docs/FAIRE_LA_VEILLE.md`, section « Chiffres », avec le bloc `periodes:` et les textes d'appui. Fichiers officiels ouverts, jamais recopiés de mémoire.
+3 bis. **Les sites des chiffres montrés aux personnes** (consigne 1201, point `D.sources`) : ouvrir chaque site de « chiffres » dans `data/sourcesDelaisArnaques.js` et chercher les études ou chiffres nouveaux utiles à notre public. Un chiffre nouveau sans écran pour l'accueillir se propose à Denis au bilan.
 4. Les textes qui commentent un chiffre sont écrits **avec Denis** : liste-les au bilan, propose la phrase, ne la publie pas seul.
 5. Propositions : `chiffres.md`, `portrait.md`, `ue.md` , chacun **complet** (toutes les parties de la version actuelle, aucune valeur « à vérifier »). Ils sont publiés par le bouton « C'est bon, je valide » avec le reste.
 

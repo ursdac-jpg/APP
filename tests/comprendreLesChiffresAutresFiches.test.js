@@ -16,9 +16,9 @@ const docs = {};
 M.COMPRENDRE_LES_CHIFFRES_FICHES_DOCS.forEach((k) => { docs[k] = lire(FICHIERS[k]); });
 const fiches = M.comprendreLesChiffresConstruireFiches({ docs }, '2026-12-21');
 const une = (id) => fiches.filter((f) => f.id === id)[0];
-const ATTENDUES = ['niveau-vie', 'salaires-territoires', 'medecins', 'habitants', 'secteurs', 'temps-partiel', 'demandeurs-profil', 'entreprises', 'voiture', 'rsa-prime', 'loyers', 'pouvoir-achat', 'europe-smic', 'smic-beneficiaires'];
+const ATTENDUES = ['niveau-vie', 'salaires-territoires', 'medecins', 'habitants', 'secteurs', 'temps-partiel', 'demandeurs-profil', 'entreprises', 'voiture', 'rsa-prime', 'loyers', 'indemnisation', 'apprentis', 'pouvoir-achat', 'europe-smic', 'smic-beneficiaires'];
 
-test('les quatorze fiches sont construites à partir des fichiers du module', () => {
+test('les seize fiches sont construites à partir des fichiers du module', () => {
   assert.deepEqual(fiches.map((f) => f.id).sort(), ATTENDUES.slice().sort());
 });
 
@@ -69,4 +69,16 @@ test('chaque fichier de chiffres montré dans « ce qui bouge » a une vérifica
   const digest = fs.readdirSync(contenu).filter((n) => /^\d{4}-\d{2}\.md$/.test(n)).sort().pop();
   [digest, 'smic-inflation.json', 'bmo-metiers.json', FICHIERS.salairesFrance].concat(M.COMPRENDRE_LES_CHIFFRES_FICHES_DOCS.map((k) => FICHIERS[k]))
     .forEach((f) => assert.ok(cites.indexOf(f) !== -1, f + ' : aucune vérification programmée dans outils/taches_programmees.json'));
+});
+
+test('les deux repères sur l’emploi en France : la fiche et la carte lisent le même fichier (consigne 1202)', () => {
+  assert.match(une('indemnisation').par.tous.bref, /fin 2025, sur 100 personnes inscrites à France Travail, 57 /);
+  assert.ok(!/décembre décembre/.test(JSON.stringify(une('indemnisation'))));
+  assert.match(une('apprentis').par.tous.bref, /, 61 avaient un emploi salarié/);
+  assert.equal(une('indemnisation').date, '2026-12-30');
+  const cartes = M._comprendreLesChiffresEmploiCartes(docs.indemnisation, docs.apprentis);
+  assert.match(cartes, /carte-indemnisation/);
+  assert.match(cartes, /carte-apprentis/);
+  assert.ok(!/undefined|NaN|null/.test(cartes));
+  assert.equal(M._comprendreLesChiffresEmploiCartes(null, null), '');
 });

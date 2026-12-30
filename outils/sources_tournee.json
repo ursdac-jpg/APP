@@ -1,0 +1,21 @@
+{
+  "_aide": "Sources suivies par la tournée qui ne sont dans aucune autre liste (consignes 1201 et 1203). « apportees » : ce que Denis apporte, à ajouter le jour même (url = le site à relire, vu = la page apportée). « releves » : les bases des relevés d'employeurs et de structures.",
+  "apportees": [
+    { "nom": "CPFormation", "url": "https://cpformation.com/", "vu": "https://cpformation.com/cpf-demandeurs-emploi-150-euros-budget-2027/", "le": "2026-12-30", "quoi": "Compte personnel de formation" },
+    { "nom": "Leocare, le blog (assureur)", "url": "https://memo.leocare.eu/fr/", "vu": "https://memo.leocare.eu/fr/arnaque-irlandaise/", "le": "2026-12-30", "quoi": "Arnaques" },
+    { "nom": "PCGI 87 (Inkéo), annuaires", "url": "https://sites.google.com/view/inkeocc/pcgi-87", "le": "2026-12-14", "quoi": "Aides, structures, associations" },
+    { "nom": "Hello Work", "url": "https://www.hellowork.com/", "le": "2026-12-24", "quoi": "Emploi et formation : repérer des sujets" }
+  ],
+  "releves": [
+    { "nom": "Annuaire des entreprises", "url": "https://annuaire-entreprises.data.gouv.fr/", "quoi": "Activité, fermeture, effectif" },
+    { "nom": "Annuaire de l'administration", "url": "https://lannuaire.service-public.gouv.fr/", "quoi": "Organismes publics" },
+    { "nom": "BODACC", "url": "https://www.bodacc.fr/", "quoi": "Liquidations et fermetures" },
+    { "nom": "La Bonne Boîte (France Travail)", "url": "https://labonneboite.francetravail.fr/", "quoi": "Entreprises qui peuvent recruter" },
+    { "nom": "Les emplois de l'inclusion", "url": "https://emplois.inclusion.beta.gouv.fr/", "quoi": "Structures d'insertion par l'activité" },
+    { "nom": "data.inclusion (jeu de données)", "url": "https://www.data.gouv.fr/api/1/datasets/referentiel-de-loffre-dinsertion-sociale-et-professionnelle-data-inclusion/", "quoi": "Date de la dernière mise à jour" },
+    { "nom": "FINESS (jeu de données)", "url": "https://www.data.gouv.fr/api/1/datasets/finess-structures-1/", "quoi": "Santé et maisons de retraite : date de la dernière mise à jour" },
+    { "nom": "Liste RGE de l'ADEME", "url": "https://data.ademe.fr/data-fair/api/v1/datasets/liste-des-entreprises-rge-2", "quoi": "Entreprises du bâtiment : date de la dernière mise à jour" },
+    { "nom": "bottin.fr", "url": "https://www.bottin.fr/", "quoi": "Numéros de téléphone" },
+    { "nom": "OpenStreetMap", "url": "https://www.openstreetmap.org/", "quoi": "Commerces et adresses" }
+  ]
+}

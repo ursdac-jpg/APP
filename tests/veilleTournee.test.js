@@ -238,3 +238,15 @@ test('une tâche programmée sans aucune source n\'exige pas de page à citer', 
   assert.equal(T.pageRequise({ passage: 'A', id: 'A.tache-recette', sansSource: true }), false);
   assert.equal(T.pageRequise({ passage: 'A', id: 'A.tache-publication' }), true);
 });
+
+test('la tournée suit aussi les sites des chiffres, les sources apportées et les bases des relevés (consigne 1201)', () => {
+  const racine = path.join(__dirname, '..');
+  const liste = T.points(racine).map((p) => p.id);
+  ['B.sources-apportees', 'D.sources', 'F.sources-releves'].forEach((id) => {
+    assert.ok(liste.includes(id), id);
+    const attendus = T.manque(racine, { controles: [] }, id);
+    assert.ok(attendus.length >= 4, id);
+    attendus.forEach((u) => assert.match(u, /^https:\/\//, id));
+    assert.deepEqual(T.manque(racine, { controles: attendus.map((u) => ({ page: u, statut: 'rien' })) }, id), [], id);
+  });
+});

@@ -1213,3 +1213,4 @@
 2026-12-27 | Explorer les métiers | Qui choisit des animaux voit ces métiers en tête, même avec peu d’offres (c’est écrit sur la carte) | à condenser
 2026-12-29 | Employeurs près de chez moi | Nouvelle rubrique « Aussi près de chez vous, dans un département voisin » (selon la commune saisie, 20 km au plus), aussi dans la recherche | à condenser
 2026-12-29 | Employeurs près de chez moi | Bouton La Bonne Boîte : avec une commune, un bouton par métier ouvre directement les résultats
+2026-12-30 | comprendre-les-chiffres, nouveautes | Deux chiffres nouveaux : la part des inscrits à France Travail qui ont droit à une allocation chômage, et l’emploi salarié des apprentis six mois après. | à condenser

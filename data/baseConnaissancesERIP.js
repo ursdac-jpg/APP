@@ -401,6 +401,10 @@ function rechercherBaseConnaissances(texte) {
     if (typeof COMPRENDRE_LES_CHIFFRES_SALAIRES_BLOC !== 'undefined') {
       chiffresSujets = chiffresSujets.concat([COMPRENDRE_LES_CHIFFRES_SALAIRES_BLOC]);
     }
+    // Bloc « L'emploi en France : deux repères » (consigne 1202) : allocation chômage des inscrits, emploi après un apprentissage.
+    if (typeof COMPRENDRE_LES_CHIFFRES_EMPLOI_BLOC !== 'undefined') {
+      chiffresSujets = chiffresSujets.concat([COMPRENDRE_LES_CHIFFRES_EMPLOI_BLOC]);
+    }
     // « Ma fiche de chiffres » (consigne 121, 2026-11-06) : mettre de côté les chiffres importants pour préparer un entretien ou une demande.
     if (typeof COMPRENDRE_LES_CHIFFRES_FICHE_BLOC !== 'undefined') {
       chiffresSujets = chiffresSujets.concat([COMPRENDRE_LES_CHIFFRES_FICHE_BLOC]);

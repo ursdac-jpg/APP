@@ -3441,6 +3441,60 @@
         ],
         "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
+    },
+    {
+      "id": "indemnisation-dares-2026",
+      "titre": "Allocation chômage des inscrits : nouvelle étude de la Dares",
+      "date": "2027-12-20",
+      "estimee": true,
+      "pourquoi": "L’étude sur 2025 est parue le 22/12/2026.",
+      "quoi": "Chercher l’étude sur 2026. Reporter les chiffres, la période et la phrase « explication » (la réécrire ou la retirer selon ce que dit la Dares). Puis programmer la suivante.",
+      "fichiers": [
+        "modules/comprendre-les-chiffres/contenu/indemnisation-dares.md"
+      ],
+      "sources": [
+        {
+          "nom": "Dares, indemnisation des inscrits",
+          "url": "https://dares.travail-emploi.gouv.fr/publication/indemnisation-des-inscrits-france-travail-en-2025"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-30",
+      "miseAJour": {
+        "module": "Comprendre les chiffres",
+        "rubriques": [
+          "Carte « Combien d’inscrits à France Travail ont droit à une allocation chômage ? »",
+          "Fiche « Allocation chômage : combien d’inscrits y ont droit » de « ce qui bouge »"
+        ],
+        "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
+    },
+    {
+      "id": "apprentis-dares-2026",
+      "titre": "Emploi après un apprentissage : nouvelle étude de la Dares",
+      "date": "2027-12-20",
+      "estimee": true,
+      "pourquoi": "L’étude sur les apprentis sortis en 2025 est parue le 17/12/2026.",
+      "quoi": "Chercher l’étude sur les apprentis sortis en 2026. Reporter les six chiffres et la période. Puis programmer la suivante.",
+      "fichiers": [
+        "modules/comprendre-les-chiffres/contenu/apprentis-dares.md"
+      ],
+      "sources": [
+        {
+          "nom": "Dares, insertion des apprentis",
+          "url": "https://dares.travail-emploi.gouv.fr/publication/insertion-professionnelle-des-apprentis-de-niveau-cap-bts-six-mois-apres-en-2025"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-30",
+      "miseAJour": {
+        "module": "Comprendre les chiffres",
+        "rubriques": [
+          "Carte « Après un apprentissage, combien ont un emploi ? »",
+          "Fiche « Après un apprentissage : combien ont un emploi » de « ce qui bouge »"
+        ],
+        "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
     }
   ]
 }

@@ -4326,6 +4326,11 @@ var COMPRENDRE_LES_CHIFFRES_SALAIRES_BLOC = {
   t: 'Les salaires et le niveau de vie',
   d: 'Salaire net moyen, médiane, écart entre femmes et hommes, niveau de vie, salaire minimum et niveau des prix : comparer son département, la région, la France et l’Union européenne.'
 };
+// Bloc « L'emploi en France : deux repères » (consigne 1202) : lu aussi par la recherche de l'accueil.
+var COMPRENDRE_LES_CHIFFRES_EMPLOI_BLOC = {
+  t: 'L’emploi en France : deux repères',
+  d: 'Allocation chômage : combien d’inscrits à France Travail y ont droit. Apprentissage : combien d’apprentis ont un emploi six mois après.'
+};
 var COMPRENDRE_LES_CHIFFRES_FICHES_FICHIERS = {
   salaires: 'salaires-insee.md',
   salairesFrance: 'salaires-france-insee.md',
@@ -4346,6 +4351,9 @@ var COMPRENDRE_LES_CHIFFRES_FICHES_FICHIERS = {
   rsaDrees: 'rsa-drees.md',
   primeActivite: 'prime-activite-drees.md',
   loyers: 'loyers-anil.md',
+  // Deux repères sur l'emploi en France (consigne 1202, 30/12/2026)
+  indemnisation: 'indemnisation-dares.md',
+  apprentis: 'apprentis-dares.md',
   // Lus seulement par les fiches de « ce qui bouge » (les cartes les chargent à part)
   dentistes: 'dentistes-departements-region.md',
   pharmaciens: 'pharmaciens-departements-region.md',
@@ -4492,7 +4500,7 @@ function _comprendreLesChiffresChargerFiches(cle) {
 }
 function _comprendreLesChiffresChargerFichesDuNiveau() {
   // « salaires » aussi à ce niveau : la rubrique « Salaire moyen et salaire médian » du bloc du Smic lit les chiffres nationaux.
-  var cles = (_comprendreLesChiffresNiveauCourant() === 'ue' ? ['europe', 'europeEconomie', 'salaires', 'salairesFrance'] : ['salaires', 'salairesFrance', 'niveauVie', 'portraitChiffres', 'ageInsee', 'formationInsee', 'secteursInsee', 'tempsPartielInsee', 'medecinsInsee', 'demandeursDares', 'voitureInsee', 'rsaDrees', 'primeActivite', 'loyers']).concat(['smicDares', 'pouvoirAchat']);
+  var cles = (_comprendreLesChiffresNiveauCourant() === 'ue' ? ['europe', 'europeEconomie', 'salaires', 'salairesFrance'] : ['salaires', 'salairesFrance', 'niveauVie', 'indemnisation', 'apprentis', 'portraitChiffres', 'ageInsee', 'formationInsee', 'secteursInsee', 'tempsPartielInsee', 'medecinsInsee', 'demandeursDares', 'voitureInsee', 'rsaDrees', 'primeActivite', 'loyers']).concat(['smicDares', 'pouvoirAchat']);
   cles.forEach(_comprendreLesChiffresChargerFiches);
 }
 
@@ -5650,6 +5658,7 @@ function _comprendreLesChiffresRenduAccueil() {
     html += _comprendreLesChiffresRenduVueEnsemble();
     html += _comprendreLesChiffresRenduCouche1();
     html += _comprendreLesChiffresRenduSalaires();
+    html += _comprendreLesChiffresRenduEmploi();
     html += _comprendreLesChiffresRenduMethode();
     html += _comprendreLesChiffresRenduCouche2();
 
@@ -6336,10 +6345,11 @@ function _clnSalaires(doc) {
 // salaire minimum en Europe, hausse du Smic, entreprises, voiture, RSA et prime d'activité, loyers. Aucun chiffre n'est écrit ici : tout vient des fichiers
 // lus par les cartes. Un fichier ou un territoire absent, et la fiche (ou le territoire) n'est pas dessiné.
 var COMPRENDRE_LES_CHIFFRES_FICHES_DOCS = ['salaires', 'niveauVie', 'pouvoirAchat', 'europe', 'ageInsee', 'formationInsee', 'secteursInsee', 'tempsPartielInsee',
-  'medecinsInsee', 'demandeursDares', 'voitureInsee', 'rsaDrees', 'primeActivite', 'loyers', 'dentistes', 'pharmaciens', 'specialistes', 'entreprises', 'smicDares'];
+  'medecinsInsee', 'demandeursDares', 'voitureInsee', 'rsaDrees', 'primeActivite', 'loyers', 'indemnisation', 'apprentis', 'dentistes', 'pharmaciens', 'specialistes', 'entreprises', 'smicDares'];
 // Les chiffres présents depuis longtemps dans le module : ils prennent la date de leurs données. Les trois repères nouveaux portent celle de leur arrivée.
 var COMPRENDRE_LES_CHIFFRES_AJOUTEE_MODULE = '2026-11-06';
 var COMPRENDRE_LES_CHIFFRES_AJOUTEE_REPERES = '2026-12-21';
+var COMPRENDRE_LES_CHIFFRES_AJOUTEE_EMPLOI = '2026-12-30';
 
 // La valeur d'un champ pour un territoire des fiches ('24', '87', 'na', 'fr') ; null si le fichier ne l'a pas.
 function _clnValeurDoc(doc, code, champ) {
@@ -6599,6 +6609,84 @@ function _clnSmicBeneficiairesFiche(doc) {
       'Sont comptés les salariés dont le salaire de base se trouvait entre l’ancien Smic et le nouveau.',
       'La part est plus forte à temps partiel et dans les petites entreprises.'] } } };
 }
+// ---------- Deux repères sur l'emploi en France (consigne 1202, 30/12/2026) ----------
+// Les mêmes données servent la fiche de « ce qui bouge » et la carte du module : aucun chiffre n'est écrit ici.
+function _clnIndemnisationDonnees(doc) {
+  if (!doc || !_comprendreLesChiffresDateEnClair(doc.verifie_le)) { return null; }
+  var v = function (c) { return _comprendreLesChiffresFicheFrance(doc, c); };
+  var part = v('part_ayant_droit'), droit = v('inscrits_ayant_droit_millions'), payes = v('indemnises_millions');
+  var an = part && _comprendreLesChiffresPeriodeDe(doc, part);
+  if (!part || !droit || !payes || !an) { return null; }
+  var champs = doc.groupes.france[doc.ordre.france[0]].champs;
+  return { an: an, part: part, droit: droit, payes: payes, travaillent: v('part_ayant_droit_qui_travaillent'), montant: v('montant_moyen_assurance'), explication: champs.explication || '' };
+}
+function _clnIndemnisationFiche(doc) {
+  var d = _clnIndemnisationDonnees(doc);
+  if (!d) { return null; }
+  var millions = function (n) { return _comprendreLesChiffresFormatDecimal(n, 1) + ' millions'; };
+  var pct = function (n) { return _comprendreLesChiffresFormatPourcent(n, 0); };
+  var phrase = 'En France, fin ' + d.an + ', sur 100 personnes inscrites à France Travail, ' + Math.round(d.part.n) + ' avaient droit à une allocation chômage.';
+  var rows = [['Inscrits qui ont droit à une allocation, fin ' + d.an, millions(d.droit.n)], ['Leur part parmi tous les inscrits', pct(d.part.n)], ['Personnes réellement payées, fin ' + d.an, millions(d.payes.n)]];
+  if (d.travaillent) { rows.push(['Parmi les personnes qui ont droit, celles qui travaillent dans le mois', pct(d.travaillent.n)]); }
+  if (d.montant) { rows.push(['Montant moyen versé par l’assurance chômage, décembre ' + d.an + ' (avant impôts et cotisations)', _clnEuros(d.montant.n)]); }
+  return { id: 'indemnisation', cadre: 'emploi', titre: 'Allocation chômage : combien d’inscrits y ont droit', ancre: 'comprendre-les-chiffres-carte-indemnisation',
+    quiSert: 'Utile si vous pensez que toute personne inscrite à France Travail est payée.', note: 'Chiffres pour toute la France.',
+    vers: { libelle: 'l’allocation chômage', aide: 'Le même chiffre, à côté des autres repères sur l’emploi.' }, territoires: [], doc: doc,
+    par: { tous: { bref: phrase, change: phrase, rows: rows, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: _clnSourcesDe([d.part]), plus: [
+      'Avoir droit ne veut pas dire être payé chaque mois : ' + millions(d.droit.n) + ' de personnes y avaient droit, et ' + millions(d.payes.n) + ' ont été payées.',
+      d.explication,
+      'Pour vous : France Travail vous dit par écrit si un droit est ouvert. En cas de doute, demandez à votre conseiller ou conseillère.'].filter(Boolean) } } };
+}
+function _clnApprentisDonnees(doc) {
+  if (!doc || !_comprendreLesChiffresDateEnClair(doc.verifie_le)) { return null; }
+  var v = function (c) { return _comprendreLesChiffresFicheFrance(doc, c); };
+  var tous = v('emploi_apprentis'), an = tous && _comprendreLesChiffresPeriodeDe(doc, tous);
+  if (!tous || !an) { return null; }
+  return { an: an, tous: tous, avant: v('emploi_apprentis_un_an_plus_tot'), avec: v('emploi_apprentis_avec_diplome'), sans: v('emploi_apprentis_sans_diplome'),
+    production: v('emploi_apprentis_production'), services: v('emploi_apprentis_services') };
+}
+function _clnApprentisFiche(doc) {
+  var d = _clnApprentisDonnees(doc);
+  if (!d) { return null; }
+  var pct = function (n) { return _comprendreLesChiffresFormatPourcent(n, 0); };
+  var phrase = 'En France, sur 100 apprentis du CAP au BTS qui ont arrêté leurs études en ' + d.an + ', ' + Math.round(d.tous.n) + ' avaient un emploi salarié six mois après.';
+  var rows = [['En emploi salarié six mois après', pct(d.tous.n)]];
+  [[d.avec, 'Avec le diplôme préparé'], [d.sans, 'Sans le diplôme préparé'], [d.production, 'Métiers de production (atelier, chantier, industrie)'], [d.services, 'Métiers de services']]
+    .forEach(function (x) { if (x[0]) { rows.push([x[1], pct(x[0].n)]); } });
+  var evolution = !d.avant ? '' : (Math.round(d.tous.n) === Math.round(d.avant.n) ? 'C’est à peu près comme pour les apprentis de l’année d’avant.' :
+    'C’est un peu ' + (d.tous.n < d.avant.n ? 'moins' : 'plus') + ' que pour les apprentis de l’année d’avant.');
+  return { id: 'apprentis', cadre: 'emploi', titre: 'Après un apprentissage : combien ont un emploi', ancre: 'comprendre-les-chiffres-carte-apprentis',
+    quiSert: 'Utile si vous hésitez à choisir l’apprentissage, pour vous ou pour un jeune.', note: 'Chiffres pour la France, sans Mayotte.',
+    vers: { libelle: 'l’emploi après l’apprentissage', aide: 'Le même chiffre, à côté des autres repères sur l’emploi.' }, territoires: [], doc: doc,
+    par: { tous: { bref: phrase, change: phrase, rows: rows, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: _clnSourcesDe([d.tous]), plus: [
+      'Les autres ne sont pas tous au chômage : certains travaillent à leur compte, sont à l’étranger ou ne cherchent pas d’emploi.',
+      d.avec && d.sans ? 'Avec le diplôme, c’est plus fréquent : ' + Math.round(d.avec.n) + ' sur 100, contre ' + Math.round(d.sans.n) + ' sur 100 sans le diplôme.' : '',
+      evolution,
+      'Pour vous : le métier choisi compte beaucoup. Un conseiller ou la Mission Locale peut vous aider à comparer.'].filter(Boolean) } } };
+}
+// Les deux cartes du module (ids : comprendre-les-chiffres-carte-indemnisation et -apprentis).
+function _comprendreLesChiffresEmploiCartes(docIndemnisation, docApprentis) {
+  var c = '', i = _clnIndemnisationDonnees(docIndemnisation), a = _clnApprentisDonnees(docApprentis);
+  var pct = function (n) { return _comprendreLesChiffresFormatPourcent(n, 0); };
+  if (i) {
+    c += _comprendreLesChiffresFicheCarte({ id: 'indemnisation', q: 'Combien d’inscrits à France Travail ont droit à une allocation chômage ?',
+      grand: { texte: pct(i.part.n), src: i.part.src ? i.part.src.titre + ' : France' : '', unite: 'des inscrits, fin ' + i.an }, groupes: [],
+      extra: _comprendreLesChiffresFicheEncart('En France. Avoir droit à une allocation ne veut pas dire être payé chaque mois. Ce chiffre ne dit rien de votre situation à vous.'), sources: [i.part.src] });
+  }
+  if (a) {
+    c += _comprendreLesChiffresFicheCarte({ id: 'apprentis', q: 'Après un apprentissage, combien ont un emploi ?',
+      grand: { texte: pct(a.tous.n), src: a.tous.src ? a.tous.src.titre + ' : France' : '', unite: 'ont un emploi salarié' }, groupes: [],
+      extra: _comprendreLesChiffresFicheEncart('En France, six mois après la sortie, pour les apprentis sortis en ' + a.an + '. C’est une moyenne, tous métiers confondus. Elle ne dit pas ce qui vous arrivera.'), sources: [a.tous.src] });
+  }
+  return c;
+}
+function _comprendreLesChiffresRenduEmploi() {
+  var cartes = _comprendreLesChiffresEmploiCartes(_comprendreLesChiffresFicheDoc('indemnisation'), _comprendreLesChiffresFicheDoc('apprentis'));
+  if (!cartes) { return ''; }
+  var bloc = COMPRENDRE_LES_CHIFFRES_EMPLOI_BLOC;
+  return _comprendreLesChiffresRenduBlocRepliable('emploi-france', bloc.t, bloc.d, cartes, _comprendreLesChiffresEstVueEnsemble());
+}
+
 // La liste des fiches construites à partir des documents lus (docs = { clé de fichier: document }).
 function _clnAutresFiches(docs) {
   if (!docs) { return []; }
@@ -6619,9 +6707,9 @@ function _clnAutresFiches(docs) {
     var g = dater(def.nouveau ? COMPRENDRE_LES_CHIFFRES_AJOUTEE_REPERES : COMPRENDRE_LES_CHIFFRES_AJOUTEE_MODULE, def.docs.map(function (k) { return docs[k]; }));
     out.push({ id: def.id, cadre: def.cadre, titre: def.titre, genre: g.genre, date: g.date, quiSert: def.quiSert, note: def.note, vers: def.vers, ancre: def.ancre, territoires: terr, par: par });
   });
-  [_clnPouvoirAchatFiche(docs.pouvoirAchat), _clnEuropeSmicFiche(docs.europe), _clnSmicBeneficiairesFiche(docs.smicDares)].forEach(function (f) {
+  [_clnPouvoirAchatFiche(docs.pouvoirAchat), _clnEuropeSmicFiche(docs.europe), _clnSmicBeneficiairesFiche(docs.smicDares), _clnIndemnisationFiche(docs.indemnisation), _clnApprentisFiche(docs.apprentis)].forEach(function (f) {
     if (!f) { return; }
-    var g = dater(COMPRENDRE_LES_CHIFFRES_AJOUTEE_MODULE, [f.doc]);
+    var g = dater(f.id === 'indemnisation' || f.id === 'apprentis' ? COMPRENDRE_LES_CHIFFRES_AJOUTEE_EMPLOI : COMPRENDRE_LES_CHIFFRES_AJOUTEE_MODULE, [f.doc]);
     delete f.doc;
     f.genre = g.genre; f.date = g.date;
     out.push(f);
@@ -6777,6 +6865,7 @@ function comprendreLesChiffresLireFiches(suite) {
 // Ouvre « Comprendre les chiffres » sur la carte voulue (bouton « Voir ... dans Comprendre les chiffres » d'une fiche).
 function comprendreLesChiffresOuvrirCarte(ancre) {
   if (ancre === 'comprendre-les-chiffres-carte-smic-salaires') { _comprendreLesChiffresEtat.niveau = 'fr'; }
+  if (/-carte-(indemnisation|apprentis)$/.test(ancre || '') && _comprendreLesChiffresEtat.niveau === 'ue') { _comprendreLesChiffresEtat.niveau = 'fr'; }
   if (/-carte-eu-/.test(ancre || '')) { _comprendreLesChiffresEtat.niveau = 'ue'; }
   else if (/-carte-(portrait|nv-dep|sal-moyen-dep|entreprises)/.test(ancre || '')) { _comprendreLesChiffresEtat.niveau = 'dep'; }
   if (typeof naviguerVers === 'function') { naviguerVers('comprendre-les-chiffres'); }
@@ -6874,6 +6963,7 @@ if (typeof module !== 'undefined') {
     COMPRENDRE_LES_CHIFFRES_FICHES_DOCS: COMPRENDRE_LES_CHIFFRES_FICHES_DOCS,
     _comprendreLesChiffresPrimeCarte: _comprendreLesChiffresPrimeCarte,
     _comprendreLesChiffresLoyersCarte: _comprendreLesChiffresLoyersCarte,
+    _comprendreLesChiffresEmploiCartes: _comprendreLesChiffresEmploiCartes,
     _comprendreLesChiffresFicheValeur: _comprendreLesChiffresFicheValeur,
     _comprendreLesChiffresFicheFrance: _comprendreLesChiffresFicheFrance,
     _comprendreLesChiffresFicheClassement: _comprendreLesChiffresFicheClassement,

@@ -95,6 +95,15 @@ Les pages « Délais à ne pas rater » et « Alertes arnaques » de « Comprend
 - **Programmer la suite** : toute date limite annuelle écrite reçoit une tâche pour chercher la date suivante ; toute règle annoncée sans texte reçoit une tâche « À confirmer ».
 - **Les alertes qui vieillissent** : après 12 mois, elles sortent de la page. À partir de 11 mois, rouvrir leur source et proposer à Denis de redater « vérifiée le » si la méthode existe toujours.
 
+## Chaque source ouverte : les autres articles, les textes de loi, la citation (consigne 1201, 30/12/2026)
+
+Vaut pour toutes les rubriques, la veille, les employeurs et structures, et ce que Denis apporte.
+
+- **Les autres articles** : à chaque source ouverte, regarder aussi ses autres publications depuis la dernière tournée (page d'actualités du site) et garder ce qui sert à notre public.
+- **Le texte de loi** : pour chaque information retenue, chercher le texte associé (Journal officiel, Légifrance, Bulletin officiel). Sans texte trouvé, le dire et programmer « À confirmer : ».
+- **La citation** : une information reprise d'un article cite cet article en source (nom et adresse exacte), avec le texte officiel à côté. Un chiffre ou une règle ne s'écrit toujours qu'après confirmation par une page officielle.
+- **Les sources apportées par Denis** : toute adresse qu'il apporte, même hors tournée, s'ajoute le jour même à `outils/sources_tournee.json` (« apportees »), sauf si une autre liste la suit déjà.
+
 ## La qualité d'une proposition
 
 - Une page officielle **ouverte pendant la tournée**, à l'adresse exacte (jamais une page d'accueil ni une liste), avec sa date et la phrase recopiée.

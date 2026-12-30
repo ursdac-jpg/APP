@@ -54,6 +54,9 @@ const FORMES_CHAMP = {
   part_65_plus: 'pct', part_moins_25: 'pct', part_50_plus: 'pct', part_femmes: 'pct', sans_diplome: 'pct', diplomes_superieur: 'pct', temps_partiel: 'pct', densite_medecins: 'nb',
   etab_commerce_services: 'pct', etab_administration_sante: 'pct', etab_construction: 'pct', etab_agriculture: 'pct', etab_industrie: 'pct',
   demandeurs_moins_26: 'pct', demandeurs_55_plus: 'pct', demandeurs_femmes: 'pct', demandeurs_rsa: 'pct', demandeurs_rqth: 'pct',
+  // indemnisation-dares et apprentis-dares (consigne 1202)
+  inscrits_ayant_droit_millions: 'nombre', part_ayant_droit: 'pct', indemnises_millions: 'nombre', part_ayant_droit_qui_travaillent: 'pct', montant_moyen_assurance: 'eur', explication: 'txt',
+  emploi_apprentis: 'pct', emploi_apprentis_un_an_plus_tot: 'pct', emploi_apprentis_avec_diplome: 'pct', emploi_apprentis_sans_diplome: 'pct', emploi_apprentis_production: 'pct', emploi_apprentis_services: 'pct',
   // voiture-insee, rsa-drees, prime-activite-drees, loyers-anil (consigne 1026) : les loyers sont en euros le m², avec une décimale
   sans_voiture: 'pct', taux_rsa: 'pct', foyers_prime: 'nb', foyers_prime_avant: 'nb', personnes_prime: 'nb', departement: 'nb', loyer_petit: 'loyer', loyer_grand: 'loyer', surface_petit: 'nb', surface_grand: 'nb'
 };
