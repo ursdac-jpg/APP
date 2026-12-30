@@ -2529,11 +2529,11 @@
     },
     {
       "id": "perso-20261223-93",
-      "titre": "À confirmer : lois « protection des enfants » et « information des victimes » publiées ?",
+      "titre": "À confirmer : loi « protection des enfants » publiée ?",
       "date": "2027-01-05",
       "estimee": true,
-      "pourquoi": "Les deux lois ont été votées définitivement le 17/12/2026, pas encore publiées.",
-      "quoi": "Journal officiel et Conseil constitutionnel : si elles sont publiées, passer les deux cartes en « confirmé » avec la date d’application.",
+      "pourquoi": "Votée le 17/12/2026, le Conseil constitutionnel est saisi depuis le 28/12. La loi sur l’information des victimes a paru le 24/12 : pas de carte, Denis a écarté le sujet le 24/12.",
+      "quoi": "Lire la décision du Conseil constitutionnel puis le Journal officiel ; passer la carte « Protection des enfants » en confirmé avec ce qui reste de la loi.",
       "fichiers": [
         "à préciser avec Claude"
       ],
@@ -3395,7 +3395,7 @@
       "titre": "À confirmer : plafonds 2027 de la prime à la naissance et de l’allocation de base",
       "date": "2027-01-05",
       "estimee": true,
-      "pourquoi": "La presse annonce de nouveaux plafonds, le texte officiel pour la métropole n’a pas été retrouvé le 30/12",
+      "pourquoi": "La presse annonce de nouveaux plafonds, le texte officiel pour la métropole n’a pas été retrouvé le 30/12 Fait le 30/12 : arrêté du 18/12/2026 (JORFTEXT000055346299) : 29 961 € (+12 043 €) et 25 077 € (+10 079 €). Montants de base de calcul : rien à changer dans les deux fiches.",
       "quoi": "Trouver l’arrêté ou la page Service-Public, puis écrire les plafonds dans les deux fiches et ajouter une carte.",
       "fichiers": [
         "à préciser avec Claude"
@@ -3406,7 +3406,7 @@
           "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2550"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-30",
       "creee_le": "2026-12-30",
       "miseAJour": {
         "module": "à préciser avec Denis",

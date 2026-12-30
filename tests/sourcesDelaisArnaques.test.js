@@ -10,7 +10,7 @@ const tournee = require('../outils/veilleTournee.js');
 const retours = require('../outils/veilleRetours.js');
 
 test('chaque site a un nom, une adresse https et dit ce qu’on y trouve, sans doublon dans sa liste', () => {
-  ['arnaques', 'delais'].forEach((cle) => {
+  ['arnaques', 'delais', 'chiffres'].forEach((cle) => {
     const liste = SITES_DELAIS_ARNAQUES[cle];
     assert.ok(liste.filter((s) => !s.aussi).length >= 5, cle);
     liste.forEach((s) => assert.ok(s.nom && /^https:\/\/\S+$/.test(s.url) && s.quoi, cle + ' : ' + s.nom));
@@ -23,6 +23,7 @@ test('les deux pages, dans le module et dans Nouveautés, montrent « Où aller 
   assert.ok(cadre.includes("_comprendreLeCadreRenduOuLire('delais')") && cadre.includes("_comprendreLeCadreRenduOuLire('arnaques')"));
   assert.ok(lire('modules/nouveautes/pourNeRienRater.js').includes('comprendreLeCadreRenduOuLire(cle)'));
   assert.ok(lire('index.html').includes('data/sourcesDelaisArnaques.js'));
+  assert.ok(lire('modules/nouveautes/index.js').includes("comprendreLeCadreRenduOuLire('chiffres')"));
 });
 
 test('la tournée demande de lire chaque site montré, pour les arnaques comme pour les délais', () => {

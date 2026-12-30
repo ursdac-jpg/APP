@@ -683,6 +683,7 @@ function _nvPanneauRegles() {
 
 function _nvPanneauChiffres() {
   return _nvOuTout('Comprendre les chiffres') + '<div id="nvReglesCorps"><p class="text-center text-muted">Chargement…</p></div>' +
+    (typeof comprendreLeCadreRenduOuLire === 'function' ? comprendreLeCadreRenduOuLire('chiffres') : '') +
     '<div class="nv-invitation"><p class="mb-2">Envie de comparer ces chiffres, de voir leur évolution ou de comprendre comment les lire ?</p>' +
     '<button type="button" class="nv-btn-ovale" data-nv-ouvrir-chiffres="1"><i class="bi bi-bar-chart" aria-hidden="true"></i> Ouvrir « Comprendre les chiffres »</button></div>';
 }

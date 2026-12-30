@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-30', origine: 'nous', titre: 'Comprendre le cadre : deux liens vers France Travail ne s’ouvraient plus',
+    signale: 'Sur les fiches d’aide à la mobilité et à la garde d’enfant, un bouton vers le texte officiel menait à une page introuvable.',
+    corrige: 'Les deux boutons ouvrent de nouveau le bon texte.' },
   { date: '2026-12-29', origine: 'nous', titre: 'Recherche : des métiers hors sujet pour « femme de ménage »',
     signale: 'En cherchant « femme de ménage », des métiers comme agent d’entretien d’ascenseurs ou de la voie ferrée étaient proposés.',
     corrige: 'La recherche montre maintenant les métiers du ménage.' },

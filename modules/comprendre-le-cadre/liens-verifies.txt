@@ -670,10 +670,10 @@ stcl-titres | https://www.stcl.fr/un-titre-pour-chacun-2/ | 2026-12-15 | region
 fiphfp-aides-ponctuelles | https://www.fiphfp.fr/employeurs/nos-services/les-aides-financieres-ponctuelles | 2026-12-15 | national
 cap-metiers-fonds-social-formation | https://pro.cap-metiers.fr/info_juridique/fonds-social-formation/ | 2026-12-15 | region
 francetravail-aide-reprise-emploi | https://www.francetravail.fr/candidat/vos-recherches/les-aides-financieres/reprise-demploi---laide-au-depla.html | 2026-12-15 | national
-francetravail-bo-aide-mobilite-2026 | https://bo.francetravail.org/bulletinsofficiels/deliberation-n-2026-26-du-28-mai-2026-bo-n-2026-33.html | 2026-12-15 | national
+francetravail-bo-aide-mobilite-2026 | https://bo.francetravail.org/bulletinsofficiels/deliberation-n-2026-26-du-28-mai-2026-bo-n-2026-33.html?type=dossiers%2F2026%2Fbo-n-2026-33-du-2-juin-2026 | 2026-12-30 | national
 francetravail-conges-non-payes | https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/aides-financieres-et-autres-allo/aide-pour-conges-payes-non-pris.html | 2026-12-15 | national
 francetravail-aide-reprise-garde | https://www.francetravail.fr/candidat/vos-recherches/les-aides-financieres/reprise-demploi---laide-a-la-gar.html | 2026-12-15 | national
-francetravail-bo-age-2024 | https://bo.francetravail.org/bulletinsofficiels/deliberation-n-2024-35-du-24-avril-2024-bo-n-2024-23.html | 2026-12-15 | national
+francetravail-bo-age-2024 | https://bo.francetravail.org/bulletinsofficiels/deliberation-n-2024-35-du-24-avril-2024-bo-n-2024-23.html?type=dossiers/2024/bo-n-2024-23-du-30-avril-2024 | 2026-12-30 | national
 francetravail-allocation-ponctuelle-jeunes | https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/allocations-et-aides--les-repons/aides-pour-les-jeunes-en-accompa.html | 2026-12-15 | national
 francetravail-allocation-deces | https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/aides-financieres-et-autres-allo/allocation-deces.html | 2026-12-15 | national
 francetravail-ati | https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/a-chaque-situation-son-allocatio/qui-etait-mon-employeur/vous-etes-travailleur-non-salari.html | 2026-12-15 | national
