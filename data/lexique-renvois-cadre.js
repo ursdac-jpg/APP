@@ -862,6 +862,11 @@ var LEXIQUE_RENVOIS_CADRE = {
   ],
   "discrimination": [
     {
+      "ficheId": "emploi-recrutement-ce-qu-on-peut-vous-demander",
+      "rayon": "emploi",
+      "titre": "Recrutement : ce qu’un employeur peut vous demander"
+    },
+    {
       "ficheId": "juridique-discrimination-a-l-embauche",
       "rayon": "juridique",
       "titre": "La discrimination à l'embauche ou au travail : le Défenseur des droits"
@@ -894,6 +899,28 @@ var LEXIQUE_RENVOIS_CADRE = {
       "ficheId": "logement-sans-hebergement-urgence",
       "rayon": "logement",
       "titre": "Sans hébergement, à la rue : à qui s’adresser"
+    }
+  ],
+  "donnees-personnelles-assistant": [
+    {
+      "ficheId": "budget-credit-refuse",
+      "rayon": "budget",
+      "titre": "Crédit refusé : comprendre pourquoi et demander un nouvel examen"
+    },
+    {
+      "ficheId": "emploi-recrutement-ce-qu-on-peut-vous-demander",
+      "rayon": "emploi",
+      "titre": "Recrutement : ce qu’un employeur peut vous demander"
+    },
+    {
+      "ficheId": "juridique-decision-prise-par-un-logiciel",
+      "rayon": "juridique",
+      "titre": "Un logiciel a-t-il décidé à votre place ?"
+    },
+    {
+      "ficheId": "juridique-savoir-ce-qui-est-enregistre-sur-vous",
+      "rayon": "juridique",
+      "titre": "Savoir ce qui est enregistré sur vous, et le faire corriger"
     }
   ],
   "droit-au-compte": [
@@ -1036,6 +1063,11 @@ var LEXIQUE_RENVOIS_CADRE = {
     }
   ],
   "ficp": [
+    {
+      "ficheId": "budget-credit-refuse",
+      "rayon": "budget",
+      "titre": "Crédit refusé : comprendre pourquoi et demander un nouvel examen"
+    },
     {
       "ficheId": "budget-fichage-banque-de-france",
       "rayon": "budget",

@@ -7,7 +7,7 @@ tags: [chèque énergie, facture d’énergie, électricité, gaz, impayé, trê
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-12-15
+verifie_le: 2026-12-30
 lexique:
   - terme: "chèque énergie"
     definition: "aide financière pour les personnes à revenus modestes, qui sert à régler des dépenses d’énergie : électricité, gaz, combustibles de chauffage, charges d’énergie du loyer en logement social"
@@ -23,6 +23,7 @@ sources:
   - ecologie-treve-hivernale-2026
   - service-public-heures-creuses-plages
   - energie-info-cheque-energie
+  - legifrance-decret-2026-1313-cheque-energie
 ce_qui_change_souvent:
   - "Le montant du chèque énergie, voté chaque année, et les règles de coupure."
 chiffres:
@@ -32,6 +33,7 @@ chiffres:
   - "Chèque énergie : plus de travaux financés depuis le | 15 février 2025 | date"
   - "Fin des droits | 30 avril | date"
 revisions:
+  - "2026-12-30 : demande possible après un emménagement ou une déclaration de revenus tardive ou absente (décret du 26/12/2026)."
   - "2026-11-03 : relu sur Service Public : chèque énergie (vérifiée le 17/10/2025, page ancienne) et impayés de factures (vérifiée le 19/11/2025, page ancienne), et sur le site des ministères de la Transition écologique (trêve hivernale du 1er novembre 2026 au 31 mars 2027) ; les plafonds du chèque énergie sont à relire sur la page officielle pour l'année en cours"
   - "2026-11-03 : paragraphe sur les nouvelles plages d'heures creuses ajouté, d'après la page de Service Public rouverte ce jour (publiée le 02/10/2025, mise à jour le 03/11/2026)."
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cheque-energie (17/10/2025), service-public-treve-hivernale-energie (19/11/2025), ecologie-treve-hivernale-2026 (31/10/2025), service-public-heures-creuses-plages (02/10/2025))"
@@ -40,7 +42,7 @@ revisions:
   - "2026-12 : 2026-12-23 : fermetures du site du chèque énergie avant la date limite (chequeenergie.gouv.fr, lu le 23/12/2026) ; montant 2027 annoncé à partir du 14 janvier"
   - "2026-12 : 2026-12-26 : durée de validité du chèque énergie ajoutée, lue sur energie-info.fr (médiateur national de l’énergie) ; date limite du 31/03/2027"
 phrase_generale: "Quand une facture d’énergie ne peut pas être payée, il existe deux sortes de protections : une aide pour payer, le chèque énergie, et des règles qui encadrent les coupures. La trêve hivernale interdit les coupures de gaz."
-maj_resume: "2026-12-26 : La fiche dit jusqu’à quand utiliser le chèque énergie. Toujours à savoir : Le site du chèque énergie ferme du 24 au 28 décembre, puis à partir du 31 décembre à midi : faites votre demande avant."
+maj_resume: "2026-12-30 : Deux nouvelles possibilités pour demander le chèque énergie quand on ne l’a pas reçu."
 collecte: logement.collecte.md
 date_limite:
   - "2026-12-31 | Vous n’avez pas reçu le chèque énergie 2026 et vous pensez y avoir droit | En ligne avant le 31/12 à midi, ou par courrier. Le site est fermé jusqu’au 28/12 à 8 h."
@@ -48,6 +50,8 @@ date_limite:
 ---
 
 Si vous êtes reconnu comme ayant droit, le chèque vous est envoyé **automatiquement** : vous n’avez rien à demander. Attention aux faux messages : aucune administration ne vous demandera vos coordonnées bancaires.
+
+**Vous n’avez rien reçu ?** Vous pouvez le demander si vos revenus sont assez modestes et que vous emménagez dans un logement pour lequel un chèque a déjà été envoyé. Et si vous n’étiez pas dans le fichier parce que vous avez déclaré vos revenus en retard, ou pas déclaré, votre dossier peut être étudié avec les pièces que vous envoyez.
 
 ## En bref
 

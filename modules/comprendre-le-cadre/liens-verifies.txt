@@ -910,3 +910,7 @@ service-public-methodes-de-recrutement | https://www.service-public.gouv.fr/part
 cnil-refus-de-credit | https://www.cnil.fr/fr/le-refus-de-credit-en-questions | 2026-12-29 | national
 cnil-demandes-de-credit | https://www.cnil.fr/fr/demandes-de-credit-comprendre-lutilisation-de-vos-donnees-et-vos-droits | 2026-12-29 | national
 economie-reforme-credit-consommation | https://www.economie.gouv.fr/daj/la-reforme-du-credit-la-consommation-entre-en-vigueur-le-20-novembre-2026 | 2026-12-29 | national
+ecologie-communique-2026-12-29-cartes-invalidite | https://www.ecologie.gouv.fr/presse/anciennes-cartes-dinvalidite-priorite-stationnement-gouvernement-prend-mesures-eviter-toute | 2026-12-30 | national
+legifrance-decret-2026-1306-apprentis | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055377251 | 2026-12-30 | national
+legifrance-decret-2026-1313-cheque-energie | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055377845 | 2026-12-30 | national
+legifrance-decret-2026-1329-apl-2027 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055379597 | 2026-12-30 | national

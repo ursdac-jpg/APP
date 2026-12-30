@@ -7,7 +7,7 @@ tags: [CMI, carte d’invalidité, carte de stationnement, carte de priorité, p
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-23
+verifie_le: 2026-12-30
 lexique:
   - terme: "CMI"
     definition: "carte mobilité inclusion"
@@ -19,19 +19,19 @@ voir_aussi_lexique: []
 sources:
   - service-public-cmi-invalidite-2026
   - service-public-cmi
+  - ecologie-communique-2026-12-29-cartes-invalidite
 ce_qui_change_souvent:
   - "Les conditions et les avantages."
 chiffres:
   - "Carte mobilité inclusion invalidité : taux d’incapacité demandé | 80 % | seuil"
-  - "Anciennes cartes d’invalidité et de stationnement : valables jusqu’au | 31 décembre 2026 | date"
+  - "Anciennes cartes sans date de fin : tolérance à partir du | 1er janvier 2027 | date"
 revisions:
+  - "2026-12-30 : tolérance annoncée le 29/12/2026 pour les anciennes cartes sans date de fin, à partir du 01/01/2027 ; loi de prolongation de cinq ans pas encore votée."
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
   - "2026-12 : 2026-12-23 : ajout de la fin de validité de l’ancienne carte d’invalidité (Service Public A19074)"
 phrase_generale: "Une carte peut permettre de se garer plus près, d’éviter les files d’attente ou d’avoir des réductions. Elle se demande à la maison du handicap."
-maj_resume: "2026-12-23 : L’ancienne carte d’invalidité n’est plus valable après le 31 décembre 2026."
+maj_resume: "2026-12-30 : Les anciennes cartes d’invalidité sans date de fin restent acceptées après le 31 décembre 2026, le temps d’une loi."
 collecte: handicap.collecte.md
-date_limite:
-  - "2026-12-31 | Ancienne carte d’invalidité ou de stationnement | Elle n’est plus valable après cette date : demandez la nouvelle carte sans attendre."
 ---
 
 Elle existe en trois mentions, selon votre situation.
@@ -49,7 +49,7 @@ Elle existe en trois mentions, selon votre situation.
 - **Priorité** : incapacité de moins de 80 % qui rend la station debout pénible.
 - **Invalidité** : incapacité de 80 % ou plus, ou invalidité de 3e catégorie.
 
-> **Vous avez encore une ancienne carte d’invalidité ou de stationnement ?** Elle n’est plus valable après le 31 décembre 2026 : demandez la nouvelle sans attendre.
+> **Vous avez encore une ancienne carte d’invalidité ou de stationnement ?** Sa validité prend fin le 31 décembre 2026. Le Gouvernement a annoncé le 29 décembre qu’à partir du 1er janvier 2027, les anciennes cartes **sans date de fin** restent acceptées, le temps qu’une loi les prolonge de cinq ans. Demandez quand même la nouvelle carte : elle est gratuite.
 
 ## Comment ça se passe
 

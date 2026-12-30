@@ -3389,6 +3389,58 @@
         ],
         "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
+    },
+    {
+      "id": "tour-20261230-125",
+      "titre": "À confirmer : plafonds 2027 de la prime à la naissance et de l’allocation de base",
+      "date": "2027-01-05",
+      "estimee": true,
+      "pourquoi": "La presse annonce de nouveaux plafonds, le texte officiel pour la métropole n’a pas été retrouvé le 30/12",
+      "quoi": "Trouver l’arrêté ou la page Service-Public, puis écrire les plafonds dans les deux fiches et ajouter une carte.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Service-Public",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2550"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-30",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261230-126",
+      "titre": "Décision du Conseil constitutionnel et publication du budget 2027",
+      "date": "2026-12-31",
+      "estimee": true,
+      "pourquoi": "Décision 2026-919 DC pas encore en ligne le 30/12 à 12 h",
+      "quoi": "Lire la décision et la loi publiée, puis mettre à jour les cartes « budget voté » (compte formation, aides au logement des étudiants, etc.).",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Conseil constitutionnel",
+          "url": "https://www.conseil-constitutionnel.fr/actualites"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-30",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
     }
   ]
 }

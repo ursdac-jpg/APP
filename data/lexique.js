@@ -5628,7 +5628,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["aide facture électricité", "aide facture gaz", "aide chauffage", "chèque énergie papier"],
     corps: "Le chèque énergie est une aide financière pour les personnes à revenus modestes. Il sert à régler une facture d'électricité ou de gaz, l'achat de combustibles de chauffage, ou les charges d'énergie incluses dans le loyer d'un logement social ou d'un logement-foyer. Il faut que le revenu fiscal de référence du foyer soit inférieur à 11 000 € par unité de consommation, d'après l'avis d'imposition d'il y a deux ans. Depuis le 15 février 2025, il ne finance plus les travaux de rénovation énergétique. Les droits sont ouverts du 1er avril de l'année du chèque jusqu'au 30 avril de l'année suivante. Un centre d'assistance gratuit répond aux questions. La page officielle qui décrit ces règles date d'octobre 2025 : à relire pour l'année en cours.",
     detailsAJour: {
-      verifieLe: '2026-12-15',
+      verifieLe: '2026-12-30',
       source: { nom: 'Service-public.gouv.fr, fiche « Chèque énergie » (vérifiée le 17 octobre 2025, page ancienne)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F33667' },
       lignes: [
         { libelle: 'Revenu fiscal de référence par unité de consommation', valeur: '11 000 euros', categorie: 'seuil', peutChanger: true },

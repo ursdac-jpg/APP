@@ -7,7 +7,7 @@ tags: [APL, ALS, ALF, aide au logement, CAF, MSA, loyer, ressources, loyer impay
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-15
+verifie_le: 2026-12-30
 lexique:
   - terme: "APL"
     definition: "aide personnalisée au logement, pour les logements conventionnés, c’est-à-dire ayant fait l’objet d’un accord entre le propriétaire et l’État"
@@ -20,9 +20,11 @@ sources:
   - service-public-actu-apl-revalorisation-oct-2026
   - caf-impayes-de-loyer-2027
   - legifrance-decret-2026-84-impayes-logement
+  - legifrance-decret-2026-1329-apl-2027
 ce_qui_change_souvent:
   - "La revalorisation du 1er octobre de chaque année et les règles sur les impayés de loyer, qui changent le 1er janvier 2027."
 revisions:
+  - "2026-12-30 : deux éléments du calcul non revalorisés en 2027 (décret du 28/12/2026)."
   - "2026-11-04 : la page Service Public confirme les ressources sur douze mois actualisées tous les trois mois, l'aide due à partir du mois qui suit la demande (versement le 5 du mois) et la règle des étudiants étrangers (précisée) ; le plafond de loyer n'y figure pas (retiré)"
   - "2026-11 : 2026-11-09 : revalorisation du 1er octobre ajoutée d'après l'actualité Service-Public « L'APL revalorisée au 1er octobre » (publiée le 11 septembre 2026, mise à jour le 30 septembre 2026), ouverte et relue le 2026-11-09"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aides-au-logement-caf (01/07/2026), service-public-actu-apl-revalorisation-oct-2026 (11/09/2026))"
@@ -51,6 +53,7 @@ Pensez à faire la demande **dès l’entrée dans le logement** : l’aide comm
 - **Conditions** : le logement doit être votre résidence principale, décent, situé en France. Le montant dépend de vos ressources, de la composition de votre foyer et de l’endroit où vous habitez.
 - **Ressources** : recalculées tous les trois mois, sur la base des douze derniers mois. Si vos revenus baissent, l’aide augmente sans démarche, à condition de bien déclarer vos changements.
 - **Revalorisation** : chaque année au 1er octobre. Le 1er octobre 2026, la hausse est de **1,15 %**, appliquée automatiquement. Vérifiez sur votre compte en ligne que le nouveau montant est bien versé.
+- **En 2027** : deux éléments du calcul ne sont pas augmentés (le montant de ressources retenu pour certains étudiants et une somme déduite dans le calcul). L’aide peut être un peu moins élevée qu’avec une hausse habituelle.
 - **Étudiant étranger** (hors Union européenne, ou venant de l’Espace économique européen ou de Suisse avec un titre de séjour pour études) : depuis le 1er juillet 2026, seulement dans trois cas : bourse sur critères sociaux, activité professionnelle, contrat d’apprentissage ou de professionnalisation.
 - **Exclusion** : elle n’est pas versée si votre propriétaire est un de vos parents ou grands-parents.
 
