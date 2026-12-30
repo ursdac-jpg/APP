@@ -932,7 +932,8 @@ test('freins : chaque frein a ses types (identifiants du répertoire) et ses ray
 const texteOffres = lire('modules/mon-territoire/contenu/offres.txt');
 const offresReelles = L.mtParserOffres(texteOffres).lignes;
 const idsFiches = L.mtParserEmployeurs(texteEmployeurs).lignes.map((e) => e.id);
-const ctxOffres = Object.assign({}, ctxReel, { employeurs: idsFiches });
+const idsVoisins = L.mtParserEmployeurs(lire('modules/mon-territoire/contenu/employeurs-voisins.txt')).lignes.map((e) => e.id);
+const ctxOffres = Object.assign({}, ctxReel, { employeurs: idsFiches.concat(idsVoisins) });
 const ligneOffre = 'x1 | employeur | Exemple | commerce-vente | 24 | https://exemple.fr/offres | | Site de l\'employeur | 2026-10-12 | |';
 const refusOffre = (texte, morceau) => {
   const e = L.mtVerifierOffres(texte, ctx);
@@ -982,7 +983,7 @@ test('mtGroupeOffre : quatre groupes d\'après la famille (privé local, grands 
   assert.equal(L.mtGroupeOffre({ famille: 'portail-officiel', territoire: 'national' }), 'public');
   assert.equal(L.mtGroupeOffre({ famille: 'groupement', territoire: '87' }), 'groupements');
   assert.equal(L.mtGroupeOffre({ famille: 'federation', territoire: '87' }), 'groupements');
-  assert.deepEqual(L.MT_GROUPES_OFFRES, ['pres', 'grands', 'public', 'groupements']);
+  assert.deepEqual(L.MT_GROUPES_OFFRES, ['pres', 'voisins', 'grands', 'public', 'groupements']);
 });
 
 test('mtOffresParGroupe : un employeur dans un seul groupe, ordre alphabétique, département, secteur, pages anciennes masquées', () => {
@@ -1345,4 +1346,12 @@ test('recherche de commune pendant la saisie : début du nom, article omis, code
   assert.ok(mtCommuneCorrespond('Bergerac', ['24100'], '241'));
   assert.ok(!mtCommuneCorrespond('Bergerac', ['24100'], 'gerac'));
   assert.ok(!mtCommuneCorrespond('Bergerac', ['24100'], ''));
+});
+
+test('pages d’offres des départements voisins : un groupe à part, seulement pour le département qu’ils touchent (consigne 1203)', () => {
+  const o = L.mtParserOffres('v-gironde | employeur | Voisin Gironde | sante | 33 | https://v.fr/recrutement | | s | 2026-12-30 | |').lignes;
+  assert.equal(L.mtGroupeOffre(o[0]), 'voisins');
+  assert.equal(L.mtOffresParGroupe(o, '24', '2026-12-30', '').voisins.length, 1);
+  assert.equal(L.mtOffresVisibles(o, '87', '2026-12-30').length, 0);
+  Object.keys(L.MT_LIMITROPHES).forEach((d) => L.MT_LIMITROPHES[d].forEach((v) => assert.ok(L.MT_NOMS_VOISINS[v], v)));
 });

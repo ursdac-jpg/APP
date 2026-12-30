@@ -75,6 +75,12 @@ function contexteDepuis(racine, aujourdhui) {
     const emp = L.mtParserEmployeurs(fs.readFileSync(path.join(racine, 'modules', 'mon-territoire', 'contenu', 'employeurs.txt'), 'utf8')).lignes;
     ctx.employeurs = emp.map(function (e) { return e.id; });
     ctx.employeursChoix = emp.map(function (e) { return { v: e.id, l: e.nom }; });
+    // Les employeurs des départements voisins peuvent aussi avoir leur page d'offres (consigne 1203).
+    try {
+      const voisins = L.mtParserEmployeurs(fs.readFileSync(path.join(racine, 'modules', 'mon-territoire', 'contenu', 'employeurs-voisins.txt'), 'utf8')).lignes;
+      ctx.employeurs = ctx.employeurs.concat(voisins.map(function (e) { return e.id; }));
+      ctx.employeursChoix = ctx.employeursChoix.concat(voisins.map(function (e) { return { v: e.id, l: e.nom + ' (département voisin)' }; }));
+    } catch (e) { /* pas de registre voisin */ }
   } catch (e) { /* pas d'employeurs : le lien d'une page d'offres avec une fiche n'est pas contrôlé */ }
   return ctx;
 }

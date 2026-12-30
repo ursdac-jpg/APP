@@ -1012,11 +1012,14 @@ function mtVerifierLieux(texte, contexte) {
 
 var MT_COLONNES_OFFRES = ['id', 'famille', 'nom', 'secteur', 'territoire', 'page', 'employeur', 'source', 'date', 'controle', 'stages'];
 var MT_FAMILLES_OFFRES = ['employeur', 'portail-officiel', 'groupement', 'federation'];
-var MT_TERRITOIRES_OFFRES = ['24', '87', 'region', 'national'];
+// Départements voisins (consigne 1203) : leurs noms, et ceux qui touchent chacun des deux départements de l'application.
+var MT_NOMS_VOISINS = { '16': 'Charente', '17': 'Charente-Maritime', '19': 'Corrèze', '23': 'Creuse', '33': 'Gironde', '36': 'Indre', '46': 'Lot', '47': 'Lot-et-Garonne', '86': 'Vienne' };
+var MT_LIMITROPHES = { '24': ['16', '17', '19', '33', '46', '47'], '87': ['16', '19', '23', '36', '86'] };
+var MT_TERRITOIRES_OFFRES = ['24', '87', 'region', 'national'].concat(Object.keys(MT_NOMS_VOISINS));
 // Une page vérifiée à la main depuis moins de 6 mois porte la pastille « Vérifié le » ; de 6 à 12 mois elle reste visible « à revérifier » ; au-delà elle disparaît.
 var MT_VALIDITE_OFFRES_MOIS = 6;
 // Les quatre groupes de l'écran, dans l'ordre d'affichage (décision de Denis, 2026-10-17).
-var MT_GROUPES_OFFRES = ['pres', 'grands', 'public', 'groupements'];
+var MT_GROUPES_OFFRES = ['pres', 'voisins', 'grands', 'public', 'groupements'];
 
 function mtParserOffres(texte) { return mtParserRegistre(texte, MT_COLONNES_OFFRES); }
 
@@ -1031,19 +1034,21 @@ function mtFraicheurOffre(dateIso, aujourdhuiIso) {
 function mtGroupeOffre(o) {
   if (o.famille === 'portail-officiel') { return 'public'; }
   if (o.famille === 'groupement' || o.famille === 'federation') { return 'groupements'; }
+  if (MT_NOMS_VOISINS[o.territoire]) { return 'voisins'; }
   return (o.territoire === '24' || o.territoire === '87') ? 'pres' : 'grands';
 }
 
 // Les pages visibles pour un département : celles de ce département, de la région et de toute la France, datées et pas trop anciennes.
 function mtOffresVisibles(offres, dep, aujourdhuiIso) {
   return offres.filter(function (o) {
-    return (o.territoire === String(dep) || o.territoire === 'region' || o.territoire === 'national') && mtFraicheurOffre(o.date, aujourdhuiIso) !== 'masquee';
+    var ici = o.territoire === String(dep) || o.territoire === 'region' || o.territoire === 'national' || (MT_LIMITROPHES[dep] || []).indexOf(o.territoire) !== -1;
+    return ici && mtFraicheurOffre(o.date, aujourdhuiIso) !== 'masquee';
   });
 }
 
 // { pres: [...], grands: [...], public: [...], groupements: [...] }, chaque groupe par ordre alphabétique ; un secteur peut réduire la liste.
 function mtOffresParGroupe(offres, dep, aujourdhuiIso, cleSecteur) {
-  var r = { pres: [], grands: [], public: [], groupements: [] };
+  var r = { pres: [], voisins: [], grands: [], public: [], groupements: [] };
   mtOffresVisibles(offres, dep, aujourdhuiIso).forEach(function (o) {
     if (!cleSecteur || o.secteur === cleSecteur) { r[mtGroupeOffre(o)].push(o); }
   });
@@ -1213,6 +1218,6 @@ if (typeof module !== 'undefined') {
     MT_MARQUE_PROSPECTION: MT_MARQUE_PROSPECTION, mtViaProspection: mtViaProspection, MT_MARQUE_PETIT_EMPLOYEUR: MT_MARQUE_PETIT_EMPLOYEUR, mtPetitEmployeur: mtPetitEmployeur, mtMessageAgencesNombreuses: mtMessageAgencesNombreuses, mtSeparerProspection: mtSeparerProspection,
     mtRechercherEmployeurs: mtRechercherEmployeurs, mtRechercherSecteurs: mtRechercherSecteurs, mtVerifierEmployeurs: mtVerifierEmployeurs,
     MT_COLONNES_OFFRES: MT_COLONNES_OFFRES, MT_GROUPES_OFFRES: MT_GROUPES_OFFRES, MT_VALIDITE_OFFRES_MOIS: MT_VALIDITE_OFFRES_MOIS, mtParserOffres: mtParserOffres, mtFraicheurOffre: mtFraicheurOffre, mtGroupeOffre: mtGroupeOffre,
-    MT_ADRESSES_INTERDITES_OFFRES: MT_ADRESSES_INTERDITES_OFFRES, mtOffresVisibles: mtOffresVisibles, mtOffresParGroupe: mtOffresParGroupe, mtEmployeursDeLOffre: mtEmployeursDeLOffre, mtOffreDeLEmployeur: mtOffreDeLEmployeur, mtVerifierOffres: mtVerifierOffres, mtRechercherOffres: mtRechercherOffres, mtTelephoneValide: mtTelephoneValide, mtFormaterTelephone: mtFormaterTelephone, mtLiensDepuisRegistre: mtLiensDepuisRegistre, mtLienAffichable: mtLienAffichable
+    MT_ADRESSES_INTERDITES_OFFRES: MT_ADRESSES_INTERDITES_OFFRES, MT_NOMS_VOISINS: MT_NOMS_VOISINS, MT_LIMITROPHES: MT_LIMITROPHES, mtOffresVisibles: mtOffresVisibles, mtOffresParGroupe: mtOffresParGroupe, mtEmployeursDeLOffre: mtEmployeursDeLOffre, mtOffreDeLEmployeur: mtOffreDeLEmployeur, mtVerifierOffres: mtVerifierOffres, mtRechercherOffres: mtRechercherOffres, mtTelephoneValide: mtTelephoneValide, mtFormaterTelephone: mtFormaterTelephone, mtLiensDepuisRegistre: mtLiensDepuisRegistre, mtLienAffichable: mtLienAffichable
   };
 }

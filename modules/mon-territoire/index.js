@@ -871,6 +871,7 @@ function _mtToutesOffres() { return mtOffresVisibles(_mtDonnees.offres || [], _m
 
 var MT_GROUPES_OFFRES_TEXTES = {
   pres: { titre: 'Près de chez vous', phrase: function () { return 'Ces employeurs sont installés ' + _mtDepInfo().dans + '.'; } },
+  voisins: { titre: 'Dans un département voisin', phrase: function () { return 'Ces employeurs sont installés dans un département voisin. Vérifiez le trajet avant de postuler.'; } },
   grands: { titre: 'Grands employeurs', phrase: function () { return 'Ces entreprises ont une page de recrutement nationale. Regardez si une offre se trouve près de chez vous.'; } },
   public: { titre: 'Fonction publique', phrase: function () { return 'Mairies, département, hôpitaux publics, éducation, sécurité... Il existe des postes à plusieurs niveaux : regardez ce qui est indiqué dans chaque offre.'; } },
   groupements: { titre: 'Groupements d’employeurs et chambres', phrase: function () { return 'Ces structures publient les offres de plusieurs entreprises à la fois.'; } }
@@ -881,7 +882,7 @@ function _mtTerritoireOffre(o) {
   if (o.territoire === 'national') { return 'Page nationale de l’employeur'; }
   if (o.territoire === 'region') { return 'Nouvelle-Aquitaine'; }
   var d = mtDepartement(o.territoire);
-  return d ? d.nom : '';
+  return d ? d.nom : (MT_NOMS_VOISINS[o.territoire] || '');
 }
 
 // Bouton d'une page d'offres : le texte dit où l'on va, la phrase dessous dit qu'on quitte l'application.
