@@ -1033,7 +1033,7 @@ function _mtRenduCriteresOffres() {
   return _mtTitre('bi-clipboard-check', 'Comment les pages sont choisies') +
     '<details class="bloc-depli bd-ok" open><summary>Ce que nous vérifions</summary><div class="bloc-depli-corps"><ul class="mb-0">' +
       '<li>La page appartient à l’employeur lui-même (ou au logiciel de recrutement officiel vers lequel son site renvoie).</li>' +
-      '<li>Elle a été ouverte à la main, et on y a vu une liste d’offres. La date de cette vérification est affichée.</li></ul></div></details>' +
+      '<li>Elle a été ouverte et relue, et on y a vu une liste d’offres. La date de cette vérification est affichée.</li></ul></div></details>' +
     '<details class="bloc-depli bd-warn" open><summary>Ce que nous ne faisons pas</summary><div class="bloc-depli-corps"><ul class="mb-0">' +
       '<li>Pas d’intermédiaire ni de site qui recopie des offres venues d’ailleurs, pas d’agence d’intérim.</li>' +
       '<li>Pas de classement, pas de recommandation, pas de garantie qu’un employeur recrute près de chez vous.</li>' +
