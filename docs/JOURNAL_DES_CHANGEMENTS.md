@@ -1223,3 +1223,4 @@
 2027-01-01 | Comprendre le cadre et Lexique | Minimum vieillesse : montants du 1er janvier 2027 | à condenser
 2027-01-01 | Comprendre le cadre et Lexique | Plafond de la Sécurité sociale et Passeport de prévention à jour pour 2027 | à condenser
 2027-01-01 | Nouveautés | Nouvelle alerte arnaque : la voix d’un proche peut être imitée | à condenser
+2027-01-01 | Téléphone | Boutons agrandis pour le doigt (fiches d’entretien, formats du CV) et flèche coupée réparée | à condenser

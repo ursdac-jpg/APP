@@ -240,6 +240,7 @@ function peHtmlReglages(config) {
     '.pe-format[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-bg-subtle);}.pe-format:disabled{opacity:.5;cursor:not-allowed;}' +
     '.pe-pastille{width:2.25rem;height:2.25rem;border-radius:50%;border:3px solid var(--bg-card);box-shadow:0 0 0 1px var(--border-strong);padding:0;cursor:pointer;}' +
     '.pe-pastille[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);}.pe-pastille[data-pe-couleur="parties"]{background:conic-gradient(#0b4fb3 0 25%,#5b3599 0 50%,#1b6e43 0 75%,#9a4f00 0);}' +
+    '@media (pointer:coarse),(max-width:768px){.pe-pastille{width:44px;height:44px;}}' +
     '.pe-apercu{margin-top:1.1rem;background:#7b818c;border-radius:10px;padding:.9rem;min-height:9rem;display:flex;align-items:center;justify-content:center;}' +
     '.pe-apercu[hidden]{display:none;}.pe-apercu p{color:#fff;text-align:center;margin:0;}.pe-porte{overflow:auto;background:#fff;}.pe-porte iframe{display:block;border:0;background:#fff;transform-origin:top left;}' +
     '</style><div id="peReglages">' +

@@ -847,7 +847,7 @@
     {
       "id": "recette-mensuelle-robustesse",
       "titre": "Recette mensuelle de robustesse (parcours réels, navigateurs, téléphone simulé, accessibilité technique, Umami)",
-      "date": "2026-12-31",
+      "date": "2027-01-31",
       "estimee": false,
       "pourquoi": "Garder l'application robuste dans le temps : décision de Denis du 30/11/2026 (consigne 643), à refaire chaque mois.",
       "quoi": "Lancer les commandes du tableau de `docs/PROTOCOLE_ROBUSTESSE_DANS_LE_TEMPS.md` (recette:complete, recette:moteurs, recette:telephone, recette:accessibilite, recette:securite, recette:erreurs), lire les rapports, corriger les écarts, demander à Denis la lecture d'Umami (sept événements d'erreur, 30 jours), puis reprogrammer la tâche un mois plus tard (changer la date, ne pas supprimer).",
@@ -3521,6 +3521,28 @@
           "Employeurs près de chez moi"
         ],
         "nouveaute": "Aucune ligne : changement de fond sans effet visible."
+      }
+    },
+    {
+      "id": "recette-cv-reference-plein-ecran",
+      "titre": "CV en plein écran : refaire la référence du contrôle avant/après",
+      "date": "2027-01-15",
+      "estimee": false,
+      "pourquoi": "La référence date du 1er décembre 2026 : le contrôle signale plus de 120 différences, même sans changement, et ne protège donc plus rien. Les résultats varient aussi d’un passage à l’autre.",
+      "quoi": "Rendre scripts/recette/essaiPleinEcranCv.js stable (attendre la fin du dessin), vérifier à l’écran le message « Cadre rouge » vu à l’étape « en-tête réduit », puis réécrire la référence (argument « ecrire ») sur les trois moteurs.",
+      "fichiers": [
+        "scripts/recette/essaiPleinEcranCv.js",
+        "scripts/recette/references/"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2027-01-01",
+      "miseAJour": {
+        "module": "Toute l’application",
+        "rubriques": [
+          "Aucune rubrique de contenu : vérification technique seulement"
+        ],
+        "nouveaute": "Aucune ligne dans les Nouveautés."
       }
     }
   ]

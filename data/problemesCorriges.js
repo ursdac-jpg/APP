@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2027-01-01', origine: 'nous', titre: 'Téléphone : des petits boutons difficiles à toucher',
+    signale: 'Quelques boutons étaient trop petits pour le doigt (couleurs et numéros des fiches d’entretien, formats du CV). Dans « Ce qui compte pour moi », une petite flèche était coupée.',
+    corrige: 'Ces boutons sont plus grands et la flèche s’affiche en entier.' },
   { date: '2026-12-30', origine: 'nous', titre: 'Comprendre le cadre : deux liens vers France Travail ne s’ouvraient plus',
     signale: 'Sur les fiches d’aide à la mobilité et à la garde d’enfant, un bouton vers le texte officiel menait à une page introuvable.',
     corrige: 'Les deux boutons ouvrent de nouveau le bon texte.' },

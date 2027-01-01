@@ -1464,7 +1464,8 @@
 .mep-mq .ms-vig-a5 .mini-a5.paysage { width: 8.5rem; height: 6rem; }
 @media (max-width: 575px) {
   .mep-mq .ms-bas, .mep-mq .ms-format { gap: 0.35rem; }
-  .mep-mq .ms-seg button { font-size: 0.88rem; padding: 0.3rem 0.4rem; min-width: 34px; }
+  .mep-mq .ms-seg button { font-size: 0.88rem; padding: 0.3rem 0.4rem; min-width: 44px; }
+  .mep-mq .ms-format { flex-wrap: wrap; }
   .mep-mq .ms-seg svg { width: 17px; height: 17px; }
   .mep-mq .ms-bas > .ms-bascule { font-size: 0.85rem; padding-left: 0.5rem; padding-right: 0.5rem; }
   .mep-mq .ms-bas > .ms-bascule svg { display: none; }
@@ -1530,6 +1531,7 @@
 @media (pointer: coarse), (max-width: 768px) {
   .mep-mq .ms-aide-rond { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
   .mep-mq .ms-pastilles .sw { min-height: 0; min-width: 0; }
+  .mep-mq .ms-bt, .mep-mq .ms-bascule, .mep-mq .ms-mode { min-height: 44px; }
 }
 /* Couleurs sur telephone : deux rangees regulieres de 7 pastilles rondes, « Autre couleur » en 14e (cercle arc-en-ciel). Ordinateur : inchange. */
 .mep-mq .ms-autre-txt { width: min-content; line-height: 1.15; }   /* « Autre couleur » sur deux lignes : la place au bout de la rangée des 13 pastilles suffit */

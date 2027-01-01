@@ -6860,7 +6860,7 @@ textarea.cqcpm-champ { min-height: 5.2rem; }
 .cqcpm-theme { background: var(--bg-card); border: 2px solid var(--border-strong); border-radius: 12px; margin: .5rem 0; overflow: hidden; }
 .cqcpm-theme.ouvert { border-color: var(--accent); }
 .cqcpm-theme > button { width: 100%; display: flex; align-items: center; gap: .7rem; background: none; border: 0; padding: .75rem 1rem; color: var(--text-strong); text-align: left; min-height: 56px; }
-.cqcpm-theme > button .t { flex: 1; }
+.cqcpm-theme > button .t { flex: 1; min-width: 0; overflow-wrap: break-word; }
 .cqcpm-theme > button .t b { display: block; font-size: 1.02rem; }
 .cqcpm-theme > button .t span { font-size: .88rem; color: var(--text-soft); }
 .cqcpm-theme > button .nb { font-size: .8rem; font-weight: 700; border-radius: 999px; padding: .1rem .6rem; border: 2px solid var(--border-strong); color: var(--text-strong); background: var(--bg-subtle); flex: none; }

@@ -25,6 +25,8 @@
 .se-points { display:flex; gap:.3rem; justify-content:center; flex-wrap:wrap; margin-top:.6rem; }
 .se-points button { width:32px; height:32px; border-radius:50%; border:2px solid var(--border); background:var(--bg-card); color:var(--text-strong); font-size:.8rem; font-weight:700; }
 .se-points button[aria-current="true"] { background:var(--se-b1); border-color:var(--se-b1); color:var(--se-sur); }
+/* Téléphone et écran tactile : un doigt a besoin de 44 px (vérification du 01/01/2027). */
+@media (pointer: coarse), (max-width: 768px) { .se-points button { width:44px; height:44px; } }
 
 /* Me présenter en cinq temps */
 .se-temps { list-style:none; margin:.9rem 0 0; padding:0; display:grid; grid-template-columns:repeat(var(--se-n, 5), minmax(0, 1fr)); gap:.6rem; }

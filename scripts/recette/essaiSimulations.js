@@ -132,23 +132,25 @@ async function doigt(agrandi) {
   const orig = a.verifier;
   a.verifier = async (x) => {
     const r = await orig(x);
-    const ok = await o.p.evaluate(() => location.hash === '#resultats' && [].slice.call(document.querySelectorAll('button')).some((b) => window.__P.visible(b) && /Aperçu en plein écran/i.test(b.innerText)));
+    const ok = await o.p.evaluate(() => location.hash === '#resultats' && [].slice.call(document.querySelectorAll('button')).some((b) => window.__P.visible(b) && /Aperçu en plein écran|Voir en grand/i.test(b.innerText)));
     if (ok) { throw new Error('STOP_ICI'); }
     return r;
   };
   try { await require(R + 'creerAssistant.js').jouer(a, j); } catch (e) { if (!/STOP_ICI/.test(e.message)) { noter('info', 'parcours arrêté tôt : ' + e.message.slice(0, 80)); } }
   const vue = agrandi ? 'vue agrandie' : 'vue normale';
   try {
-    await o.p.evaluate(() => { [].slice.call(document.querySelectorAll('button')).filter((b) => window.__P.visible(b) && /Aperçu en plein écran/i.test(b.innerText))[0].click(); });
+    await o.p.evaluate(() => { [].slice.call(document.querySelectorAll('button')).filter((b) => window.__P.visible(b) && /Aperçu en plein écran|Voir en grand/i.test(b.innerText))[0].click(); });
     await o.p.waitForTimeout(2500);
     if (agrandi) { await o.p.evaluate(() => document.getElementById('mqAgrandir').click()); await o.p.waitForTimeout(1500); }
+    // « Voir en grand » ouvre d'abord l'aperçu en lecture : comme une personne, passer par « Plus d'options » avant « Déplacer ».
+    await o.p.evaluate(() => { const b = document.getElementById('mqPlusOptions'); if (b && window.__P.visible(b)) { b.click(); } }); await o.p.waitForTimeout(1200);
     await o.p.evaluate(() => { const b = document.getElementById('mqTDeplacer'); b.scrollIntoView({ block: 'center' }); b.click(); });
     await o.p.waitForTimeout(1200);
     const cdp = await o.p.context().newCDPSession(o.p);
-    const lire = () => o.p.evaluate(() => { const f = document.getElementById('mqFrame'); const d = f.contentDocument; return { scroll: window.scrollY, texte: d.body.innerText.replace(/\s+/g, ' '), poi: [].slice.call(d.querySelectorAll('.mq-poi')).map((p) => { const r = p.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; }), fr: (() => { const q = f.getBoundingClientRect(); return [q.left, q.top, q.width / f.offsetWidth]; })() }; });
+    const lire = () => o.p.evaluate(() => { const f = document.getElementById('mqFrame'); const d = f.contentDocument; return { scroll: window.scrollY, texte: d.body.innerText.replace(/\s+/g, ' '), poi: (function () { const m = [].slice.call(d.querySelectorAll('.mq-poi-m')); const g = m.map((p) => p.parentElement.parentElement).find((x) => x.querySelectorAll('.mq-poi-m').length >= 2); return g ? [].slice.call(g.querySelectorAll('.mq-poi-m')) : []; }()).map((p) => { const r = p.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; }), fr: (() => { const q = f.getBoundingClientRect(); return [q.left, q.top, q.width / f.offsetWidth]; })() }; });
     let avant = await lire();
     if (avant.poi.length < 2) { noter('ECART', 'D ' + vue + ' : moins de deux poignées de mission trouvées (' + avant.poi.length + ')'); await o.b.close(); return; }
-    await o.p.evaluate(() => { document.getElementById('mqFrame').contentDocument.querySelector('.mq-poi').scrollIntoView({ block: 'center' }); }); await o.p.waitForTimeout(500);
+    await o.p.evaluate(() => { document.getElementById('mqFrame').contentDocument.querySelector('.mq-poi-m').scrollIntoView({ block: 'center' }); }); await o.p.waitForTimeout(500);
     avant = await lire();
     const [fl, ft, ech] = avant.fr; const p0 = avant.poi[0]; const p2 = avant.poi[avant.poi.length - 1];
     const x0 = fl + p0[0] * ech, y0 = ft + p0[1] * ech, x1 = fl + p2[0] * ech, y1 = ft + p2[1] * ech + 20;
