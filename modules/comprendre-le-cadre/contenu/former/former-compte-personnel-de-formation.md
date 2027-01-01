@@ -63,7 +63,7 @@ Tout se passe sur l’application ou le site **Mon compte formation**, avec l’
 - **Participation** : depuis 2026, **150 euros** restent à votre charge pour chaque formation. Vous en êtes dispensé si l’employeur, France Travail ou la région la prennent en charge. Pour les demandeurs d’emploi, la règle change : voir ci-dessous.
 - **Plafond de prise en charge** : depuis le 26 février 2026, il est différent selon ce qui est financé (formation, bilan de compétences, permis).
 
-> Le **budget 2027**, voté le 18 décembre 2026 et pas encore publié, change cette règle pour les demandes faites depuis le 2 octobre 2026. Les demandeurs d’emploi paient eux aussi la participation de base, sauf pour la validation des acquis, pour un métier qui recrute ou d’un secteur prioritaire, ou si un autre organisme apporte au moins le même montant. Elle reste due pour le permis de conduire et le bilan de compétences. Les autres personnes pourront devoir une somme en plus, jusqu’à **200 euros**, avec des exceptions. En confirmant un achat, vous vous engagez à payer ce qui vous concerne : parlez-en à votre conseiller avant.
+> Le **budget 2027**, publié au Journal officiel le 31 décembre 2026, change cette règle pour les demandes faites depuis le 2 octobre 2026. Les demandeurs d’emploi paient eux aussi la participation de base, sauf pour la validation des acquis, pour un métier qui recrute ou d’un secteur prioritaire, ou si un autre organisme apporte au moins le même montant. Elle reste due pour le permis de conduire et le bilan de compétences. Les autres personnes pourront devoir une somme en plus, jusqu’à **200 euros**, avec des exceptions. En confirmant un achat, vous vous engagez à payer ce qui vous concerne : parlez-en à votre conseiller avant.
 
 ## Comment ça se passe
 

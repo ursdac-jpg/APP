@@ -800,7 +800,7 @@
           "url": "https://www.unedic.org/actualites"
         }
       ],
-      "faite": null,
+      "faite": "2027-01-01",
       "creee_le": "2026-12-12",
       "miseAJour": {
         "module": "Comprendre le cadre",
@@ -915,7 +915,7 @@
           "url": "https://entreprendre.service-public.gouv.fr/actualites"
         }
       ],
-      "faite": null,
+      "faite": "2027-01-01",
       "creee_le": "2026-12-07",
       "miseAJour": {
         "module": "Comprendre le cadre",
@@ -980,7 +980,7 @@
           "url": "https://www.senat.fr/enseance/2026-2027/155/Amdt_I-332.html"
         }
       ],
-      "faite": null,
+      "faite": "2027-01-01",
       "creee_le": "2026-12-10",
       "miseAJour": {
         "module": "Comprendre le cadre",
@@ -1228,7 +1228,7 @@
           "url": "https://www.service-public.gouv.fr/particuliers/actualites"
         }
       ],
-      "faite": null,
+      "faite": "2027-01-01",
       "creee_le": "2026-12-13",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -2829,7 +2829,7 @@
           "url": "https://presse.economie.gouv.fr/commerces-victimes-des-violences-urbaines-le-guichet-national-daide-est-ouvert/"
         }
       ],
-      "faite": null,
+      "faite": "2027-01-01",
       "creee_le": "2026-12-24",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -3276,7 +3276,7 @@
           "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/vehicules-que-faire-en-cas-de-panne-sur-autoroute"
         }
       ],
-      "faite": null,
+      "faite": "2027-01-01",
       "creee_le": "2026-12-28",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -3354,7 +3354,7 @@
           "url": "https://www.cybermalveillance.gouv.fr/"
         }
       ],
-      "faite": null,
+      "faite": "2027-01-01",
       "creee_le": "2026-12-29",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -3432,7 +3432,7 @@
           "url": "https://www.conseil-constitutionnel.fr/actualites"
         }
       ],
-      "faite": null,
+      "faite": "2027-01-01",
       "creee_le": "2026-12-30",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -3494,6 +3494,33 @@
           "Fiche « Après un apprentissage : combien ont un emploi » de « ce qui bouge »"
         ],
         "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
+    },
+    {
+      "id": "naf-2025-scripts-prospection",
+      "titre": "Employeurs : passer les programmes de recherche aux nouveaux codes d’activité (NAF 2025)",
+      "date": "2027-01-15",
+      "estimee": false,
+      "pourquoi": "Au 1er janvier 2027, les entreprises ont reçu un nouveau code d’activité. Les programmes qui cherchent des employeurs dans Sirene filtrent encore sur les anciens codes.",
+      "quoi": "Adapter les filtres de scripts/decouvrirEnseignesSirene.js, genererMagasinsSirene.js, numerosManquants.js, prospectionEmployeurs.js et essaiLectureProspection.js avant la prochaine récolte.",
+      "fichiers": [
+        "scripts/prospectionEmployeurs.js",
+        "scripts/genererMagasinsSirene.js"
+      ],
+      "sources": [
+        {
+          "nom": "Ministère du Travail, ce qui change en 2027",
+          "url": "https://travail-emploi.gouv.fr/ce-qui-change-en-2027-pour-le-travail-et-lemploi"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2027-01-01",
+      "miseAJour": {
+        "module": "Mon territoire",
+        "rubriques": [
+          "Employeurs près de chez moi"
+        ],
+        "nouveaute": "Aucune ligne : changement de fond sans effet visible."
       }
     }
   ]

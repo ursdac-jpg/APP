@@ -7,7 +7,7 @@ tags: [pass Sport, sport enfants, club sportif, licence, inscription sport, 50 e
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-15
+verifie_le: 2027-01-01
 lexique:
   - terme: "pass Sport"
     definition: "une aide de l’État qui réduit le prix de l’inscription dans un club"
@@ -25,8 +25,9 @@ chiffres:
   - "Âge (quotient familial) | de 6 à 17 ans | seuil"
   - "Campagne | du 1er septembre au 31 décembre 2026 | date"
 revisions:
+  - "2027-01 : 2027-01-01 : campagne 2026 close au 31 décembre 2026 ; campagne suivante pas encore annoncée"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
-phrase_generale: "Une aide de l’État réduit le prix de l’inscription d’un jeune dans un club. Le montant, les conditions et les dates changent chaque saison : vérifiez-les sur le site du pass Sport."
+phrase_generale: "Une aide de l’État réduit le prix de l’inscription d’un jeune dans un club. La dernière campagne est terminée : le montant, les conditions et les dates de la suivante se vérifient sur le site du pass Sport."
 collecte: garde.collecte.md
 ---
 
@@ -45,7 +46,7 @@ Le club retire la somme directement de l’inscription : vous n’avez rien à a
 - Les jeunes en situation de handicap : de 6 à 19 ans avec l’allocation d’éducation de l’enfant handicapé, de 16 à 30 ans avec l’allocation aux adultes handicapés.
 - Les jeunes de moins de 28 ans boursiers (CROUS, ou bourse régionale pour une formation sanitaire et sociale), avec une bourse attribuée avant le 15 octobre 2026.
 
-> **Dates** : la campagne est ouverte du 1er septembre au 31 décembre 2026.
+> **La campagne 2026 est terminée depuis le 31 décembre 2026.** La prochaine n’était pas encore annoncée au 1er janvier 2027. La suite rappelle les règles de 2026.
 
 **En plus** : au premier trimestre 2027, la Caisse nationale des allocations familiales verse une aide en plus aux jeunes de 6 à 17 ans qui ont activé leur pass Sport et qui dépendent de la Caf. Elle aide à payer l’équipement sportif. Si l’inscription coûte moins de 50 €, le club doit faire profiter le jeune de la différence (équipement, textile du club).
 

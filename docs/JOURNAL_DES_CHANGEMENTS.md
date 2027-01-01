@@ -1216,3 +1216,9 @@
 2026-12-30 | comprendre-les-chiffres, nouveautes | Deux chiffres nouveaux : la part des inscrits à France Travail qui ont droit à une allocation chômage, et l’emploi salarié des apprentis six mois après. | à condenser
 2026-12-30 | Employeurs près de chez moi | Départements voisins : 109 fiches d’employeurs montrent maintenant le bouton « Ses offres publiées » ; l’écran des offres a un groupe « Dans un département voisin » | à condenser
 2026-12-30 | Employeurs près de chez moi | 64 pages d’offres en plus (employeurs des départements voisins et leurs enseignes) | à condenser
+2027-01-01 | Droits et règles | Budgets 2027 publiés : les cartes passent de « Voté » à « Confirmé », la pénalité pour rendez-vous manqué à « Abandonné » | à condenser
+2027-01-01 | Comprendre le cadre et Lexique | Aides arrêtées au 31 décembre marquées comme fermées ; prime carburant et CSP reconduits | à condenser
+2027-01-01 | Droits et règles | Cartes mises à jour après la publication des lois ; nouvelle carte sur le certificat médical des concours | à condenser
+2027-01-01 | Alertes arnaques et Droits et règles | Tarifs 2027 du dépannage, fermeture du site des impôts, alerte sur la voix imitée prête à relire | à condenser
+2027-01-01 | Comprendre le cadre et Lexique | Minimum vieillesse : montants du 1er janvier 2027 | à condenser
+2027-01-01 | Comprendre le cadre et Lexique | Plafond de la Sécurité sociale et Passeport de prévention à jour pour 2027 | à condenser

@@ -43,7 +43,7 @@ L'accompagnement vers l'emploi est le plus souvent gratuit pour vous. Il est pou
 3. Les communes, les départements et les régions peuvent aussi donner des subventions, par exemple aux Missions locales. Ces montants changent d'un territoire à l'autre.
 4. L'Europe paie une partie de certains projets : voyez la fiche « L'argent européen pour l'insertion ».
 
-**Ce que l'État prévoit pour 2027, et ce qu'il avait prévu pour 2026** (en millions d'euros, montants qui seraient réellement versés dans l'année). Au 13 décembre 2026, **le budget 2027 n'est pas voté** : ces montants peuvent changer.
+**Ce que l'État prévoit pour 2027, et ce qu'il avait prévu pour 2026** (en millions d'euros, montants qui seraient réellement versés dans l'année). **Le budget 2027 a été publié le 31 décembre 2026.** Les montants ci-dessous sont ceux prévus au 13 décembre 2026 : les montants définitifs ne sont pas encore vérifiés ici.
 
 1. France Travail : 1 163 en 2026, 952 proposés pour 2027 ;
 2. Missions locales : 535 en 2026, 525 proposés ;
@@ -52,7 +52,7 @@ L'accompagnement vers l'emploi est le plus souvent gratuit pour vous. Il est pou
 5. contrats aidés : 36 en 2026, 31 proposés ;
 6. allocation du contrat d'engagement jeune : 755 en 2026, 708 proposés.
 
-**Ce que le Sénat a voté le 30 novembre 2026 :** 62 millions de plus pour l'insertion par l'activité économique et 41 millions de plus pour les Missions locales. Ce n'est pas encore définitif.
+**Ce que le Sénat a voté le 30 novembre 2026 :** 62 millions de plus pour l'insertion par l'activité économique et 41 millions de plus pour les Missions locales. La somme finalement retenue reste à vérifier.
 
 **L'argent de l'assurance chômage.** D'après le rapport du Sénat, l'Unédic, qui gère l'assurance chômage, verse à France Travail 11 % de ses recettes.
 

@@ -1,5 +1,96 @@
 [
  {
+  "id": "accompagnement-financement-des-dispositifs",
+  "rayon": "accompagnement",
+  "titre": "Qui paie l'aide au retour à l'emploi, et qui décide ?",
+  "date": "2027-01-01",
+  "ajoutee": "2026-12-13"
+ },
+ {
+  "id": "creer-indemnite-solidarite-nationale-secheresse-2026",
+  "rayon": "agriculture",
+  "titre": "Agriculteur en Dordogne : l'indemnité après la sécheresse",
+  "date": "2027-01-01",
+  "ajoutee": ""
+ },
+ {
+  "id": "emploi-csp",
+  "rayon": "emploi",
+  "titre": "Le contrat de sécurisation professionnelle (CSP), comment ça marche ?",
+  "date": "2027-01-01",
+  "ajoutee": ""
+ },
+ {
+  "id": "former-compte-personnel-de-formation",
+  "rayon": "former",
+  "titre": "Le compte personnel de formation (CPF) : comment ça marche ?",
+  "date": "2027-01-01",
+  "ajoutee": ""
+ },
+ {
+  "id": "former-passeport-de-prevention-formations-securite",
+  "rayon": "former",
+  "titre": "Mon Passeport Prévention : garder la trace de ses formations en sécurité au travail",
+  "date": "2027-01-01",
+  "ajoutee": "2026-11-23"
+ },
+ {
+  "id": "garde-aide-pass-sport",
+  "rayon": "garde",
+  "titre": "Le pass Sport : 50 € pour inscrire un enfant ou un jeune dans un club",
+  "date": "2027-01-01",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "handicap-fin-du-cumul-ass-aah-au-31-decembre-2026",
+  "rayon": "handicap",
+  "titre": "Je touche l'ASS et l'AAH en même temps : que se passe-t-il au 31 décembre 2026 ?",
+  "date": "2027-01-01",
+  "ajoutee": ""
+ },
+ {
+  "id": "handicap-recrutement-fonction-publique",
+  "rayon": "fonction-publique",
+  "titre": "Entrer dans la fonction publique avec un handicap : concours aménagé ou contrat",
+  "date": "2027-01-01",
+  "ajoutee": ""
+ },
+ {
+  "id": "jeunes-aide-haute-vienne-departement",
+  "rayon": "jeunes",
+  "titre": "Haute-Vienne : les aides du Département pour les enfants et les jeunes",
+  "date": "2027-01-01",
+  "ajoutee": "2026-12-23"
+ },
+ {
+  "id": "logement-cheque-energie-et-factures-impayees",
+  "rayon": "logement",
+  "titre": "Payer sa facture d’énergie : le chèque énergie, et que faire en cas d’impayé",
+  "date": "2027-01-01",
+  "ajoutee": ""
+ },
+ {
+  "id": "mobilite-aide-carburant-grands-rouleurs-2026",
+  "rayon": "mobilite",
+  "titre": "L’aide carburant de l’État pour les longs trajets : les demandes sont fermées",
+  "date": "2027-01-01",
+  "ajoutee": "2026-11-18"
+ },
+ {
+  "id": "mobilite-prime-carburant-employeur-plafond-releve-2026",
+  "rayon": "mobilite",
+  "titre": "La prime carburant versée par l'employeur : un plafond relevé jusqu'à fin 2027",
+  "date": "2027-01-01",
+  "ajoutee": "2026-11-18"
+ },
+ {
+  "id": "seniors-aspa-minimum-vieillesse",
+  "rayon": "seniors",
+  "titre": "L’ASPA, le minimum vieillesse : un complément quand la retraite est trop faible",
+  "date": "2027-01-01",
+  "ajoutee": ""
+ },
+ {
   "id": "budget-credit-refuse",
   "rayon": "budget",
   "titre": "Crédit refusé : comprendre pourquoi et demander un nouvel examen",
@@ -28,13 +119,6 @@
   "ajoutee": "2026-12-29"
  },
  {
-  "id": "emploi-csp",
-  "rayon": "emploi",
-  "titre": "Le contrat de sécurisation professionnelle (CSP), comment ça marche ?",
-  "date": "2026-12-28",
-  "ajoutee": ""
- },
- {
   "id": "emploi-titres-restaurant",
   "rayon": "emploi",
   "titre": "Les titres-restaurant : jusqu’à quand les utiliser",
@@ -47,13 +131,6 @@
   "titre": "Bachelor, mastère : vérifier qu’un diplôme est vraiment reconnu",
   "date": "2026-12-28",
   "ajoutee": "2026-12-28"
- },
- {
-  "id": "former-compte-personnel-de-formation",
-  "rayon": "former",
-  "titre": "Le compte personnel de formation (CPF) : comment ça marche ?",
-  "date": "2026-12-27",
-  "ajoutee": ""
  },
  {
   "id": "logement-demande-de-logement-social",
@@ -147,32 +224,11 @@
   "ajoutee": "2026-12-15"
  },
  {
-  "id": "handicap-fin-du-cumul-ass-aah-au-31-decembre-2026",
-  "rayon": "handicap",
-  "titre": "Je touche l'ASS et l'AAH en même temps : que se passe-t-il au 31 décembre 2026 ?",
-  "date": "2026-12-23",
-  "ajoutee": ""
- },
- {
   "id": "jeunes-aide-cheque-sport-dordogne",
   "rayon": "jeunes",
   "titre": "Dordogne : le chèque-sport pour les 11 à 16 ans",
   "date": "2026-12-23",
   "ajoutee": "2026-12-23"
- },
- {
-  "id": "jeunes-aide-haute-vienne-departement",
-  "rayon": "jeunes",
-  "titre": "Haute-Vienne : les aides du Département pour les enfants et les jeunes",
-  "date": "2026-12-23",
-  "ajoutee": "2026-12-23"
- },
- {
-  "id": "logement-cheque-energie-et-factures-impayees",
-  "rayon": "logement",
-  "titre": "Payer sa facture d’énergie : le chèque énergie, et que faire en cas d’impayé",
-  "date": "2026-12-23",
-  "ajoutee": ""
  },
  {
   "id": "logement-preavis-quitter-son-logement",
@@ -187,13 +243,6 @@
   "titre": "Soins : les petites sommes qui restent à votre charge",
   "date": "2026-12-23",
   "ajoutee": "2026-12-13"
- },
- {
-  "id": "seniors-aspa-minimum-vieillesse",
-  "rayon": "seniors",
-  "titre": "L’ASPA, le minimum vieillesse : un complément quand la retraite est trop faible",
-  "date": "2026-12-22",
-  "ajoutee": ""
  },
  {
   "id": "accompagnement-global-et-intensif",
@@ -770,13 +819,6 @@
   "ajoutee": ""
  },
  {
-  "id": "garde-aide-pass-sport",
-  "rayon": "garde",
-  "titre": "Le pass Sport : 50 € pour inscrire un enfant ou un jeune dans un club",
-  "date": "2026-12-15",
-  "ajoutee": "2026-12-15"
- },
- {
   "id": "garde-complement-mode-de-garde-cmg",
   "rayon": "garde",
   "titre": "Le complément de libre choix du mode de garde (CMG) : l’aide de la Caf pour payer la garde",
@@ -1090,13 +1132,6 @@
   "titre": "Acheter ou réparer une voiture avec peu de moyens",
   "date": "2026-12-15",
   "ajoutee": ""
- },
- {
-  "id": "mobilite-aide-carburant-grands-rouleurs-2026",
-  "rayon": "mobilite",
-  "titre": "L’aide carburant de l’État pour ceux qui font beaucoup de kilomètres pour travailler",
-  "date": "2026-12-15",
-  "ajoutee": "2026-11-18"
  },
  {
   "id": "mobilite-aide-mobilite-france-travail",
@@ -1533,13 +1568,6 @@
   "ajoutee": "2026-12-13"
  },
  {
-  "id": "accompagnement-financement-des-dispositifs",
-  "rayon": "accompagnement",
-  "titre": "Qui paie l'aide au retour à l'emploi, et qui décide ?",
-  "date": "2026-12-13",
-  "ajoutee": "2026-12-13"
- },
- {
   "id": "former-demission-reconversion",
   "rayon": "former",
   "titre": "Démissionner pour se reconvertir et garder le chômage : le dispositif démission-reconversion",
@@ -1580,13 +1608,6 @@
   "titre": "Passer un titre professionnel avec un handicap : un nouveau guide pour adapter l'examen à partir de 2027",
   "date": "2026-12-07",
   "ajoutee": "2026-12-07"
- },
- {
-  "id": "former-passeport-de-prevention-formations-securite",
-  "rayon": "former",
-  "titre": "Mon Passeport Prévention : garder la trace de ses formations en sécurité au travail",
-  "date": "2026-11-30",
-  "ajoutee": "2026-11-23"
  },
  {
   "id": "budget-fausses-aides-reseaux-sociaux",
@@ -1739,13 +1760,6 @@
   "id": "budget-credit-a-la-consommation-ce-qui-change-20-novembre-2026",
   "rayon": "budget",
   "titre": "Crédit à la consommation : ce qui change à partir du 20 novembre 2026",
-  "date": "2026-11-18",
-  "ajoutee": "2026-11-18"
- },
- {
-  "id": "mobilite-prime-carburant-employeur-plafond-releve-2026",
-  "rayon": "mobilite",
-  "titre": "La prime carburant versée par l'employeur : un plafond relevé jusqu'au 31 décembre 2026",
   "date": "2026-11-18",
   "ajoutee": "2026-11-18"
  },

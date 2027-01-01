@@ -7428,3 +7428,17 @@
 2026-12-29 20:08 | cadre | emploi-recrutement-ce-qu-on-peut-vous-demander | ajoutée | nouvelle fiche
 2026-12-29 20:08 | cadre | budget-credit-refuse | ajoutée | nouvelle fiche
 2026-12-29 20:08 | cadre | juridique-savoir-ce-qui-est-enregistre-sur-vous | ajoutée | nouvelle fiche
+2027-01-01 12:00 | cadre | mobilite-aide-carburant-grands-rouleurs-2026 | modifiée | demandes fermées
+2027-01-01 12:00 | cadre | jeunes-aide-haute-vienne-departement | modifiée | aide de 100 € fermée
+2027-01-01 12:00 | cadre | creer-indemnite-solidarite-nationale-secheresse-2026 | modifiée | demande fermée
+2027-01-01 12:00 | cadre | garde-aide-pass-sport | modifiée | campagne terminée
+2027-01-01 12:00 | cadre | handicap-fin-du-cumul-ass-aah-au-31-decembre-2026 | modifiée | décret pas encore paru
+2027-01-01 12:00 | cadre | logement-cheque-energie-et-factures-impayees | modifiée | demande 2026 close
+2027-01-01 12:00 | cadre | former-passeport-de-prevention-formations-securite | modifiée | fin de la transition
+2027-01-01 12:00 | cadre | mobilite-prime-carburant-employeur-plafond-releve-2026 | modifiée | reconduite en 2027
+2027-01-01 12:00 | cadre | emploi-csp | modifiée | prolongé jusqu’à fin 2028
+2027-01-01 12:00 | cadre | former-compte-personnel-de-formation | modifiée | budget publié
+2027-01-01 12:00 | cadre | seniors-aspa-minimum-vieillesse | modifiée | budget publié
+2027-01-01 12:00 | cadre | accompagnement-financement-des-dispositifs | modifiée | budget publié
+2027-01-01 13:00 | cadre | handicap-recrutement-fonction-publique | modifiée | certificat médical valable un an
+2027-01-01 14:00 | cadre | seniors-aspa-minimum-vieillesse | modifiée | montants au 1er janvier 2027

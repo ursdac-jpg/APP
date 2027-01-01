@@ -7,7 +7,7 @@ tags: [ASPA, minimum vieillesse, retraite solidaire, retraite trop faible, minim
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-12-15
+verifie_le: 2027-01-01
 lexique:
   - terme: "ASPA"
     definition: "allocation de solidarité aux personnes âgées, appelée le minimum vieillesse"
@@ -25,18 +25,19 @@ chiffres:
   - "Âge (carrière longue ou handicap) | dès 62 ans | seuil"
   - "Âge (ancien combattant, déporté, mère de famille ouvrière...) | avant 65 ans, selon l’année de naissance | seuil"
   - "Séjour en France | plus de 9 mois dans l’année de versement | duree"
-  - "Plafond de ressources du couple | 1 620,18 € brut par mois depuis le 1er janvier 2026 | montant"
+  - "Plafond de ressources du couple | 1 649,34 € brut par mois depuis le 1er janvier 2027 | montant"
   - "Revenus pris en compte | 3 mois avant le début du droit, recalculés sur 12 mois si le plafond est dépassé | duree"
-  - "ASPA : montant le plus élevé par mois | 1 043,59 € | montant"
-  - "ASPA : succession à partir de laquelle elle peut être récupérée | 108 586,14 € | seuil"
+  - "ASPA : montant le plus élevé par mois | 1 062,37 € | montant"
+  - "ASPA : succession à partir de laquelle elle peut être récupérée | 110 539,68 € | seuil"
 revisions:
+  - "2027-01 : 2027-01-01 : montants du 1er janvier 2027 relus sur Service Public, Aspa (vérifiée le 01/01/2027)"
   - "2026-12-30 : ajout de la hausse de 1,8 % au 1er janvier 2027 (instruction du 23/12/2026, Bulletin officiel du 28/12)."
   - "2026-11-03 : relu sur Service Public : Aspa (vérifiée le 23/06/2026) : plafond de 1 620,18 euros brut par mois pour un couple depuis le 1er janvier 2026 (le plafond d'une personne seule n'est pas repris), âges d'ouverture, séjour de plus de 9 mois, demande à la caisse de retraite ou, sans retraite, à la mairie"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aspa (23/06/2026))"
   - "2026-12 : plafond d’une personne seule, montant le plus élevé et récupération sur la succession ajoutés ; fiche présentée comme une aide."
   - "2026-12-22 : changement voté au budget 2027 de la Sécurité sociale ajouté (reprise sur l’héritage supprimée, somme retirée aux propriétaires et aux personnes logées gratuitement), d’après le texte de l’Assemblée nationale, lu le 22/12/2026"
 phrase_generale: "Quand la retraite est très faible, une allocation peut la compléter. Elle se demande à la caisse de retraite. Elle peut être récupérée sur une grosse succession."
-maj_resume: "2026-12-22 : Le budget 2027 voté prévoit la fin de la reprise de l’ASPA sur l’héritage, avec une somme retirée à certaines personnes."
+maj_resume: "2027-01-01 : Les montants du minimum vieillesse ont augmenté au 1er janvier."
 collecte: seniors.collecte.md
 ---
 
@@ -44,23 +45,21 @@ C’est ce qui s’appelle le minimum vieillesse. Elle complète une petite retr
 
 ## En bref
 
-- Au plus par mois : 1 043,59 €
+- Au plus par mois : 1 062,37 €
 - Âge : 65 ans, parfois moins
-- Couple : 1 620,18 € de revenus au plus
+- Couple : 1 649,34 € de revenus au plus
 - Demande : À la caisse de retraite
 
 ## Pour qui ?
 
 - Vous avez 65 ans ou plus. **Plus tôt** dans certains cas : 62 ans après une retraite anticipée pour carrière longue ou handicap ; ancien combattant, déporté, mère de famille ouvrière.
 - Vous vivez en France plus de 9 mois dans l’année.
-- Vos ressources et votre patrimoine sont faibles : pour une personne seule, l’ASPA est la différence entre 1 043,59 € et vos revenus du mois.
-- En couple, le total des revenus ne dépasse pas 1 620,18 € brut par mois.
+- Vos ressources et votre patrimoine sont faibles : pour une personne seule, l’ASPA est la différence entre 1 062,37 € et vos revenus du mois.
+- En couple, le total des revenus ne dépasse pas 1 649,34 € brut par mois.
 
-> **À savoir** : à votre décès, la caisse peut récupérer l’ASPA versée si votre succession dépasse 108 586,14 € une fois les dettes et les obsèques déduits (montant 2026). Une succession plus petite n’est pas touchée.
+> **À savoir** : à votre décès, la caisse peut récupérer l’ASPA versée si votre succession dépasse 110 539,68 € une fois les dettes et les obsèques déduits (montant pour un décès en 2027, en métropole, quand une seule personne touche l’ASPA). Une succession plus petite n’est pas touchée.
 
-> **Au 1er janvier 2027** : le montant et le plafond de revenus augmentent de 1,8 %. Les montants ci-dessus sont encore ceux de 2026 : la caisse vous donnera les nouveaux.
-
-> **Ce qui va changer** : le budget 2027, voté le 18 décembre 2026 et pas encore publié, supprime cette reprise sur l’héritage. En échange, une somme fixe sera retirée aux personnes propriétaires de leur logement ou logées gratuitement. La date sera fixée par un décret. Les personnes qui touchent déjà l’ASPA pourront choisir de garder l’ancienne règle. D’ici là, les règles de cette fiche s’appliquent.
+> **Ce qui va changer** : le budget 2027, publié au Journal officiel le 31 décembre 2026, supprime cette reprise sur l’héritage. En échange, une somme fixe sera retirée aux personnes propriétaires de leur logement ou logées gratuitement. La date sera fixée par un décret. Les personnes qui touchent déjà l’ASPA pourront choisir de garder l’ancienne règle. D’ici là, les règles de cette fiche s’appliquent.
 
 ## Les papiers à préparer
 

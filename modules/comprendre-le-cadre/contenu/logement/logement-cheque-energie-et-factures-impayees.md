@@ -7,7 +7,7 @@ tags: [chèque énergie, facture d’énergie, électricité, gaz, impayé, trê
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-12-30
+verifie_le: 2027-01-01
 lexique:
   - terme: "chèque énergie"
     definition: "aide financière pour les personnes à revenus modestes, qui sert à régler des dépenses d’énergie : électricité, gaz, combustibles de chauffage, charges d’énergie du loyer en logement social"
@@ -29,10 +29,11 @@ ce_qui_change_souvent:
 chiffres:
   - "Revenu fiscal de référence par unité de consommation | 11 000 euros | seuil"
   - "Envoi des chèques 2027 | 14 janvier 2027 | date"
-  - "Demande du chèque 2026 jusqu’au | 31 décembre 2026 | date"
+  - "Demande du chèque 2026, fermée depuis le | 31 décembre 2026 | date"
   - "Chèque énergie : plus de travaux financés depuis le | 15 février 2025 | date"
   - "Fin des droits | 30 avril | date"
 revisions:
+  - "2027-01 : 2027-01-01 : demande ordinaire du chèque 2026 close au 31 décembre 2026"
   - "2026-12-30 : demande possible après un emménagement ou une déclaration de revenus tardive ou absente (décret du 26/12/2026)."
   - "2026-11-03 : relu sur Service Public : chèque énergie (vérifiée le 17/10/2025, page ancienne) et impayés de factures (vérifiée le 19/11/2025, page ancienne), et sur le site des ministères de la Transition écologique (trêve hivernale du 1er novembre 2026 au 31 mars 2027) ; les plafonds du chèque énergie sont à relire sur la page officielle pour l'année en cours"
   - "2026-11-03 : paragraphe sur les nouvelles plages d'heures creuses ajouté, d'après la page de Service Public rouverte ce jour (publiée le 02/10/2025, mise à jour le 03/11/2026)."
@@ -45,7 +46,6 @@ phrase_generale: "Quand une facture d’énergie ne peut pas être payée, il ex
 maj_resume: "2026-12-30 : Deux nouvelles possibilités pour demander le chèque énergie quand on ne l’a pas reçu."
 collecte: logement.collecte.md
 date_limite:
-  - "2026-12-31 | Vous n’avez pas reçu le chèque énergie 2026 et vous pensez y avoir droit | En ligne avant le 31/12 à midi, ou par courrier. Le site est fermé jusqu’au 28/12 à 8 h."
   - "2027-03-31 | Chèque énergie à utiliser avant qu’il n’expire | Regardez la date écrite sur votre chèque : pour beaucoup, c’est le 31 mars 2027. Ensuite, il n’est plus accepté."
 ---
 
@@ -66,7 +66,7 @@ Si vous êtes reconnu comme ayant droit, le chèque vous est envoyé **automatiq
 - **Facture impayée** : votre fournisseur ne peut pas couper tout de suite : il doit respecter une procédure par courriers successifs, avec des délais, qui s’appliquent à votre résidence principale. Si vous bénéficiez du chèque énergie ou si vous avez reçu une aide du fonds de solidarité pour le logement dans les 12 derniers mois, des règles particulières s’appliquent.
 - **Trêve hivernale** (du 1er novembre 2026 au 31 mars 2027 cette année) : les coupures de gaz sont interdites. Les coupures d’électricité aussi, mais la puissance peut être réduite. Chez EDF, l’électricité est maintenue toute l’année. En dehors de la trêve, la puissance est d’abord réduite à 1 kVA pendant au moins 60 jours, ce qui permet de garder l’éclairage et un réfrigérateur, le temps de chercher un accord.
 
-> Ce qui arrive en 2027 : les envois commencent à partir du **14 janvier 2027**, plus tôt que les années passées. Le montant de 2027 n’est pas encore connu, il sera indiqué à partir du 14 janvier 2027 sur le site du chèque énergie. Si vous pensez avoir droit au chèque de 2026 et que vous ne l’avez pas reçu, vous pouvez encore le demander jusqu’au **31 décembre 2026**, en ligne sur le site du chèque énergie ou par courrier. **Attention : le site est fermé du 24 décembre à midi au 28 décembre à 8 h, puis du 31 décembre à midi au 4 janvier à 8 h.** Faites la demande en ligne avant le 31 décembre à midi. La page officielle qui décrit ces règles a été vérifiée en octobre 2025 : relisez-la pour les règles de l’année en cours.
+> Ce qui arrive en 2027 : les envois commencent à partir du **14 janvier 2027**, plus tôt que les années passées. Le montant de 2027 n’est pas encore connu, il sera indiqué à partir du 14 janvier 2027 sur le site du chèque énergie. La demande du chèque de 2026 était possible jusqu’au **31 décembre 2026**. Deux cas permettent encore de le demander : après un emménagement dans un logement déjà connu, ou si une déclaration de revenus en retard ou absente vous a écarté. Appelez le 08 05 20 48 05 (appel gratuit).
 
 **Jusqu’à quand l’utiliser ?** La date de fin est écrite sur le chèque. Un chèque émis avant le 1er septembre vaut jusqu’au 31 mars de l’année suivante ; à partir du 1er septembre, il vaut un an de plus.
 

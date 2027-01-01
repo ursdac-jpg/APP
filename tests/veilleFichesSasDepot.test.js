@@ -60,7 +60,7 @@ test('sas des fiches : du texte collé à la publication, pour une mise à jour,
     const r = depot.publier([maj, par('nouv').demande, par('ret').demande, { type: 'fiches-sas', actions: l.map((x) => ({ op: 'retirer', id: x.id })) }]);
     assert.strictEqual(r.ok, true, r.erreur + ' ' + (r.details || ''));
     assert.match(lire(d, 'modules/comprendre-le-cadre/contenu/emploi/emploi-un.md'), /Corps de la fiche, précisé\./);
-    assert.match(lire(d, 'modules/comprendre-le-cadre/contenu/emploi/emploi-un.md'), /2026-\d\d : paragraphe précisé/);
+    assert.match(lire(d, 'modules/comprendre-le-cadre/contenu/emploi/emploi-un.md'), /\d{4}-\d\d : paragraphe précisé/);
     assert.match(lire(d, 'modules/comprendre-le-cadre/contenu/emploi/emploi-deux.md'), /statut: retire/);
     assert.match(lire(d, 'modules/comprendre-le-cadre/contenu/emploi/emploi-deux.md'), /retire_raison: "plus d'actualité"/);
     const neuve = lire(d, 'modules/comprendre-le-cadre/contenu/emploi/emploi-une-fiche-neuve.md');

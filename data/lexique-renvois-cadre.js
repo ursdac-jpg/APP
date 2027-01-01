@@ -136,7 +136,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "mobilite-aide-carburant-grands-rouleurs-2026",
       "rayon": "mobilite",
-      "titre": "L’aide carburant de l’État pour ceux qui font beaucoup de kilomètres pour travailler"
+      "titre": "L’aide carburant de l’État pour les longs trajets : les demandes sont fermées"
     }
   ],
   "aide-juridictionnelle": [
@@ -1882,7 +1882,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "mobilite-prime-carburant-employeur-plafond-releve-2026",
       "rayon": "mobilite",
-      "titre": "La prime carburant versée par l'employeur : un plafond relevé jusqu'au 31 décembre 2026"
+      "titre": "La prime carburant versée par l'employeur : un plafond relevé jusqu'à fin 2027"
     }
   ],
   "primo-arrivant": [

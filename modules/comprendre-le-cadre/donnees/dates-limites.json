@@ -1,25 +1,5 @@
 [
  {
-  "jusqu_au": "2026-12-31",
-  "situation": "Vous n’avez pas reçu le chèque énergie 2026 et vous pensez y avoir droit",
-  "resume": "En ligne avant le 31/12 à midi, ou par courrier. Le site est fermé jusqu’au 28/12 à 8 h.",
-  "fiche": "logement-cheque-energie-et-factures-impayees",
-  "rayon": "logement",
-  "titre": "Payer sa facture d’énergie : le chèque énergie, et que faire en cas d’impayé",
-  "verifie_le": "2026-12-30",
-  "ajoute_le": "2026-12-26"
- },
- {
-  "jusqu_au": "2026-12-31",
-  "situation": "Aide carburant pour les longs trajets de travail",
-  "resume": "Si vous ne l’avez jamais reçue, demandez-la sur le site des impôts. Des conditions de revenus s’appliquent.",
-  "fiche": "mobilite-aide-carburant-grands-rouleurs-2026",
-  "rayon": "mobilite",
-  "titre": "L’aide carburant de l’État pour ceux qui font beaucoup de kilomètres pour travailler",
-  "verifie_le": "2026-12-15",
-  "ajoute_le": "2026-12-26"
- },
- {
   "jusqu_au": "2027-01-31",
   "situation": "Chèques emploi service préfinancés de 2026 à utiliser",
   "resume": "Sauf autre date écrite dessus, ils ne sont plus valables après le 31 janvier 2027.",
@@ -76,7 +56,7 @@
   "fiche": "jeunes-aide-haute-vienne-departement",
   "rayon": "jeunes",
   "titre": "Haute-Vienne : les aides du Département pour les enfants et les jeunes",
-  "verifie_le": "2026-12-23",
+  "verifie_le": "2027-01-01",
   "departement": "87",
   "ajoute_le": "2026-12-26"
  },
@@ -87,7 +67,7 @@
   "fiche": "logement-cheque-energie-et-factures-impayees",
   "rayon": "logement",
   "titre": "Payer sa facture d’énergie : le chèque énergie, et que faire en cas d’impayé",
-  "verifie_le": "2026-12-30",
+  "verifie_le": "2027-01-01",
   "ajoute_le": "2026-12-26"
  },
  {

@@ -1855,16 +1855,16 @@ var LEXIQUE_FICHES = [
     id: 'aide-carburant-grands-rouleurs', titre: 'Aide carburant « grands rouleurs »', titreDeTri: 'Aide carburant grands rouleurs', type: 'terme',
     univers: 'mobilite-budget', registres: ['langage-administratif'],
     variantesRecherche: ['aide 100 euros carburant', 'grand rouleur', 'aide trajet domicile travail voiture'],
-    corps: "Une aide existe pour les personnes qui utilisent beaucoup leur véhicule pour se rendre au travail. Elle est réservée aux foyers sous un plafond de ressources et suppose d'être domicilié fiscalement en France. Les personnes qui l'ont déjà reçue la reçoivent de nouveau automatiquement ; les autres la demandent en ligne sur impots.gouv.fr. La demande a une fenêtre limitée dans le temps, régulièrement prolongée : mieux vaut vérifier la date limite en cours plutôt que de se fier à une date déjà passée.",
+    corps: "Une aide existe pour les personnes qui utilisent beaucoup leur véhicule pour se rendre au travail. Elle est réservée aux foyers sous un plafond de ressources et suppose d'être domicilié fiscalement en France. Les personnes qui l'ont déjà reçue la reçoivent de nouveau automatiquement ; les autres la demandent en ligne sur impots.gouv.fr. La demande a une fenêtre limitée dans le temps : quand elle est passée, il faut attendre qu’une nouvelle période soit annoncée.",
     detailsAJour: {
-      verifieLe: '2026-12-15',
+      verifieLe: '2027-01-01',
       source: { nom: 'Service-Public : aide « grands rouleurs »', url: 'https://www.service-public.gouv.fr/particuliers/actualites/A18903' },
       lignes: [
         { libelle: 'Montant de l’aide pour octobre à décembre 2026', valeur: '100 euros', categorie: 'montant', peutChanger: true },
         { libelle: 'Plafond du revenu fiscal de référence par part', valeur: '22 770 euros', categorie: 'seuil', peutChanger: true },
         { libelle: 'Distance domicile-travail', valeur: '15 km', categorie: 'seuil', peutChanger: true },
         { libelle: 'Kilométrage professionnel annuel', valeur: '8 000 km', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Date limite de la demande', valeur: '31 décembre 2026', categorie: 'date', peutChanger: true }
+        { libelle: 'Date limite de la demande (fermée depuis)', valeur: '31 décembre 2026', categorie: 'date', peutChanger: true }
       ]
     },
     relations: [
@@ -2426,7 +2426,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['contrat de sécurisation professionnelle', 'licenciement économique accompagnement', 'ASP allocation sécurisation professionnelle'],
     corps: "Le CSP est proposé à un salarié dont le licenciement économique est envisagé, dans les entreprises qui n'atteignent pas un certain effectif. En l'acceptant, la personne quitte l'entreprise plus tôt (pas de préavis à effectuer) et bénéficie, à la place de l'ARE classique, d'un accompagnement renforcé par France Travail pendant une durée limitée et d'une allocation spécifique, l'ASP. Le choix se fait dans un délai limité après la proposition de l'employeur : accepter ou refuser est réversible seulement avant la signature.",
     detailsAJour: {
-      verifieLe: '2026-12-15',
+      verifieLe: '2027-01-01',
       source: { nom: 'France Travail', url: 'https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/allocations-et-aides--les-repons/contrat-de-securisation-professi.html' },
       lignes: [
         { libelle: 'Effectif des entreprises concernées', valeur: 'moins de 1 000 salariés', categorie: 'seuil', peutChanger: true },
@@ -5368,13 +5368,13 @@ var LEXIQUE_FICHES = [
     titreDeTri: "ISN", type: 'terme',
     univers: 'dispositifs', registres: ['langage-administratif'],
     variantesRecherche: ["indemnité de solidarité nationale", "calamité agricole", "AléaNAT", "pertes de récoltes non assurées"],
-    corps: "L'indemnité de solidarité nationale est une indemnisation gérée par l'État pour des exploitants agricoles qui n'étaient pas assurés et qui ont subi des pertes de récoltes à cause d'un aléa climatique. En Dordogne, la commission compétente a reconnu les pertes liées à la sécheresse de 2026 sur tout le département pour plusieurs productions : grandes cultures, légumes frais et industriels, petits fruits. La demande se fait par une téléprocédure en ligne, AléaNAT, ouverte du 1er novembre au 31 décembre 2026. La direction départementale des territoires renseigne sur la démarche.",
+    corps: "L'indemnité de solidarité nationale est une indemnisation gérée par l'État pour des exploitants agricoles qui n'étaient pas assurés et qui ont subi des pertes de récoltes à cause d'un aléa climatique. En Dordogne, la commission compétente a reconnu les pertes liées à la sécheresse de 2026 sur tout le département pour plusieurs productions : grandes cultures, légumes frais et industriels, petits fruits. La demande se faisait par une téléprocédure en ligne, AléaNAT, fermée depuis le 31 décembre 2026. La chambre d’agriculture annonce une ouverture plus tardive pour les vergers. La direction départementale des territoires renseigne sur la démarche.",
     detailsAJour: {
-      verifieLe: '2026-11-27',
+      verifieLe: '2027-01-01',
       source: { nom: "Préfecture de la Dordogne, « Aléas climatiques 2026 : sécheresse, ouverture du dispositif d'indemnisation » (28 octobre 2026)", url: 'https://www.dordogne.gouv.fr/actions-de-letat/agriculture-forets-et-preservation-des-espaces-naturels-agricoles-et-forestiers/agriculture/indemnisation-des-pertes-liees-un-alea-climatique/indemnisation-des-pertes-de-recoltes/aleas-climatiques-2026-secheresse-ouverture-du-dispositif' },
       lignes: [
         { libelle: 'Territoire concerné par le communiqué', valeur: 'la Dordogne seulement', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Téléprocédure AléaNAT', valeur: 'ouverte du 1er novembre au 31 décembre 2026', categorie: 'date', peutChanger: true }
+        { libelle: 'Téléprocédure AléaNAT', valeur: 'fermée depuis le 31 décembre 2026', categorie: 'date', peutChanger: true }
       ],
       phraseGenerale: "L'indemnité de solidarité nationale est une indemnisation gérée par l'État pour des exploitants agricoles qui n'étaient pas assurés et qui ont subi des pertes de récoltes à cause d'un aléa climatique. La demande se fait en ligne pendant une période fixée à chaque épisode, et la direction départementale des territoires renseigne sur la démarche. Les départements et les productions concernés changent : consultez la source officielle."
     },
@@ -5559,14 +5559,14 @@ var LEXIQUE_FICHES = [
     titreDeTri: "Prime carburant employeur", type: 'terme',
     univers: 'bulletin-salaire', registres: ['langage-administratif', 'langage-rh'],
     variantesRecherche: ["prime de transport", "prime carburant salarié", "frais de carburant employeur", "plafond exonération prime transport"],
-    corps: "Un employeur peut verser à un salarié une prime pour les frais de carburant qu'il engage sur ses trajets entre le domicile et le lieu de travail. Quand toutes les conditions sont remplies, elle peut être exonérée de cotisations et de contributions sociales, jusqu'à un plafond par an et par salarié. Ce plafond, déjà relevé de 300 à 600 €, est fixé à 1 000 € pour les primes versées jusqu'au 31 décembre 2026. Jusqu'à cette date, selon l'Urssaf, la prime peut aussi être versée si le domicile ou le lieu de travail est desservi par un transport collectif, et même si l'employeur participe déjà à l'abonnement de transport en commun. Ces mesures temporaires s'appliquent aussi aux frais d'alimentation des véhicules électriques, hybrides rechargeables ou à hydrogène. À ne pas confondre avec l'aide « grands rouleurs » : celle-ci n'est pas versée par l'employeur.",
+    corps: "Un employeur peut verser à un salarié une prime pour les frais de carburant qu'il engage sur ses trajets entre le domicile et le lieu de travail. Quand toutes les conditions sont remplies, elle peut être exonérée de cotisations et de contributions sociales, jusqu'à un plafond par an et par salarié. Ce plafond, déjà relevé de 300 à 600 €, est fixé à 1 000 € jusqu'au 31 décembre 2027. En 2026 et en 2027, la prime peut aussi être versée si le domicile ou le lieu de travail est desservi par un transport collectif, et même si l'employeur participe déjà à l'abonnement de transport en commun. Le plafond est de 600 € pour les frais d'alimentation des véhicules électriques, hybrides rechargeables ou à hydrogène. À ne pas confondre avec l'aide « grands rouleurs » : celle-ci n'est pas versée par l'employeur.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
-      source: { nom: 'Urssaf, « Frais de transport domicile - lieu de travail : mesures 2026 » (mis à jour le 30 octobre 2026)', url: 'https://www.urssaf.fr/accueil/actualites/prime-carburant-2026.html' },
+      verifieLe: '2027-01-01',
+      source: { nom: 'Journal officiel du 31 décembre 2026, décret n° 2026-1363 du 30 décembre 2026', url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055402406' },
       lignes: [
         { libelle: "Plafond d'exonération habituel", valeur: '300 €, déjà relevé à 600 € par an et par salarié', categorie: 'montant', peutChanger: true },
-        { libelle: 'Plafond temporaire', valeur: "1 000 € par an et par salarié, pour les primes versées jusqu'au 31 décembre 2026", categorie: 'montant', peutChanger: true },
-        { libelle: 'Textes', valeur: 'décrets n° 2026-973 et n° 2026-974 du 20 octobre 2026', categorie: 'ref', peutChanger: true }
+        { libelle: 'Plafond temporaire', valeur: "1 000 € par an et par salarié, jusqu'au 31 décembre 2027", categorie: 'montant', peutChanger: true },
+        { libelle: 'Textes', valeur: 'loi de finances pour 2027 et décret n° 2026-1363 du 30 décembre 2026', categorie: 'ref', peutChanger: true }
       ],
       phraseGenerale: "Un employeur peut verser à un salarié une prime pour les frais de carburant qu'il engage sur ses trajets entre le domicile et le lieu de travail. Quand toutes les conditions sont remplies, elle peut être exonérée de cotisations et de contributions sociales, jusqu'à un plafond par an et par salarié. Ce plafond et les conditions ont été relevés ou assouplis de façon temporaire et changent selon les périodes : consultez la source officielle pour les règles en vigueur. À ne pas confondre avec l'aide « grands rouleurs » : celle-ci n'est pas versée par l'employeur."
     },
@@ -5628,12 +5628,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["aide facture électricité", "aide facture gaz", "aide chauffage", "chèque énergie papier"],
     corps: "Le chèque énergie est une aide financière pour les personnes à revenus modestes. Il sert à régler une facture d'électricité ou de gaz, l'achat de combustibles de chauffage, ou les charges d'énergie incluses dans le loyer d'un logement social ou d'un logement-foyer. Il faut que le revenu fiscal de référence du foyer soit inférieur à 11 000 € par unité de consommation, d'après l'avis d'imposition d'il y a deux ans. Depuis le 15 février 2025, il ne finance plus les travaux de rénovation énergétique. Les droits sont ouverts du 1er avril de l'année du chèque jusqu'au 30 avril de l'année suivante. Un centre d'assistance gratuit répond aux questions. La page officielle qui décrit ces règles date d'octobre 2025 : à relire pour l'année en cours.",
     detailsAJour: {
-      verifieLe: '2026-12-30',
+      verifieLe: '2027-01-01',
       source: { nom: 'Service-public.gouv.fr, fiche « Chèque énergie » (vérifiée le 17 octobre 2025, page ancienne)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F33667' },
       lignes: [
         { libelle: 'Revenu fiscal de référence par unité de consommation', valeur: '11 000 euros', categorie: 'seuil', peutChanger: true },
         { libelle: 'Envoi des chèques 2027', valeur: '14 janvier 2027', categorie: 'date', peutChanger: true },
-        { libelle: 'Demande du chèque 2026 jusqu’au', valeur: '31 décembre 2026', categorie: 'date', peutChanger: true },
+        { libelle: 'Demande du chèque 2026, fermée depuis le', valeur: '31 décembre 2026', categorie: 'date', peutChanger: true },
         { libelle: 'Chèque énergie : plus de travaux financés depuis le', valeur: '15 février 2025', categorie: 'date', peutChanger: true },
         { libelle: 'Fin des droits', valeur: '30 avril', categorie: 'date', peutChanger: true }
       ],
@@ -5650,19 +5650,19 @@ var LEXIQUE_FICHES = [
     titreDeTri: "ASPA", type: 'terme',
     univers: 'protection-sociale', registres: ['langage-administratif'],
     variantesRecherche: ["minimum vieillesse", "allocation personnes âgées", "complément retraite faible", "retraite trop faible"],
-    corps: "L'ASPA, souvent appelée minimum vieillesse, est une prestation mensuelle versée aux retraités qui ont de faibles ressources, revenus et patrimoine, et qui vivent en France. Elle est versée par la caisse de retraite (Carsat, MSA...). Son montant varie selon que l'on vit seul ou en couple. Dans le cas général, on peut l'obtenir dès 65 ans ; dès 62 ans pour une retraite anticipée pour carrière longue ou pour handicap. Pour un couple, depuis le 1er janvier 2026, le total des revenus ne doit pas dépasser 1 620,18 € brut par mois ; pour une personne seule, le plafond est plus bas. Les revenus pris en compte sont ceux des 3 mois qui précèdent le début du droit, recalculés sur 12 mois si ce total est dépassé. Si l'on n'a aucune retraite, la demande se fait auprès de la caisse qui verserait la pension.",
+    corps: "L'ASPA, souvent appelée minimum vieillesse, est une prestation mensuelle versée aux retraités qui ont de faibles ressources, revenus et patrimoine, et qui vivent en France. Elle est versée par la caisse de retraite (Carsat, MSA...). Son montant varie selon que l'on vit seul ou en couple. Dans le cas général, on peut l'obtenir dès 65 ans ; dès 62 ans pour une retraite anticipée pour carrière longue ou pour handicap. Pour un couple, depuis le 1er janvier 2027, le total des revenus ne doit pas dépasser 1 649,34 € brut par mois ; pour une personne seule, il est de 1 062,37 €. Les revenus pris en compte sont ceux des 3 mois qui précèdent le début du droit, recalculés sur 12 mois si ce total est dépassé. Si l'on n'a aucune retraite, la demande se fait auprès de la caisse qui verserait la pension.",
     detailsAJour: {
-      verifieLe: '2026-12-15',
-      source: { nom: 'Service-public.gouv.fr, fiche « Allocation de solidarité aux personnes âgées (Aspa) » (vérifiée le 23 juin 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F16871' },
+      verifieLe: '2027-01-01',
+      source: { nom: 'Service-public.gouv.fr, fiche « Allocation de solidarité aux personnes âgées (Aspa) » (vérifiée le 1er janvier 2027)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F16871' },
       lignes: [
         { libelle: 'Âge (cas général)', valeur: 'dès 65 ans', categorie: 'seuil', peutChanger: true },
         { libelle: 'Âge (carrière longue ou handicap)', valeur: 'dès 62 ans', categorie: 'seuil', peutChanger: true },
         { libelle: 'Âge (ancien combattant, déporté, mère de famille ouvrière...)', valeur: 'avant 65 ans, selon l’année de naissance', categorie: 'seuil', peutChanger: true },
         { libelle: 'Séjour en France', valeur: 'plus de 9 mois dans l’année de versement', categorie: 'duree', peutChanger: true },
-        { libelle: 'Plafond de ressources du couple', valeur: '1 620,18 € brut par mois depuis le 1er janvier 2026', categorie: 'montant', peutChanger: true },
+        { libelle: 'Plafond de ressources du couple', valeur: '1 649,34 € brut par mois depuis le 1er janvier 2027', categorie: 'montant', peutChanger: true },
         { libelle: 'Revenus pris en compte', valeur: '3 mois avant le début du droit, recalculés sur 12 mois si le plafond est dépassé', categorie: 'duree', peutChanger: true },
-        { libelle: 'ASPA : montant le plus élevé par mois', valeur: '1 043,59 €', categorie: 'montant', peutChanger: true },
-        { libelle: 'ASPA : succession à partir de laquelle elle peut être récupérée', valeur: '108 586,14 €', categorie: 'seuil', peutChanger: true }
+        { libelle: 'ASPA : montant le plus élevé par mois', valeur: '1 062,37 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'ASPA : succession à partir de laquelle elle peut être récupérée', valeur: '110 539,68 €', categorie: 'seuil', peutChanger: true }
       ],
       phraseGenerale: "L'ASPA, souvent appelée minimum vieillesse, est une prestation mensuelle versée aux retraités qui ont de faibles ressources, revenus et patrimoine, et qui vivent en France. Elle est versée par la caisse de retraite. Son montant varie selon que l'on vit seul ou en couple, et les plafonds de ressources et les âges d'accès changent selon la situation et selon les années. Si l'on n'a aucune retraite, la demande se fait auprès de la caisse qui verserait la pension. Consultez la source officielle pour les règles en vigueur."
     },
@@ -5802,16 +5802,16 @@ var LEXIQUE_FICHES = [
     titreDeTri: "Plafond Sécurité sociale", type: 'terme',
     univers: 'bulletin-salaire', registres: ['langage-administratif', 'langage-rh'],
     variantesRecherche: ["PASS", "plafond de la sécu", "plafond de la sécurité sociale", "tranche 1 tranche 2"],
-    corps: "Le plafond annuel de la Sécurité sociale, ou PASS, est un montant fixé chaque année, qui sert de référence pour calculer le montant maximal de certaines prestations (indemnités journalières, pensions d'invalidité, retraites du régime général) et certaines cotisations. Il est de 48 060 € en 2026, soit 4 005 € par mois. Le Bulletin officiel de la Sécurité sociale annonce 48 900 € pour 2027, soit 4 075 € par mois (+1,74 %). L'arrêté qui le fixe doit être publié avant la fin de 2026 : ce chiffre est annoncé, pas encore confirmé par un texte du Journal officiel.",
+    corps: "Le plafond annuel de la Sécurité sociale, ou PASS, est un montant fixé chaque année, qui sert de référence pour calculer le montant maximal de certaines prestations (indemnités journalières, pensions d'invalidité, retraites du régime général) et certaines cotisations. Depuis le 1er janvier 2027, il est de 48 900 € par an, soit 4 075 € par mois (48 060 € et 4 005 € en 2026).",
     detailsAJour: {
-      verifieLe: '2026-12-02',
-      source: { nom: 'Service-public.gouv.fr, actualité « Sécurité sociale : quel sera le plafond annuel en 2027 ? » (19 octobre 2026)', url: 'https://www.service-public.gouv.fr/particuliers/actualites/A15386' },
+      verifieLe: '2027-01-01',
+      source: { nom: 'Entreprendre.Service-Public, « Sécurité sociale : quel sera le plafond annuel en 2027 ? » (mise à jour le 02/12/2026)', url: 'https://entreprendre.service-public.gouv.fr/actualites/A15386' },
       lignes: [
+        { libelle: 'Plafond annuel en 2027', valeur: '48 900 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Plafond mensuel en 2027', valeur: '4 075 €', categorie: 'montant', peutChanger: true },
         { libelle: 'Plafond annuel en 2026', valeur: '48 060 €', categorie: 'montant', peutChanger: true },
         { libelle: 'Plafond mensuel en 2026', valeur: '4 005 €', categorie: 'montant', peutChanger: true },
-        { libelle: 'Plafond annuel en 2027 (annoncé)', valeur: '48 900 €', categorie: 'montant', peutChanger: true },
-        { libelle: 'Plafond mensuel en 2027 (annoncé)', valeur: '4 075 €', categorie: 'montant', peutChanger: true },
-        { libelle: 'Hausse annoncée pour 2027', valeur: '1,74 %', categorie: 'pourcent', peutChanger: true }
+        { libelle: 'Hausse en 2027', valeur: '1,74 %', categorie: 'pourcent', peutChanger: true }
       ],
       phraseGenerale: "Le plafond annuel de la Sécurité sociale, ou PASS, est un montant fixé chaque année, qui sert de référence pour calculer le montant maximal de certaines prestations, comme les indemnités journalières, les pensions d'invalidité et les retraites du régime général, ainsi que certaines cotisations. Il est réévalué chaque année au début de l'année, par un arrêté : consultez la source officielle pour le montant en vigueur."
     },
@@ -9444,21 +9444,21 @@ var LEXIQUE_SECOND_NIVEAU = [
     id: 'second-niveau-grands-rouleurs-fin-annee',
     titre: "La reconduction de l'aide en fin d'année",
     fichesEntree: ['aide-carburant-grands-rouleurs'],
-    corps: "L'aide aux « grands rouleurs », créée en mai 2026 pour amortir la hausse du prix du carburant, est renouvelée pour octobre, novembre et décembre 2026 par un décret du 15 octobre 2026, alors que le guichet devait fermer le 30 septembre. Son montant passe de 50 € (pour 3 mois) à 100 € (environ 40 centimes par litre au lieu de 20) et le plafond de revenus exigé est relevé. Si la personne a déjà reçu l'aide d'avril à septembre, elle n'a rien à faire : la nouvelle aide est versée automatiquement à partir du 16 octobre. Sinon, la demande se fait en ligne, dans l'espace Finances publiques du site impots.gouv.fr, à partir du 27 octobre et jusqu'au 31 décembre 2026, le versement intervenant 10 jours après ; un simulateur permet de vérifier l'éligibilité. L'aide n'est accordée qu'une seule fois pour un même véhicule. Il faut être domicilié fiscalement en France, avoir au moins 16 ans au 31 décembre 2024, avoir déclaré un revenu d'activité (hors chômage et préretraite) et utiliser son véhicule à des fins professionnelles, en parcourant au moins 15 km par trajet domicile-travail (30 km aller-retour) ou au moins 8 000 km par an dans le cadre de son activité.",
+    corps: "L'aide aux « grands rouleurs », créée en mai 2026 pour amortir la hausse du prix du carburant, est renouvelée pour octobre, novembre et décembre 2026 par un décret du 15 octobre 2026, alors que le guichet devait fermer le 30 septembre. Son montant passe de 50 € (pour 3 mois) à 100 € (environ 40 centimes par litre au lieu de 20) et le plafond de revenus exigé est relevé. Si la personne a déjà reçu l'aide d'avril à septembre, elle n'a rien à faire : la nouvelle aide est versée automatiquement à partir du 16 octobre. Sinon, la demande se fait en ligne, dans l'espace Finances publiques du site impots.gouv.fr, du 27 octobre au 31 décembre 2026 (elle est fermée depuis), le versement intervenant 10 jours après ; un simulateur permet de vérifier l'éligibilité. L'aide n'est accordée qu'une seule fois pour un même véhicule. Il faut être domicilié fiscalement en France, avoir au moins 16 ans au 31 décembre 2024, avoir déclaré un revenu d'activité (hors chômage et préretraite) et utiliser son véhicule à des fins professionnelles, en parcourant au moins 15 km par trajet domicile-travail (30 km aller-retour) ou au moins 8 000 km par an dans le cadre de son activité.",
     suivi: {
-      verifieLe: "2026-11-03",
+      verifieLe: "2027-01-01",
       source: { nom: "Service-public.fr, actualité « Une nouvelle aide de 100 euros pour les travailleurs « grands rouleurs » » (6 mai 2026, mise à jour le 27 octobre 2026)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18903" },
-      phraseGenerale: "L'aide aux grands rouleurs, créée pour amortir la hausse du prix du carburant, a été renouvelée pour la fin de l'année avec un montant plus élevé. Les personnes qui l'avaient déjà reçue la reçoivent automatiquement ; les autres la demandent en ligne sur le site des impôts, avec des conditions de distance parcourue. Les montants, les conditions et les dates peuvent évoluer : consultez la source officielle."
+      phraseGenerale: "L'aide aux grands rouleurs, créée pour amortir la hausse du prix du carburant, a été renouvelée pour la fin de l'année avec un montant plus élevé. Les personnes qui l'avaient déjà reçue la reçoivent automatiquement ; les autres pouvaient la demander sur le site des impôts ; cette période de demande est close. Les montants, les conditions et les dates peuvent évoluer : consultez la source officielle."
     }
   },
   {
     id: 'second-niveau-prime-carburant-plafond-releve',
-    titre: "Le plafond relevé jusqu'à la fin de l'année",
+    titre: "Le plafond relevé jusqu'à fin 2027",
     fichesEntree: ['prime-carburant-exoneration'],
-    corps: "Les sommes versées par l'employeur entre le 1er octobre et le 31 décembre 2026 au titre de la prise en charge des frais de transport personnels sont exonérées de cotisations et de contributions sociales dans la limite unique de 1 000 € (décret n° 2026-974 du 20 octobre 2026). En temps normal, les limites sont de 600 € par an pour le carburant ou la recharge, 600 € pour le forfait mobilités durables dont 300 € au plus pour le carburant, 900 € en cumul avec des abonnements de transport, et 310 € quand une collectivité ou France Travail prend en charge les frais d'un salarié domicilié à 30 km ou plus. Jusqu'au 31 décembre 2026, les conditions d'éligibilité sont aussi assouplies pour les seuls frais de carburant (cumul avec la prise en charge des abonnements de transport, obligation d'utiliser son véhicule). La prime est facultative : elle dépend d'un accord d'entreprise, d'un accord de branche ou d'une décision de l'employeur. Dans la fonction publique d'État, le barème des indemnités kilométriques est majoré de 3,2 % pour les déplacements du 1er juin au 31 décembre 2026 (arrêté du 29 mai 2026), y compris pour les accompagnants d'élèves en situation de handicap, les enseignants remplaçants et les agents hospitaliers.",
+    corps: "Du 1er janvier au 31 décembre 2027, comme pour les sommes versées du 1er octobre au 31 décembre 2026, la prise en charge des frais de carburant par l'employeur est exonérée de cotisations et de contributions sociales jusqu'à 1 000 € (décret n° 2026-1363 du 30 décembre 2026), et jusqu'à 600 € pour un véhicule électrique, hybride rechargeable, à hydrogène ou le forfait mobilités durables. En temps normal, les limites sont de 600 € par an pour le carburant ou la recharge, 600 € pour le forfait mobilités durables dont 300 € au plus pour le carburant, 900 € en cumul avec des abonnements de transport, et 310 € quand une collectivité ou France Travail prend en charge les frais d'un salarié domicilié à 30 km ou plus. En 2026 et en 2027, les conditions d'éligibilité sont aussi assouplies pour les seuls frais de carburant (cumul avec la prise en charge des abonnements de transport, obligation d'utiliser son véhicule). La prime est facultative : elle dépend d'un accord d'entreprise, d'un accord de branche ou d'une décision de l'employeur. Dans la fonction publique d'État, le barème des indemnités kilométriques est majoré de 3,2 % pour les déplacements du 1er juin au 31 décembre 2026 (arrêté du 29 mai 2026), y compris pour les accompagnants d'élèves en situation de handicap, les enseignants remplaçants et les agents hospitaliers.",
     suivi: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-public.fr, actualité « Prime de transport versée au salarié : le plafond d'exonération est revalorisé temporairement » (24 octobre 2026)", url: "https://entreprendre.service-public.gouv.fr/actualites/A18926" },
+      verifieLe: "2027-01-01",
+      source: { nom: "Journal officiel du 31 décembre 2026, décret n° 2026-1363 du 30 décembre 2026", url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055402406" },
       phraseGenerale: "Un plafond d'exonération de cotisations plus élevé et des conditions assouplies s'appliquent temporairement à la prime de transport versée par l'employeur pour les frais de carburant ; la prime reste facultative. Une majoration temporaire des indemnités kilométriques existe aussi pour certains agents publics. Les plafonds et les dates peuvent évoluer : consultez la source officielle."
     }
   },
@@ -9472,11 +9472,11 @@ var LEXIQUE_SECOND_NIVEAU = [
     id: 'second-niveau-csp-qui-doit-le-proposer',
     titre: "Qui doit le proposer",
     fichesEntree: ['csp'],
-    corps: "Un arrêté du 24 décembre 2025 (agrément de l'avenant n° 11 du 25 novembre 2025) a prolongé le contrat de sécurisation professionnelle pour l'année 2026, jusqu'au 31 décembre 2026. Les entreprises de moins de 1 000 salariés, ainsi que celles en liquidation ou en redressement judiciaire, ont l'obligation de le proposer au salarié dont le licenciement économique est envisagé ; les conditions varient selon que le salarié a plus ou moins d'un an d'ancienneté. Les entreprises de 1 000 salariés ou plus doivent proposer le congé de reclassement à la place.",
+    corps: "Un arrêté du 28 décembre 2026 (agrément de l'avenant n° 12 du 24 novembre 2026) prolonge le contrat de sécurisation professionnelle jusqu'au 31 décembre 2028. Les entreprises de moins de 1 000 salariés, ainsi que celles en liquidation ou en redressement judiciaire, ont l'obligation de le proposer au salarié dont le licenciement économique est envisagé ; les conditions varient selon que le salarié a plus ou moins d'un an d'ancienneté. Les entreprises de 1 000 salariés ou plus doivent proposer le congé de reclassement à la place.",
     suivi: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-public.fr, actualité « Prolongation du contrat de sécurisation professionnelle (CSP) jusqu'au 31 décembre 2026 » (7 janvier 2026)", url: "https://entreprendre.service-public.gouv.fr/actualites/A16643" },
-      phraseGenerale: "Le contrat de sécurisation professionnelle est prolongé par arrêté d'une année à l'autre. Les entreprises sous un certain effectif, et celles en liquidation ou en redressement judiciaire, doivent le proposer au salarié dont le licenciement économique est envisagé ; les plus grandes entreprises proposent le congé de reclassement. Les seuils et les dates peuvent évoluer : consultez la source officielle."
+      verifieLe: "2027-01-01",
+      source: { nom: "Journal officiel du 31 décembre 2026, agrément de l'avenant n° 12 au contrat de sécurisation professionnelle", url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055400810" },
+      phraseGenerale: "Le contrat de sécurisation professionnelle est prolongé par des accords validés par un arrêté. Les entreprises sous un certain effectif, et celles en liquidation ou en redressement judiciaire, doivent le proposer au salarié dont le licenciement économique est envisagé ; les plus grandes entreprises proposent le congé de reclassement. Les seuils et les dates peuvent évoluer : consultez la source officielle."
     }
   },
   {

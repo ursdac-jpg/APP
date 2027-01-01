@@ -7,7 +7,7 @@ tags: [CSP, contrat de sécurisation professionnelle, licenciement économique, 
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-15
+verifie_le: 2027-01-01
 delai:
   - "Emploi et chômage | 21 jours pour répondre | Vous êtes licencié pour motif économique et un contrat de sécurisation professionnelle vous est proposé | Vous avez 21 jours de réflexion pour accepter ou refuser. Sans réponse dans ce délai, vous êtes considéré comme ayant refusé."
 lexique:
@@ -18,19 +18,21 @@ lexique:
 voir_aussi_lexique:
   - csp
 sources:
+  - jo-arrete-csp-2027
   - unedic-csp-prolongation-2026
   - entreprendre-prolongation-csp-2026
   - service-public-csp
   - travail-emploi-csp
   - jo-avis-csp-avenant-12
 ce_qui_change_souvent:
-  - "La validation par l’État de la prolongation du dispositif jusqu’à fin 2028."
+  - "La durée du dispositif, prévue jusqu’à fin 2028, et les règles de l’allocation."
 chiffres_verifie_le: 2026-12-02
 chiffres:
   - "Effectif des entreprises concernées | moins de 1 000 salariés | seuil"
   - "Durée de l’accompagnement renforcé | 12 mois | duree"
   - "Délai de réflexion | 21 jours | duree"
 revisions:
+  - "2027-01 : 2027-01-01 : arrêté du 28 décembre 2026 (Journal officiel du 31 décembre 2026) lu : l’avenant n° 12 est agréé, le CSP continue jusqu’au 31 décembre 2028"
   - "2026-12-15 : contrôle du CSP après 2026 : aucune prolongation publiée sur la fiche Service Public (vérifiée le 06/08/2026), sur la fiche thématique de l'Unédic (mise à jour le 05/10/2026) ni dans ses actualités du 15/12/2026 ; la phrase de la fiche reste exacte, à recontrôler après l'arrêté d'agrément attendu fin décembre (tâche du 29/12/2026)"
   - "2026-11-03 : la prolongation du CSP jusqu'au 31 décembre 2026 est confirmée par un arrêté du 24 décembre 2025, sur entreprendre.service-public.gouv.fr (actualité du 07/01/2026) ; l'avenant n° 11 cité plus bas n'apparaît pas sur cette page ; page unedic.org non rouverte ce jour"
   - "2026-10 : le CSP est prolongé jusqu'au 31 décembre 2026 dans les conditions actuelles (avenant n° 11 du 25 novembre 2025) ; vérifié sur unedic.org le 2026-10-05"
@@ -39,7 +41,7 @@ revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
   - "2026-12 : 2026-12-28 : accord signé le 24/11/2026 pour prolonger le CSP jusqu’au 31/12/2028 ajouté, d’après l’avis paru au Journal officiel du 16/12/2026, lu le 28/12/2026 ; validation de l’État pas encore publiée"
 phrase_generale: "Le contrat de sécurisation professionnelle est proposé par l’employeur en cas de licenciement économique. Vous avez un délai de réflexion pour accepter ou refuser, et refuser ne vous prive d’aucun autre droit."
-maj_resume: "2026-12-28 : Un accord a été signé pour garder le CSP jusqu’à fin 2028. Il doit encore être validé par l’État."
+maj_resume: "2027-01-01 : L’État a validé l’accord : le CSP continue jusqu’à fin 2028."
 collecte: emploi.collecte.md
 ---
 
@@ -58,7 +60,7 @@ Vous avez un **délai de réflexion de 21 jours**. Sans réponse dans ce délai,
 - **Si vous acceptez** : le contrat de travail prend fin à l’issue du délai de réflexion, sans préavis à effectuer. En échange, accompagnement renforcé par France Travail pendant **12 mois** au maximum, et allocation de sécurisation professionnelle (ASP) à la place de l’allocation de retour à l’emploi. Pour les salariés ayant au moins un an d’ancienneté, l’ASP est au moins équivalente à l’ARE.
 - **Si vous refusez** : vous conservez tous vos droits liés au licenciement économique (préavis, indemnité de licenciement, allocation chômage classique).
 
-> Le CSP est prolongé, dans les mêmes conditions, jusqu’au **31 décembre 2026**. Pour la suite, les syndicats et le patronat ont signé un accord pour le garder jusqu’au **31 décembre 2028**. L’État a annoncé vouloir le valider : ce texte n’était pas encore paru le 28 décembre 2026. Demandez confirmation à France Travail ou à votre employeur.
+> Le CSP continue jusqu’au **31 décembre 2028**. L’État a validé l’accord des syndicats et du patronat par un arrêté publié au Journal officiel du 31 décembre 2026. Il s’applique aux licenciements économiques engagés à partir du 1er janvier 2027.
 
 ## Comment ça se passe
 

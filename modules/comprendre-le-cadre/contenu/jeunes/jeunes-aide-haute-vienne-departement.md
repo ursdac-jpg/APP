@@ -7,7 +7,7 @@ tags: [aide jeunes 87, Start 87, aide 100 euros 2008, BAFA Haute-Vienne, Pass’
 territoire: 87
 statut: actif
 frein: false
-verifie_le: 2026-12-23
+verifie_le: 2027-01-01
 lexique:
   - terme: "quotient familial"
     definition: "le chiffre calculé à partir des revenus et de la taille du foyer, indiqué par la Caf"
@@ -27,13 +27,14 @@ ce_qui_change_souvent:
   - "Les montants, les dates limites et les conditions, chaque année."
 chiffres:
   - "Haute-Vienne : aide aux jeunes nés en 2008 | 100 € | montant"
-  - "Haute-Vienne : demande de l’aide aux jeunes nés en 2008 avant le | 31 décembre 2026 | date"
+  - "Haute-Vienne : aide aux jeunes nés en 2008, demandes fermées depuis le | 31 décembre 2026 | date"
   - "Haute-Vienne : BAFA, stage de base, aide la plus élevée | 200 € | montant"
   - "Haute-Vienne : Pass’Club en 6e | 25 € | montant"
   - "Haute-Vienne : Shake@do en 3e | 40 € | montant"
 revisions:
+  - "2027-01 : 2027-01-01 : demandes de l’aide de 100 € closes au 31 décembre 2026 ; page du Département relue, aucune prolongation annoncée"
   - "2026-12 : 2026-12-23 : fiche créée à partir des pages officielles."
-maj_resume: "2026-12-23 : Nouvelle fiche, les aides du Département aux enfants et aux jeunes sont réunies ici."
+maj_resume: "2027-01-01 : Les demandes de l’aide de 100 € aux jeunes nés en 2008 sont fermées. Les autres aides restent ouvertes."
 phrase_generale: "Le Département de la Haute-Vienne propose plusieurs coups de pouce aux enfants et aux jeunes. Les conditions se vérifient sur sa page."
 collecte: jeunes.collecte.md
 date_limite:
@@ -44,7 +45,7 @@ Le Département de la Haute-Vienne aide les jeunes et les familles. Voici ses pr
 
 ## En bref
 
-- Né en 2008 : 100 €, avant le 31 décembre 2026
+- Né en 2008 : l’aide de 100 € est fermée depuis le 1er janvier 2027
 - BAFA et BAFD : De 50 € à 230 € par stage
 - En 6e : 25 € pour une licence sportive
 - En 3e : 40 € pour le sport et la culture
@@ -57,7 +58,7 @@ Le Département de la Haute-Vienne aide les jeunes et les familles. Voici ses pr
 - Être inscrit dans l’enseignement supérieur ou à France Travail.
 - Avoir un quotient familial de 1 700 € au plus.
 
-> **Attention à la date :** le dossier complet doit être déposé entre le 1er septembre et le 31 décembre 2026, en ligne ou par courrier.
+> **Les demandes sont fermées :** le dossier devait être déposé entre le 1er septembre et le 31 décembre 2026. Aucune prolongation n’avait été annoncée au 1er janvier 2027.
 
 **BAFA (de 16 à 24 ans) et BAFD (à partir de 18 ans)**
 

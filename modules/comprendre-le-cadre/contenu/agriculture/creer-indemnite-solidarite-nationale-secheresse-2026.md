@@ -7,7 +7,7 @@ tags: [agriculture, sécheresse, indemnité de solidarité nationale, pertes de 
 territoire: 24
 statut: actif
 frein: false
-verifie_le: 2026-11-27
+verifie_le: 2027-01-01
 lexique:
   - terme: "indemnité de solidarité nationale (ISN)"
     definition: "Indemnisation gérée par l'État pour des exploitants agricoles non assurés qui ont subi des pertes de récoltes à cause d'un aléa climatique reconnu."
@@ -21,10 +21,12 @@ ce_qui_change_souvent:
   - "Les dates d'ouverture et de fermeture de la téléprocédure"
 chiffres:
   - "Territoire concerné par le communiqué | la Dordogne seulement | seuil"
-  - "Téléprocédure AléaNAT | ouverte du 1er novembre au 31 décembre 2026 | date"
+  - "Téléprocédure AléaNAT | fermée depuis le 31 décembre 2026 | date"
 revisions:
+  - "2027-01 : 2027-01-01 : dépôt clos au 31 décembre 2026 ; communiqué de la préfecture relu, aucune prolongation annoncée"
   - "2026-11-03 : communiqué de la préfecture de la Dordogne du 28/10/2026 relu : productions reconnues sur tout le département, téléprocédure AléaNAT ouverte du 01/11/2026 au 31/12/2026, coordonnées de la direction départementale des territoires (courriel et deux numéros de téléphone)"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (dordogne-gouv-isn-secheresse-2026 (28/10/2026))"
+maj_resume: "2027-01-01 : La demande est fermée. Pour les vergers, elle doit ouvrir début 2027."
 phrase_generale: "Après une sécheresse reconnue, une indemnité de solidarité nationale peut aider les agriculteurs de la Dordogne qui n'étaient pas assurés contre les pertes de récoltes. Les conditions, les montants et les dates de demande dépendent de chaque décision : renseignez-vous auprès des services de l'État ou de la chambre d'agriculture, ou consultez les sources officielles indiquées plus bas."
 collecte: agriculture.collecte.md
 ---
@@ -33,7 +35,9 @@ Après l'épisode de sécheresse survenu en 2026, la commission chargée de l'or
 
 Les productions reconnues sont les grandes cultures (par exemple maïs grain et ensilage, orge, soja, tournesol, pois, pomme de terre), de nombreux légumes frais et industriels (par exemple tomate, courgette, carotte, haricot vert, salade, melon, oignon, fraise de pleine terre), et les petits fruits (myrtille, cassis, groseille, framboise). La liste complète se lit dans le communiqué de la préfecture.
 
-La demande se fait par une téléprocédure en ligne, AléaNAT, ouverte du 1er novembre au 31 décembre 2026, accessible à toute heure. Si vous n'avez jamais fait de demande d'indemnisation en ligne, il faut d'abord créer un compte sur le site du ministère de l'Agriculture.
+> **La demande est fermée depuis le 1er janvier 2027.** Pour les vergers, la chambre d’agriculture annonce une ouverture au début de l’année 2027 : renseignez-vous auprès d’elle.
+
+La demande se faisait par une téléprocédure en ligne, AléaNAT, du 1er novembre au 31 décembre 2026. Pour une prochaine démarche en ligne, il faut d’abord créer un compte sur le site du ministère de l'Agriculture.
 
 Pour la démarche, la direction départementale des territoires de la Dordogne répond par courriel et par téléphone ; ses coordonnées sont dans le communiqué. Le site « mes démarches » du ministère de l'Agriculture propose un guide d'utilisation.
 
