@@ -1222,3 +1222,4 @@
 2027-01-01 | Alertes arnaques et Droits et règles | Tarifs 2027 du dépannage, fermeture du site des impôts, alerte sur la voix imitée prête à relire | à condenser
 2027-01-01 | Comprendre le cadre et Lexique | Minimum vieillesse : montants du 1er janvier 2027 | à condenser
 2027-01-01 | Comprendre le cadre et Lexique | Plafond de la Sécurité sociale et Passeport de prévention à jour pour 2027 | à condenser
+2027-01-01 | Nouveautés | Nouvelle alerte arnaque : la voix d’un proche peut être imitée | à condenser
